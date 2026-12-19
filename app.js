@@ -324,6 +324,7 @@ function render(){
   $('feat').innerHTML=P.filter(p=>p.feat).map((p,i)=>card(p,i,3)).join('');
   renderProjects();
   renderVH();
+  fixRJ();
   $('cats').innerHTML=CATS[L].map(([ic,n,d,items])=>`<div class="cat"><div><h2><span class="cap">${svg(ic)}</span>${n}</h2><p>${d}</p></div><div class="items">${items.map(([a,b,p,m])=>`<div class="item"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`).join('');
   $('flow5').innerHTML=FLOW[L].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
   $('packs').innerHTML=PACKS[L].map(([n,d,p,m,its,b],i)=>`<div class="pack${b?' best':''}" style="animation-delay:${.06*i}s">${b?`<span class="tg">${t('best')}</span>`:''}<h2>${n}</h2><p class="pd">${d}</p><ul>${its.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${b?'':' o'}" href="${wa(t('waPlan')+n)}" target="_blank" rel="noopener">${t('want')}</a></div>`).join('');
@@ -590,3 +591,4 @@ document.addEventListener('click',e=>{
     card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});card.classList.add('hl');setTimeout(()=>card.classList.remove('hl'),2200);
     const lnk=card.querySelector('h2');if(lnk){lnk.setAttribute('tabindex','-1');lnk.focus({preventScroll:true});}},reduced?0:450);
 },true);
+function fixRJ(){document.querySelectorAll('h1,h2,h3,.fg').forEach(el=>{if(el.querySelector('.rjn'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(/\bRJ\b/.test(w.currentNode.nodeValue))ns.push(w.currentNode);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\bRJ\b)/).forEach(p=>{if(p==='RJ'){const sp=document.createElement('span');sp.className='rjn';sp.textContent='RJ';f.appendChild(sp);}else if(p)f.appendChild(document.createTextNode(p));});n.replaceWith(f);});});}
