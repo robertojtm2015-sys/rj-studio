@@ -264,7 +264,7 @@ const PX=[
 {k:'client',need:{es:'CAEX Groups necesitaba una web de recommerce en Leipzig para presentar productos de segunda mano y ofrecer una valoración clara.',de:'CAEX Groups benötigte eine Recommerce-Website in Leipzig, um gebrauchte Produkte zu präsentieren und eine klare Bewertung anzubieten.',en:'CAEX Groups needed a recommerce website in Leipzig to present second-hand products and provide clear valuations.'},res:{es:'Vista previa con productos y precios de ejemplo. Todavía no está en operación.',de:'Vorschau mit Beispielprodukten und -preisen. Noch nicht in Betrieb.',en:'Preview with sample products and prices. Not operating yet.'}},
 {k:'client',mock:1,need:{es:'Comunidad Hub necesitaba mantener cuatro cuentas de comunidades latinas con publicaciones constantes.',de:'Comunidad Hub brauchte regelmäßige Beiträge für vier Latino-Community-Accounts.',en:'Comunidad Hub needed regular posts across four Latino community accounts.'},res:{es:'En desarrollo.',de:'In Entwicklung.',en:'In development.'}},
 {k:'own',mock:1,need:{es:'Producir reels en tres idiomas sin editar cada video a mano.',de:'Reels in drei Sprachen produzieren, ohne jedes Video von Hand zu schneiden.',en:'Produce reels in three languages without editing every video by hand.'},res:{es:'En desarrollo.',de:'In Entwicklung.',en:'In development.'}},
-{k:'own',mock:1,need:{es:'Vender entradas para una fiesta en Leipzig sin depender de una ticketera externa.',de:'Tickets für eine Party in Leipzig ohne externen Ticketanbieter verkaufen.',en:'Sell tickets for a party in Leipzig without an external ticketing service.'},res:{es:'En desarrollo.',de:'In Entwicklung.',en:'In development.'}},
+{k:'client',mock:1,need:{es:'Vender entradas para una fiesta en Leipzig sin depender de una ticketera externa.',de:'Tickets für eine Party in Leipzig ohne externen Ticketanbieter verkaufen.',en:'Sell tickets for a party in Leipzig without an external ticketing service.'},res:{es:'En desarrollo.',de:'In Entwicklung.',en:'In development.'}},
 {k:'own',mock:1,need:{es:'Organizar en un solo lugar la búsqueda de empleo de varias personas.',de:'Die Jobsuche mehrerer Personen an einem Ort organisieren.',en:'Organise several people’s job searches in one place.'},res:{es:'En desarrollo.',de:'In Entwicklung.',en:'In development.'}},
 {k:'own',mock:1,need:{es:'Aprender programación con práctica diaria.',de:'Programmieren mit täglicher Übung lernen.',en:'Learn programming through daily practice.'},res:{es:'Uso personal, en desarrollo.',de:'Privat genutzt, in Entwicklung.',en:'Personal use, in development.'}},
 {k:'own',mock:1,need:{es:'Proyecto creativo personal.',de:'Persönliches Kreativprojekt.',en:'Personal creative project.'},res:{es:'Sin publicar.',de:'Nicht veröffentlicht.',en:'Not published.'}},
@@ -317,6 +317,7 @@ function render(){
   $('bTicks').innerHTML=t('bTicks').map(x=>`<li>${svg('check')}<span>${x}</span></li>`).join('');
   $('feat').innerHTML=P.filter(p=>p.feat).map((p,i)=>card(p,i,3)).join('');
   renderProjects();
+  renderVH();
   $('cats').innerHTML=CATS[L].map(([ic,n,d,items])=>`<div class="cat"><div><h2><span class="cap">${svg(ic)}</span>${n}</h2><p>${d}</p></div><div class="items">${items.map(([a,b,p,m])=>`<div class="item"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`).join('');
   $('flow5').innerHTML=FLOW[L].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
   $('packs').innerHTML=PACKS[L].map(([n,d,p,m,its,b],i)=>`<div class="pack${b?' best':''}" style="animation-delay:${.06*i}s">${b?`<span class="tg">${t('best')}</span>`:''}<h2>${n}</h2><p class="pd">${d}</p><ul>${its.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${b?'':' o'}" href="${wa(t('waPlan')+n)}" target="_blank" rel="noopener">${t('want')}</a></div>`).join('');
@@ -538,3 +539,18 @@ window.addEventListener('popstate',()=>go(location.hash.slice(1),false));
 render();go(location.hash.slice(1)||'inicio',false);
 /* visitas: GoatCounter, sin cookies */
 if(GOAT){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';document.body.append(g);}
+
+/* bandas visuales: solo capturas reales (sin imágenes conceptuales) */
+function realShots(){return P.map((p,i)=>({p,i,x:PX[i]||{}})).filter(o=>!o.x.mock&&(o.p.srcM||o.p.img)).map(o=>({n:o.p[L][0],src:o.p.srcM||`img/${o.p.img}-m.webp`,i:o.i}));}
+function stripHTML(items,link){const one=items.map(o=>`<a class="vph" href="#proyectos" ${link?'':'tabindex="-1"'} data-go="proyectos"><span style="background-image:url('${o.src}')"></span><b>${o.n}</b></a>`).join('');return `<div class="vtrack">${one}${one.replace(/class="vph"/g,'class="vph" aria-hidden="true" tabindex="-1"')}</div>`;}
+function renderVH(){
+  const shots=realShots();
+  if($('vhHero'))$('vhHero').innerHTML=stripHTML(shots,false);
+  if($('vhP')){$('vhP').innerHTML=stripHTML(shots,false);$('vhP').setAttribute('aria-hidden','true');}
+  if($('vhS'))$('vhS').innerHTML=CATS[L].map(([ic,n],k)=>`<a href="#servicios" data-cat="${k}">${svg(ic)}<span>${n}</span></a>`).join('');
+  const F3={es:[['pen','Elige un plan'],['check','Marca servicios'],['brief','Recibe tu cotización']],de:[['pen','Paket wählen'],['check','Leistungen markieren'],['brief','Angebot erhalten']],en:[['pen','Choose a plan'],['check','Tick services'],['brief','Get your quote']]};
+  const FC={es:[['cal','Elige fecha y franja'],['share','Envía el borrador'],['check','Confirmación por correo']],de:[['cal','Datum und Zeitfenster'],['share','Entwurf senden'],['check','Bestätigung per E-Mail']],en:[['cal','Pick date and window'],['share','Send the draft'],['check','Confirmation by email']]};
+  if($('vhPr'))$('vhPr').innerHTML=F3[L].map(([ic,tx])=>`<li>${svg(ic)}${tx}</li>`).join('');
+  if($('vhC'))$('vhC').innerHTML=FC[L].map(([ic,tx])=>`<li>${svg(ic)}${tx}</li>`).join('');
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;e.preventDefault();const el=document.querySelectorAll('#cats .cat')[+c.dataset.cat];if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});});
