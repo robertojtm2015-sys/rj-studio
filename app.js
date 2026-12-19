@@ -7,6 +7,7 @@ const $=id=>document.getElementById(id);
 const IC={web:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.2 9.3c.3 1.9 1.6 3.4 3.5 4.2l1.1-1 1.7.8-.4 1.5c-3.4-.4-6-3-6.4-6.3l1.4-.5.8 1.7z"/>',bot:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',sheet:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',bell:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>',spark:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',share:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',ticket:'<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',bag:'<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',chart:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',pen:'<path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>',film:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',grow:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',app:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M17.5 14h.01"/>',arr:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'};
 const svg=(k,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const T={es:{
+stripL:'Proyectos con captura real: desliza y toca uno para ver su ficha',
 aD:'Comerciante de productos de segunda mano y reacondicionados · RJ Studio',
 okRe:'Abrir el borrador otra vez',
 bkSubj:'Solicitud de llamada · RJ Studio',
@@ -75,6 +76,7 @@ cK:'Agenda y contacto',cT:'Una conversación inicial, sin compromiso',cS:'Cuént
 bkT:'Solicita una llamada',bkZ:'Franja en hora de Venezuela',fN:'Nombre',fB:'Tu negocio (opcional)',fBp:'Ej.: tienda de ropa',fI:'Área de interés (opcional)',fS:'Solicitar llamada',eDay:'Elige una fecha preferida.',eName:'Escribe tu nombre.',okA:'Los datos se transmitieron al formulario de RJ Studio. Todavía no hay ninguna cita confirmada.',okW:'Se abrió WhatsApp con la solicitud. Envía el mensaje para que llegue a RJ Studio. Todavía no es una cita reservada: la fecha y la hora se confirmarán por WhatsApp o por correo.',
 foot:'RJ Studio es una marca de CAEX Groups',fxL:['Fondo: suave','Fondo: intenso','Fondo: apagado'],pause:'Pausar animaciones',play:'Reanudar animaciones',waMsg:'Hola, RJ Studio: vi su web y quiero información.',waPlan:'Hola, RJ Studio: me interesa el plan ',waCalc:'Hola, RJ Studio: quiero una cotización personalizada para: ',waBook:'Hola, RJ Studio: quiero solicitar una llamada.'
 },de:{
+stripL:'Projekte mit echtem Screenshot: wischen und antippen, um die Karte zu sehen',
 aD:'Händler für gebrauchte und wiederaufbereitete Produkte · RJ Studio',
 okRe:'Entwurf erneut öffnen',
 bkSubj:'Gesprächsanfrage · RJ Studio',
@@ -143,6 +145,7 @@ cK:'Termin und Kontakt',cT:'Ein unverbindliches Erstgespräch',cS:'Erzähl RJ St
 bkT:'Gespräch anfragen',bkZ:'Zeitfenster in Uhrzeit Venezuela',fN:'Name',fB:'Dein Unternehmen (optional)',fBp:'z. B. Modegeschäft',fI:'Interessensbereich (optional)',fS:'Gespräch anfragen',eDay:'Wähle ein Wunschdatum.',eName:'Bitte gib deinen Namen ein.',okA:'Die Angaben wurden an das Formular von RJ Studio übermittelt. Es gibt noch keinen bestätigten Termin.',okW:'WhatsApp wurde mit der Anfrage geöffnet. Sende die Nachricht ab, damit sie bei RJ Studio ankommt. Das ist noch kein gebuchter Termin: Datum und Uhrzeit werden per WhatsApp oder E-Mail bestätigt.',
 foot:'RJ Studio ist eine Marke von CAEX Groups',fxL:['Hintergrund: sanft','Hintergrund: stark','Hintergrund: aus'],pause:'Animationen pausieren',play:'Animationen fortsetzen',waMsg:'Hallo RJ Studio, ich habe die Website von RJ Studio gesehen und möchte Informationen.',waPlan:'Hallo RJ Studio, mich interessiert das Paket ',waCalc:'Hallo RJ Studio, ich möchte ein individuelles Angebot für: ',waBook:'Hallo RJ Studio, ich möchte ein Gespräch anfragen.'
 },en:{
+stripL:'Projects with real screenshots: swipe and tap one to see its card',
 aD:'Online seller of second-hand and refurbished products · RJ Studio',
 okRe:'Open the draft again',
 bkSubj:'Call request · RJ Studio',
@@ -393,7 +396,7 @@ function orb(g){
       ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,al).toFixed(2)})`;ctx.beginPath();ctx.arc(q[0],q[1],rr,0,7);ctx.fill();}
     const cg=ctx.createRadialGradient(0,0,0,0,0,R*.42);cg.addColorStop(0,'rgba(252,249,244,.9)');cg.addColorStop(.25,`rgba(27,77,62,${.35+ORB.p*.4})`);cg.addColorStop(1,'rgba(31,107,78,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(0,0,R*.42*(1+Math.sin(ts/600)*.06+ORB.p*.25),0,7);ctx.fill();
     ctx.strokeStyle='rgba(27,77,62,.4)';ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.ellipse(0,0,R*1.18,R*.34,-.35,0,7);ctx.stroke();
-    for(let m=0;m<3;m++){const a=ts/900*(1+m*.35)+m*2.1;const x=Math.cos(a)*R*1.18,y=Math.sin(a)*R*.34;const xr=x*Math.cos(-.35)-y*Math.sin(-.35),yr=x*Math.sin(-.35)+y*Math.cos(-.35);ctx.fillStyle=['#1B4D3E','#6E655B','#9A6B2F'][m];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10*dpr;ctx.beginPath();ctx.arc(xr,yr,2.6*dpr,0,7);ctx.fill();ctx.shadowBlur=0;}
+    for(let m=0;m<3;m++){const a=ts/900*(1+m*.35)+m*2.1;const x=Math.cos(a)*R*1.18,y=Math.sin(a)*R*.34;const xr=x*Math.cos(-.35)-y*Math.sin(-.35),yr=x*Math.sin(-.35)+y*Math.cos(-.35);ctx.fillStyle=['#1B4D3E','#5B636B','#9A6B2F'][m];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10*dpr;ctx.beginPath();ctx.arc(xr,yr,2.6*dpr,0,7);ctx.fill();ctx.shadowBlur=0;}
     }
     if(!reduced)requestAnimationFrame(draw);};
   requestAnimationFrame(draw);
@@ -404,7 +407,7 @@ function metrics(g){if(g!==GEN)return;if(!paused()){const a=$('hAi'),m=$('hMs');
 /* partículas de datos que viajan hacia el núcleo */
 function particles(g){
   const G=$('pt');if(!G||reduced)return;const n=SM?26:42,P=[];
-  for(let i=0;i<n;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(Math.random()*1.4+.6).toFixed(1));c.setAttribute('fill',i%4?'#9A8F80':'#1B4D3E');G.append(c);P.push({c,a:Math.random()*6.283,d:120+Math.random()*300,v:.25+Math.random()*.6});}
+  for(let i=0;i<n;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(Math.random()*1.4+.6).toFixed(1));c.setAttribute('fill',i%4?'#8A939B':'#1B4D3E');G.append(c);P.push({c,a:Math.random()*6.283,d:120+Math.random()*300,v:.25+Math.random()*.6});}
   const sx=SM?.55:1,sy=SM?1:.72;let last=0;
   const step=ts=>{if(g!==GEN)return;const dt=Math.min(50,ts-(last||ts));last=ts;if(!paused()){for(const p of P){p.d-=p.v*dt*.06;p.a+=.0006*dt;if(p.d<70*HS){p.d=260+Math.random()*160;p.a=Math.random()*6.283;}p.c.setAttribute('cx',(CX+Math.cos(p.a)*p.d*sx).toFixed(1));p.c.setAttribute('cy',(CY+Math.sin(p.a)*p.d*sy).toFixed(1));p.c.setAttribute('opacity',Math.min(.8,(p.d-70*HS)/120).toFixed(2));}}requestAnimationFrame(step);};
   requestAnimationFrame(step);
@@ -542,11 +545,10 @@ if(GOAT){const g=document.createElement('script');g.async=true;g.src='https://gc
 
 /* bandas visuales: solo capturas reales (sin imágenes conceptuales) */
 function realShots(){return P.map((p,i)=>({p,i,x:PX[i]||{}})).filter(o=>!o.x.mock&&(o.p.srcM||o.p.img)).map(o=>({n:o.p[L][0],src:o.p.srcM||`img/${o.p.img}-m.webp`,i:o.i}));}
-function stripHTML(items,link){const one=items.map(o=>`<a class="vph" href="#proyectos" ${link?'':'tabindex="-1"'} data-go="proyectos"><span style="background-image:url('${o.src}')"></span><b>${o.n}</b></a>`).join('');return `<div class="vtrack">${one}${one.replace(/class="vph"/g,'class="vph" aria-hidden="true" tabindex="-1"')}</div>`;}
+function stripHTML(items){const one=(dup)=>items.map(o=>`<a class="vph" href="#proyectos" data-card="${o.i}"${dup?' aria-hidden="true" tabindex="-1"':''}><span style="background-image:url('${o.src}')"></span><b>${o.n}</b></a>`).join('');return `<div class="vtrack">${one(0)}${one(1)}</div>`;}
 function renderVH(){
   const shots=realShots();
-  if($('vhHero'))$('vhHero').innerHTML=stripHTML(shots,false);
-  if($('vhP')){$('vhP').innerHTML=stripHTML(shots,false);$('vhP').setAttribute('aria-hidden','true');}
+  ['vhHero','vhP'].forEach(id=>{const el=$(id);if(!el)return;el.innerHTML=stripHTML(shots);el.removeAttribute('aria-hidden');el.setAttribute('role','region');el.setAttribute('aria-label',t('stripL'));});
   if($('vhS'))$('vhS').innerHTML=CATS[L].map(([ic,n],k)=>`<a href="#servicios" data-cat="${k}">${svg(ic)}<span>${n}</span></a>`).join('');
   const F3={es:[['pen','Elige un plan'],['check','Marca servicios'],['brief','Recibe tu cotización']],de:[['pen','Paket wählen'],['check','Leistungen markieren'],['brief','Angebot erhalten']],en:[['pen','Choose a plan'],['check','Tick services'],['brief','Get your quote']]};
   const FC={es:[['cal','Elige fecha y franja'],['share','Envía el borrador'],['check','Confirmación por correo']],de:[['cal','Datum und Zeitfenster'],['share','Entwurf senden'],['check','Bestätigung per E-Mail']],en:[['cal','Pick date and window'],['share','Send the draft'],['check','Confirmation by email']]};
@@ -554,3 +556,34 @@ function renderVH(){
   if($('vhC'))$('vhC').innerHTML=FC[L].map(([ic,tx])=>`<li>${svg(ic)}${tx}</li>`).join('');
 }
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;e.preventDefault();const el=document.querySelectorAll('#cats .cat')[+c.dataset.cat];if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});});
+
+/* cintas: deslizar a mano, avance automático suave y enlace a la ficha */
+(function(){
+  const strips=()=>['vhHero','vhP'].map(id=>$(id)).filter(Boolean);
+  const hold=new WeakMap();
+  strips().forEach(el=>{
+    ['pointerdown','wheel','touchstart','focusin'].forEach(ev=>el.addEventListener(ev,()=>hold.set(el,Date.now()+4000),{passive:true}));
+    el.addEventListener('mouseenter',()=>hold.set(el,Infinity));el.addEventListener('mouseleave',()=>hold.set(el,Date.now()+1500));
+  });
+  let last=0;
+  function tick(ts){
+    const dt=Math.min(50,ts-(last||ts));last=ts;
+    if(!reduced&&!document.body.classList.contains('still')&&!document.hidden){
+      strips().forEach(el=>{
+        if(!el.offsetParent)return;const tr=el.firstElementChild;if(!tr)return;
+        const half=tr.scrollWidth/2;
+        if((hold.get(el)||0)<Date.now())el.scrollLeft+=dt*0.03;
+        if(half>0&&el.scrollLeft>=half)el.scrollLeft-=half;
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.vph[data-card]');if(!a)return;e.preventDefault();
+  const idx=+a.dataset.card;F='all';renderProjects();go('proyectos');
+  setTimeout(()=>{const card=document.querySelectorAll('#all .card')[idx];if(!card)return;
+    card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});card.classList.add('hl');setTimeout(()=>card.classList.remove('hl'),2200);
+    const lnk=card.querySelector('h2');if(lnk){lnk.setAttribute('tabindex','-1');lnk.focus({preventScroll:true});}},reduced?0:450);
+},true);
