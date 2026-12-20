@@ -9,9 +9,12 @@ const EMPRESAS = {
     rif: "",
     lema: "Líderes en la distribución de marcas de alta preferencia.",
     marcas: ["Coca-Cola", "Parmalat", "Treo", "Tu Cereal", "Del Corral"],
-    zonas: [["Carúpano", "Lunes a sábado"], ["Río Caribe", "Martes y viernes"], ["El Pilar", "Miércoles"], ["Cariaco", "Jueves"], ["Tunapuy", "Lunes"], ["Guaca y Guatapanare", "Viernes"]],
+    zonas: [
+      ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Sede en Carúpano (perfil de la empresa en LinkedIn e Instagram: «Estado Sucre»)."],
+      ["Cumaná", "ok", [2, 5], "La empresa publica actividades y sorteos con comercios de Cumaná."],
+      ["Río Caribe", "tbc", [2, 5]], ["El Pilar", "tbc", [3]], ["Tunapuy", "tbc", [3]], ["Casanay", "tbc", [4]], ["Cariaco", "tbc", [4]],
+    ],
     minimo: 100,
-    ruta: [["Cariaco", 70, 300], ["Carúpano", 200, 200], ["Río Caribe", 320, 150], ["Tunapuy", 440, 128]],
   },
   milano: {
     nombre: "Productos Milano", h1: '<span class="pre">Productos</span> Milano', nombreCorto: "Productos Milano", sigla: "M",
@@ -20,11 +23,34 @@ const EMPRESAS = {
     rif: "Promilca C.A. · RIF J-30110502-8",
     lema: "Distribuidor #1 en el Oriente del país.",
     marcas: ["Maggi", "Savoy", "Toronto", "Parmalat", "Coca-Cola"],
-    zonas: [["Carúpano", "Lunes a sábado"], ["Cumaná", "Lunes a sábado"], ["Cariaco", "Martes"], ["Río Caribe", "Jueves"], ["Cumanacoa", "Miércoles"], ["Margarita", "Por encargo"]],
+    zonas: [
+      ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Almacén en la calle Monagas, edificio Promilca, sector Mercado Principal."],
+      ["Cumaná", "base", [1, 2, 3, 4, 5, 6], "Ubicación indicada en su perfil de Instagram."],
+      ["Isla de Margarita", "ok", [3], "Tiene cuenta propia para la isla: @productosmilanomargarita."],
+      ["Río Caribe", "tbc", [4]], ["Casanay", "tbc", [2]], ["Cariaco", "tbc", [2]], ["El Pilar", "tbc", [5]], ["Cumanacoa", "tbc", [3]],
+    ],
     minimo: 150,
-    ruta: [["Cumaná", 70, 300], ["Cariaco", 200, 200], ["Carúpano", 320, 150], ["Río Caribe", 440, 128]],
   },
 };
+
+/* Poblaciones: coordenadas aproximadas del casco urbano; habitantes = proyección INE 2019 del municipio (base censo 2011). */
+const PUEBLOS = {
+  "Carúpano": { ll: [-63.2539, 10.6652], mun: "Bermúdez", hab: 165059, lab: [-10, -14, "end"] },
+  "Cumaná": { ll: [-64.1675, 10.4564], mun: "Sucre", hab: 444503, lab: [0, 34, "middle"] },
+  "Río Caribe": { ll: [-63.1094, 10.6996], mun: "Arismendi", hab: 55969, lab: [6, -14, "start"] },
+  "El Pilar": { ll: [-63.1531, 10.5414], mun: "Benítez", hab: 37062, lab: [-12, 20, "end"] },
+  "Tunapuy": { ll: [-63.1066, 10.5734], mun: "Libertador", hab: 11372, lab: [12, 5, "start"] },
+  "Casanay": { ll: [-63.4130, 10.5020], mun: "Andrés Eloy Blanco", hab: 31342, lab: [0, 26, "middle"] },
+  "Cariaco": { ll: [-63.5530, 10.4926], mun: "Ribero", hab: 72035, lab: [0, -18, "middle"] },
+  "Cumanacoa": { ll: [-63.9200, 10.2500], mun: "Montes", hab: 63421, lab: [14, 5, "start"] },
+  "Isla de Margarita": { ll: [-63.8697, 10.9577], mun: "Estado Nueva Esparta", hab: 617078, lab: [24, 5, "start"] },
+};
+const MAPA = { L0: -64.75, B1: 11.25, K: 300, C: Math.cos(10.5 * Math.PI / 180) };
+const xy = ([lon, lat]) => [(lon - MAPA.L0) * MAPA.K * MAPA.C, (MAPA.B1 - lat) * MAPA.K];
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const FERIADOS = ["12-24", "12-25", "12-31", "01-01"];
+const ESTADOS = { base: "Almacén o sede", ok: "Presencia confirmada", tbc: "Por confirmar con la empresa" };
+const fmtN = (n) => n.toLocaleString("es-VE");
 
 const CATS = ["Todo", "Despensa", "Enlatados", "Lácteos y huevos", "Panadería", "Bebidas", "Limpieza", "Cuidado personal"];
 const TONO = { "Despensa": "#F6EFE4", "Enlatados": "#EEF1F4", "Lácteos y huevos": "#EAF2FC", "Panadería": "#F8F0E3", "Bebidas": "#E6F4FA", "Limpieza": "#E8F5EC", "Cuidado personal": "#EEF0FA" };
@@ -89,20 +115,138 @@ function aplicarEmpresa(id) {
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));
   $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
-  $("#zonas").innerHTML = e.zonas.map(([z, d]) => `<li><b>${z}</b><span>${d}</span></li>`).join("");
   document.querySelector('[data-t="nZonas"]').textContent = e.zonas.length;
   const opts = e.zonas.map(([z]) => `<option>${z}</option>`).join("");
-  $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts;
+  $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts; $("#etaZona").innerHTML = opts;
   $("#minimoTxt").textContent = usd(e.minimo);
   $("#nProductos").textContent = P.length;
-  pintarRuta(e.ruta);
+  pintarMapa(e);
   try { const u = new URL(location.href); u.searchParams.set("empresa", estado.empresa); history.replaceState(null, "", u); } catch (_) {}
   pintarPedido();
 }
 
-function pintarRuta(ruta) {
-  const g = document.querySelector(".stops");
-  g.innerHTML = ruta.map(([n, x, y], i) => `<circle class="halo" cx="${x}" cy="${y}" r="26"/><circle class="dot" cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y + (i % 2 ? -18 : 30)}" text-anchor="middle">${n}</text>`).join("");
+function diasTxt(d) {
+  if (d.length === 6) return "lunes a sábado";
+  return d.map((n) => DIAS[n]).join(" y ");
+}
+
+function pintarMapa(e) {
+  const bases = e.zonas.filter((z) => z[1] === "base").map((z) => z[0]);
+  const near = (t) => bases.slice().sort((a, b) => dist(t, a) - dist(t, b))[0];
+  const dist = (a, b) => { const [x1, y1] = xy(PUEBLOS[a].ll), [x2, y2] = xy(PUEBLOS[b].ll); return Math.hypot(x1 - x2, y1 - y2); };
+  $("#mapa .links").innerHTML = e.zonas.filter((z) => z[1] !== "base").map(([t, s]) => {
+    const [x1, y1] = xy(PUEBLOS[near(t)].ll), [x2, y2] = xy(PUEBLOS[t].ll);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18;
+    return `<path class="lk ${s}" data-z="${t}" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
+  }).join("");
+  $("#mapa .towns").innerHTML = e.zonas.map(([t, s]) => {
+    const p = PUEBLOS[t], [x, y] = xy(p.ll), r = 4 + Math.sqrt(p.hab) / 55, [dx, dy, an] = p.lab;
+    return `<g class="tw ${s}" data-z="${t}"><circle class="pop" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle class="pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s === "base" ? 6 : 4}"/><text x="${(x + dx).toFixed(0)}" y="${(y + dy).toFixed(0)}" text-anchor="${an}">${t}</text></g>`;
+  }).join("");
+  let fl = $("#mapa .fleet");
+  if (!fl) { fl = document.createElementNS("http://www.w3.org/2000/svg", "g"); fl.setAttribute("class", "fleet"); $("#mapa").appendChild(fl); }
+  fl.innerHTML = `<path class="trip" pathLength="100" d=""/><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/></g></g>`;
+  MAPA.near = (t) => bases.slice().sort((x, y) => dist(t, x) - dist(t, y))[0];
+  $("#zonas").innerHTML = e.zonas.map(([t, s, d]) => `<li><button type="button" data-z="${t}" aria-pressed="false"><b>${t}</b><span>${diasTxt(d)}</span><i class="st ${s}">${ESTADOS[s]}</i></button></li>`).join("");
+  const sum = (f) => e.zonas.filter(f).reduce((n, z) => n + PUEBLOS[z[0]].hab, 0);
+  $("#habOk").textContent = "≈ " + fmtN(sum((z) => z[1] !== "tbc"));
+  $("#habTot").textContent = "≈ " + fmtN(sum(() => true)) + " personas";
+  encuadre();
+  elegirZona(e.zonas[0][0], false);
+  MAPA.visto = false; intro();
+}
+
+const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let viaje = 0;
+
+function intro() {
+  const m = $("#mapa"); if (!m) return;
+  const go = () => {
+    if (MAPA.visto) return; MAPA.visto = true;
+    if (quieto()) return;
+    m.querySelectorAll(".tw").forEach((g, i) => g.animate([{ opacity: 0, transform: "scale(.3)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 120 + i * 90, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+    m.querySelectorAll(".links .lk").forEach((p, i) => p.animate([{ strokeDasharray: "100 100", strokeDashoffset: 100 }, { strokeDasharray: "100 100", strokeDashoffset: 0 }], { duration: 1100, delay: 400 + i * 110, easing: "cubic-bezier(.65,0,.35,1)", fill: "backwards" }));
+    const e = EMPRESAS[estado.empresa], dest = e.zonas.find((z) => z[1] === "ok") || e.zonas.find((z) => z[1] !== "base");
+    if (dest) setTimeout(() => { if (!MAPA.tocado) elegirZona(dest[0]); }, 1500);
+  };
+  if (MAPA.io) MAPA.io.disconnect();
+  MAPA.io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { go(); MAPA.io.disconnect(); } }, { threshold: 0.35 });
+  MAPA.io.observe(m);
+}
+
+function conducir(t) {
+  const m = $("#mapa"), trip = m.querySelector(".trip"), truck = m.querySelector(".truck"), tk = m.querySelector(".tk");
+  const id = ++viaje, base = MAPA.near(t);
+  const link = m.querySelector(`.links .lk[data-z="${CSS.escape(t)}"]`);
+  m.querySelectorAll(".tw").forEach((g) => g.classList.remove("llega"));
+  if (!link || !base || base === t) { truck.setAttribute("opacity", "0"); trip.setAttribute("d", ""); pulso(t); return; }
+  trip.setAttribute("d", link.getAttribute("d"));
+  if (quieto()) { truck.setAttribute("opacity", "0"); pulso(t); return; }
+  const L = trip.getTotalLength(), dur = Math.min(2600, 900 + L * 4.2), t0 = performance.now();
+  const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  trip.getAnimations().forEach((a) => a.cancel());
+  trip.animate([{ strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: dur, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+  truck.setAttribute("opacity", "1");
+  const paso = (now) => {
+    if (id !== viaje) return;
+    const k = Math.min(1, (now - t0) / dur), d = ease(k) * L;
+    const p = trip.getPointAtLength(d), q = trip.getPointAtLength(Math.min(L, d + 2)), r = trip.getPointAtLength(Math.max(0, d - 2));
+    const dx = q.x - r.x, dy = q.y - r.y, izq = dx < 0;
+    let ang = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI; ang = Math.max(-28, Math.min(28, ang));
+    const salto = Math.sin(k * Math.PI) * -7;
+    truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + salto).toFixed(1)})`);
+    tk.setAttribute("transform", `scale(${izq ? -1 : 1} 1) rotate(${(izq ? -ang : ang).toFixed(1)})`);
+    if (k < 1) requestAnimationFrame(paso);
+    else { pulso(t); truck.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 900, fill: "forwards" }); setTimeout(() => { if (id === viaje) truck.setAttribute("opacity", "0"); }, 1400); }
+  };
+  requestAnimationFrame(paso);
+}
+
+function pulso(t) {
+  const g = $(`#mapa .tw[data-z="${CSS.escape(t)}"]`); if (!g) return;
+  g.classList.remove("llega"); void g.getBBox(); g.classList.add("llega");
+}
+
+function encuadre() {
+  const m = $("#mapa"); if (!m) return;
+  m.setAttribute("viewBox", matchMedia("(max-width: 760px)").matches ? "104 34 466 296" : "0 0 885 390");
+}
+addEventListener("resize", encuadre);
+
+function horaVE() {
+  const n = new Date();
+  return new Date(n.getTime() + n.getTimezoneOffset() * 60000 - 4 * 3600000);
+}
+
+function proximaEntrega(dias) {
+  const ahora = horaVE();
+  for (let i = 1; i < 21; i++) {
+    const d = new Date(ahora); d.setDate(d.getDate() + i);
+    const md = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (!dias.includes(d.getDay()) || FERIADOS.includes(md)) continue;
+    const cierre = new Date(d); cierre.setDate(cierre.getDate() - 1); cierre.setHours(15, 0, 0, 0);
+    if (cierre.getDay() === 0) cierre.setDate(cierre.getDate() - 1);
+    if (ahora < cierre) return { d, cierre };
+  }
+  return null;
+}
+
+const fecha = (d) => `${DIAS[d.getDay()]} ${d.getDate()} de ${d.toLocaleDateString("es-VE", { month: "long" })}`;
+
+function elegirZona(t, mover = true) {
+  const e = EMPRESAS[estado.empresa], z = e.zonas.find((x) => x[0] === t);
+  if (!z) return;
+  const [, s, d, nota] = z, p = PUEBLOS[t], r = proximaEntrega(d);
+  $("#etaZona").value = t;
+  $("#etaCuando").innerHTML = r ? `Si pides ahora, llega el <b>${fecha(r.d)}</b>.` : "Consulta la próxima fecha con un vendedor.";
+  $("#etaCierre").textContent = r ? `Cierre de pedidos: ${fecha(r.cierre)} a las 3:00 p. m.` : "";
+  $("#etaMun").textContent = p.mun;
+  $("#etaHab").textContent = fmtN(p.hab);
+  $("#etaDias").textContent = diasTxt(d);
+  $("#etaFuente").textContent = (s === "tbc" ? "Zona probable por cercanía: se confirma con la empresa en el diagnóstico." : nota) + " Días de despacho de muestra.";
+  document.querySelectorAll("#mapa .tw").forEach((g) => g.classList.toggle("on", g.dataset.z === t));
+  document.querySelectorAll("#zonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === t)));
+  if (mover) conducir(t);
 }
 
 function pintarCategorias() {
@@ -181,6 +325,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".switch").addEventListener("click", (e) => { const b = e.target.closest("[data-empresa]"); if (b) aplicarEmpresa(b.dataset.empresa); });
   $("#categorias").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; estado.cat = b.dataset.cat; pintarCategorias(); pintarProductos(); });
+  $("#etaZona").addEventListener("change", (e) => { MAPA.tocado = true; elegirZona(e.target.value); });
+  $("#zonas").addEventListener("click", (e) => { const b = e.target.closest("[data-z]"); if (b) { MAPA.tocado = true; elegirZona(b.dataset.z); } });
+  $("#mapa").addEventListener("click", (e) => { const g = e.target.closest(".tw"); if (g) { MAPA.tocado = true; elegirZona(g.dataset.z); } });
   $("#buscar").addEventListener("input", (e) => { estado.q = e.target.value; pintarProductos(); });
   $("#productos").addEventListener("click", (e) => {
     const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
