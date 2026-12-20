@@ -306,15 +306,34 @@ body[data-empresa="milano"] .logo-img{width:44px;padding:0;border-radius:50%;bac
 .cov{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:16px;margin:0 0 18px;align-items:stretch}
 .cov-map{margin:0;background:var(--ink);border-radius:22px;padding:10px 10px 14px;color:#fff;overflow:hidden}
 .cov-map svg{display:block;width:100%;height:auto;border-radius:14px}
-.cov-map .sea{fill:color-mix(in srgb,var(--ink) 82%,#000)}
-.cov-map .land-o{fill:color-mix(in srgb,var(--ink) 70%,#fff 9%);stroke:color-mix(in srgb,var(--ink) 40%,#fff 30%);stroke-width:.8}
-.cov-map .land-ne{fill:color-mix(in srgb,var(--ink2) 62%,#fff 8%);stroke:color-mix(in srgb,var(--acc) 50%,#fff);stroke-width:1}
-.cov-map .land-s{fill:color-mix(in srgb,var(--ink2) 72%,#fff 10%);stroke:color-mix(in srgb,var(--acc) 60%,#fff);stroke-width:1.2}
+.cov-map .sea1{stop-color:color-mix(in srgb,var(--ink) 70%,#000)}
+.cov-map .sea2{stop-color:color-mix(in srgb,var(--ink) 92%,var(--ink2))}
+.grat{fill:none;stroke:#fff;stroke-opacity:.07;stroke-width:.8}
+.gl{fill:#fff;fill-opacity:.42;font:500 10px "Instrument Sans",sans-serif;letter-spacing:.04em}
+.wl use{fill:none;stroke:var(--acc);stroke-linejoin:round}
+.wl1 use{stroke-width:5;stroke-opacity:.16}
+.wl2 use{stroke-width:12;stroke-opacity:.07}
+.wl3 use{stroke-width:22;stroke-opacity:.035}
+.land-o{fill:color-mix(in srgb,var(--ink) 78%,#fff 10%);stroke:#fff;stroke-opacity:.18;stroke-width:.7}
+.land-ne{fill:color-mix(in srgb,var(--ink2) 55%,var(--ink));stroke:#fff;stroke-opacity:.55;stroke-width:.8}
+.mu{fill:color-mix(in srgb,#fff calc(var(--k) * .62),var(--ink2));stroke:#fff;stroke-opacity:.38;stroke-width:.6;stroke-linejoin:round;transition:fill .35s,stroke-opacity .35s}
+.mu:hover{stroke-opacity:1}
+.mu.on,.land-ne.on{stroke:#fff;stroke-opacity:1;stroke-width:1.6}
+.sucre-out{fill:none;stroke:#fff;stroke-width:1.4;stroke-opacity:.9;stroke-linejoin:round;pointer-events:none}
 .cov-map text{font-family:"Instrument Sans",sans-serif}
-.m-sea{fill:#fff;opacity:.38;font-size:17px;font-style:italic;letter-spacing:.06em}
-.m-sm{fill:#fff;opacity:.5;font-size:12.5px;font-style:italic}
-.m-st{fill:#fff;opacity:.22;font-size:30px;font-weight:700;letter-spacing:.02em}
-.m-o{fill:#fff;opacity:.42;font-size:13px}
+.cov-map .m-sea,.cov-map .m-gulf{font-family:Fraunces,Georgia,serif;font-style:italic;fill:#fff}
+.m-sea{fill-opacity:.55;font-size:21px;letter-spacing:.14em}
+.m-gulf{fill-opacity:.6;font-size:12.5px;letter-spacing:.05em}
+.cov-map .m-st,.cov-map .m-o{font-family:Syne,sans-serif;font-weight:700;text-transform:uppercase;fill:#fff}
+.m-st{fill-opacity:.88;font-size:13px;letter-spacing:.42em;paint-order:stroke;stroke:color-mix(in srgb,var(--ink2) 80%,#000);stroke-width:3px;stroke-opacity:.5}
+.m-o{fill-opacity:.4;font-size:10px;letter-spacing:.3em}
+.scale rect{stroke:#fff;stroke-width:.8}
+.scale .sb1{fill:#fff}.scale .sb2{fill:none}
+.scale text,.north text{fill:#fff;fill-opacity:.75;font-size:10px;font-weight:600}
+.north path{fill:#fff;fill-opacity:.85}
+.lg-pop{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ramp{width:96px;height:9px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,#fff 6%,var(--ink2)),color-mix(in srgb,#fff 42%,var(--ink2)));box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.rl{font-size:12.5px;opacity:.8}
 .lk{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;opacity:.9}
 .lk.tbc{stroke:#fff;opacity:.5;stroke-dasharray:3 6}
 .tw{cursor:pointer;transform-box:fill-box;transform-origin:center}
@@ -322,7 +341,7 @@ body[data-empresa="milano"] .logo-img{width:44px;padding:0;border-radius:50%;bac
 .tw .pin{fill:#fff;stroke:var(--ink);stroke-width:2}
 .tw.base .pin{fill:var(--acc)}
 .tw.tbc .pop{fill:#fff;fill-opacity:.1;stroke:#fff;stroke-opacity:.5;stroke-dasharray:2 3}
-.tw text{fill:#fff;font-size:14px;font-weight:600;paint-order:stroke;stroke:color-mix(in srgb,var(--ink) 85%,#000);stroke-width:3.5px;stroke-linejoin:round}
+.tw text{fill:#fff;font-size:13.5px;font-weight:600;letter-spacing:.01em;paint-order:stroke;stroke:color-mix(in srgb,var(--ink) 85%,#000);stroke-width:3.5px;stroke-linejoin:round}
 .tw.on .pop{fill-opacity:.55;stroke-width:2.5;stroke-opacity:1}
 .tw.on text{font-weight:800}
 @media (prefers-reduced-motion:no-preference){.tw.on .pin{animation:pinB 1.6s cubic-bezier(.16,1,.3,1) infinite}}
@@ -358,7 +377,7 @@ body[data-empresa="milano"] .logo-img{width:44px;padding:0;border-radius:50%;bac
 .reach-big b{font-size:1.3em;color:var(--ink2)}
 .reach-sm{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
 body[data-empresa="milano"] .m-isla{display:none}
-@media (max-width:760px){.reach{grid-template-columns:1fr}.cov-map{padding:6px 6px 12px}.tw text{font-size:17px;stroke-width:4px}.m-sm,.m-o{font-size:15px}.m-sea{font-size:19px}.m-st{font-size:26px}.map-legend{font-size:13.5px;gap:6px 14px}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.zones button{padding:10px 12px}.zones .st{font-size:12px}.eta{padding:18px}}
+@media (max-width:760px){.reach{grid-template-columns:1fr}.cov-map{padding:6px 6px 12px}.tw text{font-size:17px;stroke-width:4px}.m-gulf{font-size:14px}.m-o{font-size:11.5px}.m-sea{font-size:22px}.m-st{font-size:14px}.gl,.scale,.north{display:none}.ramp{width:64px}.lg-pop{gap:6px}.map-legend{font-size:13.5px;gap:6px 14px}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.zones button{padding:10px 12px}.zones .st{font-size:12px}.eta{padding:18px}}
 /* Portal */
 .portal{display:grid;grid-template-columns:1fr minmax(300px,440px);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(56px,8vw,104px) clamp(16px,4vw,48px);background:linear-gradient(180deg,var(--paper),#fff)}
 .po-text>p:not(.eyebrow){color:var(--muted);max-width:56ch;margin:16px 0 0}
@@ -415,6 +434,15 @@ section[id]{scroll-margin-top:76px}
 .truck .win{fill:var(--ink)}
 .truck .wh{fill:var(--ink);stroke:#fff;stroke-width:1.2}
 .truck .sh{fill:#000;opacity:.35}
+.truck .bt{display:none}
+.truck.boat .bt{display:inline}
+.truck.boat .tk>:not(.bt){display:none}
+.bt .hull{fill:#fff}
+.bt .band{fill:var(--acc)}
+.bt .deck{fill:#fff;stroke:var(--ink);stroke-width:.8}
+.bt .win2{fill:var(--ink)}
+.bt .stack{fill:var(--acc)}
+.bt .wake{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:1.3;stroke-linecap:round}
 .tw.llega .pop{animation:llega 1.1s cubic-bezier(.16,1,.3,1)}
 .tw.llega .pin{animation:llegaPin .9s cubic-bezier(.16,1,.3,1)}
 @keyframes llega{0%{transform:scale(.6);fill-opacity:.9}60%{transform:scale(1.35)}100%{transform:none}}

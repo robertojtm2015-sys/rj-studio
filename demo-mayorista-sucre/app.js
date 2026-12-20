@@ -136,16 +136,20 @@ function pintarMapa(e) {
   const dist = (a, b) => { const [x1, y1] = xy(PUEBLOS[a].ll), [x2, y2] = xy(PUEBLOS[b].ll); return Math.hypot(x1 - x2, y1 - y2); };
   $("#mapa .links").innerHTML = e.zonas.filter((z) => z[1] !== "base").map(([t, s]) => {
     const [x1, y1] = xy(PUEBLOS[near(t)].ll), [x2, y2] = xy(PUEBLOS[t].ll);
+    if (PUEBLOS[t].mun === "Estado Nueva Esparta") {
+      const [ax, ay] = xy([-64.36, 10.5]), [bx, by] = xy([-64.32, 10.86]);
+      return `<path class="lk ${s} sea-r" data-z="${t}" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${ax.toFixed(1)} ${ay.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
+    }
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18;
     return `<path class="lk ${s}" data-z="${t}" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
   }).join("");
   $("#mapa .towns").innerHTML = e.zonas.map(([t, s]) => {
-    const p = PUEBLOS[t], [x, y] = xy(p.ll), r = 4 + Math.sqrt(p.hab) / 55, [dx, dy, an] = p.lab;
+    const p = PUEBLOS[t], [x, y] = xy(p.ll), r = 5 + Math.sqrt(p.hab) / 75, [dx, dy, an] = p.lab;
     return `<g class="tw ${s}" data-z="${t}"><circle class="pop" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle class="pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s === "base" ? 6 : 4}"/><text x="${(x + dx).toFixed(0)}" y="${(y + dy).toFixed(0)}" text-anchor="${an}">${t}</text></g>`;
   }).join("");
   let fl = $("#mapa .fleet");
   if (!fl) { fl = document.createElementNS("http://www.w3.org/2000/svg", "g"); fl.setAttribute("class", "fleet"); $("#mapa").appendChild(fl); }
-  fl.innerHTML = `<path class="trip" pathLength="100" d=""/><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/></g></g>`;
+  fl.innerHTML = `<path class="trip" pathLength="100" d=""/><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/><g class="bt"><path class="wake" d="M-26 6q4 -3 8 0t8 0t8 0"/><path class="hull" d="M-16 -1h32l-5 8h-22z"/><rect class="deck" x="-9" y="-8" width="15" height="7" rx="1.5"/><rect class="win2" x="-6.5" y="-6" width="3" height="2.6" rx=".6"/><rect class="win2" x="-1.5" y="-6" width="3" height="2.6" rx=".6"/><path class="stack" d="M7 -12h3.4v11H7z"/><path class="band" d="M-16 -1h32l-1 1.8h-30z"/></g></g></g>`;
   MAPA.near = (t) => bases.slice().sort((x, y) => dist(t, x) - dist(t, y))[0];
   $("#zonas").innerHTML = e.zonas.map(([t, s, d]) => `<li><button type="button" data-z="${t}" aria-pressed="false"><b>${t}</b><span>${diasTxt(d)}</span><i class="st ${s}">${ESTADOS[s]}</i></button></li>`).join("");
   const sum = (f) => e.zonas.filter(f).reduce((n, z) => n + PUEBLOS[z[0]].hab, 0);
@@ -186,6 +190,8 @@ function conducir(t) {
   const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   trip.getAnimations().forEach((a) => a.cancel());
   trip.animate([{ strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: dur, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+  const barco = PUEBLOS[t].mun === "Estado Nueva Esparta";
+  truck.classList.toggle("boat", barco);
   truck.setAttribute("opacity", "1");
   const paso = (now) => {
     if (id !== viaje) return;
@@ -193,7 +199,8 @@ function conducir(t) {
     const p = trip.getPointAtLength(d), q = trip.getPointAtLength(Math.min(L, d + 2)), r = trip.getPointAtLength(Math.max(0, d - 2));
     const dx = q.x - r.x, dy = q.y - r.y, izq = dx < 0;
     let ang = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI; ang = Math.max(-28, Math.min(28, ang));
-    const salto = Math.sin(k * Math.PI) * -7;
+    const salto = barco ? Math.sin(now / 160) * 1.4 : Math.sin(k * Math.PI) * -7;
+    if (barco) ang = Math.sin(now / 230) * 4;
     truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + salto).toFixed(1)})`);
     tk.setAttribute("transform", `scale(${izq ? -1 : 1} 1) rotate(${(izq ? -ang : ang).toFixed(1)})`);
     if (k < 1) requestAnimationFrame(paso);
@@ -245,6 +252,8 @@ function elegirZona(t, mover = true) {
   $("#etaDias").textContent = diasTxt(d);
   $("#etaFuente").textContent = (s === "tbc" ? "Zona probable por cercanía: se confirma con la empresa en el diagnóstico." : nota) + " Días de despacho de muestra.";
   document.querySelectorAll("#mapa .tw").forEach((g) => g.classList.toggle("on", g.dataset.z === t));
+  document.querySelectorAll("#mapa .mu").forEach((g) => g.classList.toggle("on", g.dataset.n === p.mun));
+  $("#mapa .land-ne").classList.toggle("on", p.mun === "Estado Nueva Esparta");
   document.querySelectorAll("#zonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === t)));
   if (mover) conducir(t);
 }
