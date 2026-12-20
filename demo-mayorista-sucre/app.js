@@ -76,6 +76,7 @@ function aplicarEmpresa(id) {
   document.body.dataset.empresa = estado.empresa;
   document.title = e.nombre + " · Catálogo mayorista (maqueta)";
   $("#titulo").innerHTML = e.h1;
+  const li = $("#logoImg"); if (li) li.src = "img/logo-" + estado.empresa + ".webp";
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));
   $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
