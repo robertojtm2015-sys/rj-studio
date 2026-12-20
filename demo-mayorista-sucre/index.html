@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comercializadora JLV · Catálogo mayorista (maqueta)</title>
+<meta name="description" content="Maqueta de demostración: web, catálogo mayorista y pedidos por WhatsApp para distribuidoras de víveres en el Estado Sucre.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1A55">
+<link rel="preload" href="fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+
+<section class="demo-bar" aria-label="Aviso de maqueta">
+  <p><strong>Maqueta de demostración.</strong> Productos, precios, zonas y fotos son de muestra.</p>
+  <div class="switch" role="group" aria-label="Ver la maqueta como">
+    <span>Ver como:</span>
+    <button type="button" data-empresa="jlv" aria-pressed="true">JLV</button>
+    <button type="button" data-empresa="milano" aria-pressed="false">Productos Milano</button>
+  </div>
+</section>
+
+<header class="nav">
+  <a class="logo" href="#inicio" aria-label="Inicio"><span class="logo-mark" data-t="sigla">JLV</span><span class="logo-name" data-t="nombreCorto">Comercializadora JLV</span></a>
+  <nav aria-label="Secciones">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#despacho">Despacho</a>
+    <a href="#aliados">Hazte aliado</a>
+  </nav>
+  <button type="button" class="cart-btn" id="abrirPedido" aria-controls="pedido" aria-expanded="false">
+    <span>Mi pedido</span><span class="badge" id="badge" aria-live="polite">0</span>
+  </button>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow" data-t="zona">Carúpano · Estado Sucre</p>
+      <h1 id="titulo"><span class="pre">Comercializadora</span> JLV</h1>
+      <p class="lead"><span data-t="lema">Surtimos tu negocio con las marcas que más rotan.</span> <em>Pides en un minuto, desde el teléfono.</em></p>
+      <div class="cta">
+        <a class="btn primary" href="#catalogo">Ver catálogo y precios</a>
+        <a class="btn ghost" href="#aliados">Quiero ser cliente</a>
+      </div>
+      <ul class="facts">
+        <li><b id="nProductos">24</b><span>productos en catálogo</span></li>
+        <li><b>$ y Bs</b><span>precio con tasa BCV del día</span></li>
+        <li><b data-t="nZonas">6</b><span>zonas de despacho</span></li>
+      </ul>
+    </div>
+    <figure class="hero-map" aria-hidden="true">
+      <svg viewBox="0 0 520 420">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--acc)" stop-opacity=".55"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path class="coast" d="M8 120 C90 96 150 132 210 116 S330 70 400 92 S480 120 512 104"/>
+        <path class="route" d="M70 300 C120 250 150 214 200 200 S290 168 320 150 S400 124 440 128"/>
+        <g class="stops"></g>
+      </svg>
+      <figcaption class="map-cap">Ruta de despacho de muestra</figcaption>
+    </figure>
+  </section>
+
+  <section class="brands" aria-labelledby="t-marcas">
+    <h2 id="t-marcas" class="visually-hidden">Marcas</h2>
+    <p class="brands-lead">Trabajamos con marcas de alta preferencia</p>
+    <ul class="brand-list" id="marcas"></ul>
+  </section>
+
+  <section class="catalog" id="catalogo" aria-labelledby="t-catalogo">
+    <div class="sec-head">
+      <p class="eyebrow">Catálogo mayorista</p>
+      <h2 id="t-catalogo">Elige por bulto. <em>Te llega ordenado.</em></h2>
+      <p class="rate" id="tasa" aria-live="polite">Cargando tasa BCV…</p>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="visually-hidden">Buscar producto</span>
+        <input type="search" id="buscar" placeholder="Buscar: harina, aceite, refresco…" autocomplete="off">
+      </label>
+      <div class="cats" id="categorias" role="group" aria-label="Categorías"></div>
+    </div>
+    <ul class="grid" id="productos" aria-live="polite"></ul>
+    <p class="empty" id="vacio" hidden>No hay productos con esa búsqueda.</p>
+  </section>
+
+  <section class="ship" id="despacho" aria-labelledby="t-despacho">
+    <div class="sec-head">
+      <p class="eyebrow">Despacho</p>
+      <h2 id="t-despacho">Sabes cuándo llega <em>antes de pedir.</em></h2>
+    </div>
+    <ol class="zones" id="zonas"></ol>
+    <div class="ship-notes">
+      <p><b>Pedido mínimo:</b> <span id="minimoTxt">$100</span> por despacho.</p>
+      <p><b>Pagos:</b> pago móvil, transferencia, Zelle o efectivo en $ y Bs.</p>
+      <p><b>Horario de pedidos:</b> lunes a viernes de 7:00 a 17:00; sábados hasta las 12:00.</p>
+    </div>
+  </section>
+
+  <section class="join" id="aliados" aria-labelledby="t-aliados">
+    <div class="join-text">
+      <p class="eyebrow">Red de aliados</p>
+      <h2 id="t-aliados">¿Tienes una bodega, abasto o panadería? <em>Hazte cliente.</em></h2>
+      <p>Déjanos tus datos y un vendedor te escribe por WhatsApp con la lista de precios y las condiciones para tu zona.</p>
+    </div>
+    <form class="join-form" id="formAliado" novalidate>
+      <label>Tu nombre<input type="text" name="nombre" required autocomplete="name"></label>
+      <label>Nombre del negocio<input type="text" name="negocio" required autocomplete="organization"></label>
+      <label>Tipo de negocio
+        <select name="tipo"><option>Bodega</option><option>Abasto</option><option>Supermercado</option><option>Panadería</option><option>Restaurante</option><option>Otro</option></select>
+      </label>
+      <label>Zona<select name="zona" id="zonaAliado"></select></label>
+      <button class="btn primary" type="submit">Enviar por WhatsApp</button>
+      <p class="form-msg" id="msgAliado" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b data-t="nombre">Comercializadora JLV</b> · <span data-t="zona">Carúpano · Estado Sucre</span></p>
+  <p class="small">Maqueta de demostración preparada por Roberto Tenías. Productos, precios, zonas, horarios y fotos son de muestra; las marcas pertenecen a sus dueños. La tasa se toma del BCV cuando está disponible; si no, se usa una tasa de ejemplo marcada como tal.</p>
+</footer>
+
+<aside class="drawer" id="pedido" aria-labelledby="t-pedido" hidden>
+  <div class="drawer-in">
+    <div class="drawer-head">
+      <h2 id="t-pedido">Mi pedido</h2>
+      <button type="button" class="x" id="cerrarPedido" aria-label="Cerrar pedido">×</button>
+    </div>
+    <ul class="lines" id="lineas"></ul>
+    <p class="empty" id="pedidoVacio">Aún no has agregado productos.</p>
+    <div class="min" id="minimo" aria-live="polite"></div>
+    <div class="totals" id="totales"></div>
+    <form class="order-form" id="formPedido">
+      <label>Nombre del negocio<input type="text" name="negocio" required autocomplete="organization"></label>
+      <label>Zona de despacho<select name="zona" id="zonaPedido"></select></label>
+      <label>Forma de pago<select name="pago"><option>Pago móvil</option><option>Transferencia</option><option>Zelle</option><option>Efectivo $</option><option>Efectivo Bs</option></select></label>
+      <button class="btn primary wide" type="submit" id="enviarPedido">Enviar pedido por WhatsApp</button>
+      <p class="small">En esta maqueta WhatsApp te deja elegir a quién mandarlo. En la versión real llega directo al número de ventas.</p>
+    </form>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
