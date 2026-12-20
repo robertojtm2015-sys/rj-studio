@@ -26,7 +26,8 @@ const EMPRESAS = {
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Almacén en la calle Monagas, edificio Promilca, sector Mercado Principal."],
       ["Cumaná", "base", [1, 2, 3, 4, 5, 6], "Ubicación indicada en su perfil de Instagram."],
-      ["Isla de Margarita", "ok", [3], "Tiene cuenta propia para la isla: @productosmilanomargarita."],
+      ["Porlamar", "ok", [3, 6], "Presencia en la isla confirmada: cuenta @productosmilanomargarita con el mismo RIF. El punto exacto del depósito se confirma con la empresa."],
+      ["Pampatar", "tbc", [3, 6]], ["La Asunción", "tbc", [3]], ["Juan Griego", "tbc", [6]], ["Punta de Piedras", "tbc", [3]],
       ["Río Caribe", "tbc", [4]], ["Casanay", "tbc", [2]], ["Cariaco", "tbc", [2]], ["El Pilar", "tbc", [5]], ["Cumanacoa", "tbc", [3]],
     ],
     minimo: 150,
@@ -43,7 +44,11 @@ const PUEBLOS = {
   "Casanay": { ll: [-63.4130, 10.5020], mun: "Andrés Eloy Blanco", hab: 31342, lab: [0, 26, "middle"] },
   "Cariaco": { ll: [-63.5530, 10.4926], mun: "Ribero", hab: 72035, lab: [0, -18, "middle"] },
   "Cumanacoa": { ll: [-63.9200, 10.2500], mun: "Montes", hab: 63421, lab: [14, 5, "start"] },
-  "Isla de Margarita": { ll: [-63.8697, 10.9577], mun: "Estado Nueva Esparta", hab: 617078, lab: [24, 5, "start"] },
+  "Porlamar": { ll: [-63.8500, 10.9577], mun: "Mariño (Nueva Esparta)", hab: 126518, lab: [4, 22, "start"], isla: 1 },
+  "Pampatar": { ll: [-63.7975, 11.0000], mun: "Maneiro (Nueva Esparta)", hab: 63248, lab: [10, 5, "start"], isla: 1 },
+  "La Asunción": { ll: [-63.8628, 11.0333], mun: "Arismendi (Nueva Esparta)", hab: 35621, lab: [6, -12, "start"], isla: 1 },
+  "Juan Griego": { ll: [-63.9653, 11.0817], mun: "Marcano (Nueva Esparta)", hab: 44867, lab: [-10, -8, "end"], isla: 1 },
+  "Punta de Piedras": { ll: [-64.0975, 10.9006], mun: "Tubores (Nueva Esparta)", hab: 45587, lab: [-10, 16, "end"], isla: 1 },
 };
 const MAPA = { L0: -64.75, B1: 11.25, K: 300, C: Math.cos(10.5 * Math.PI / 180) };
 const xy = ([lon, lat]) => [(lon - MAPA.L0) * MAPA.K * MAPA.C, (MAPA.B1 - lat) * MAPA.K];
@@ -131,26 +136,23 @@ function diasTxt(d) {
 }
 
 function pintarMapa(e) {
-  const bases = e.zonas.filter((z) => z[1] === "base").map((z) => z[0]);
-  const near = (t) => bases.slice().sort((a, b) => dist(t, a) - dist(t, b))[0];
+  const bases = e.zonas.filter((z) => z[1] === "base" && !PUEBLOS[z[0]].isla).map((z) => z[0]);
   const dist = (a, b) => { const [x1, y1] = xy(PUEBLOS[a].ll), [x2, y2] = xy(PUEBLOS[b].ll); return Math.hypot(x1 - x2, y1 - y2); };
-  $("#mapa .links").innerHTML = e.zonas.filter((z) => z[1] !== "base").map(([t, s]) => {
-    const [x1, y1] = xy(PUEBLOS[near(t)].ll), [x2, y2] = xy(PUEBLOS[t].ll);
-    if (PUEBLOS[t].mun === "Estado Nueva Esparta") {
-      const [ax, ay] = xy([-64.36, 10.5]), [bx, by] = xy([-64.32, 10.86]);
-      return `<path class="lk ${s} sea-r" data-z="${t}" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${ax.toFixed(1)} ${ay.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
-    }
-    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18;
-    return `<path class="lk ${s}" data-z="${t}" pathLength="100" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
-  }).join("");
+  MAPA.near = (t) => bases.slice().sort((x, y) => dist(t, x) - dist(t, y))[0];
+  MAPA.e = e;
+  const ultimas = e.zonas.filter((z) => z[1] !== "base").map(([t, s]) => { const L = rutas(t); return L.length ? `<path class="lk ${s}" data-z="${t}" pathLength="100" d="${L[L.length - 1].d}"/>` : ""; });
+  const mar = e.zonas.some((z) => PUEBLOS[z[0]].isla) ? `<path class="lk ok sea-r" pathLength="100" d="${marD()}"/>` : "";
+  $("#mapa .links").innerHTML = mar + ultimas.join("");
+  const pdp = e.zonas.some((z) => PUEBLOS[z[0]].isla) && !e.zonas.some((z) => z[0] === "Punta de Piedras");
+  $("#mapa .port").innerHTML = "";
+  if (pdp) { const [x, y] = xy(PUEBLOS["Punta de Piedras"].ll); $("#mapa .port").innerHTML = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5"/><text x="${(x - 8).toFixed(0)}" y="${(y + 15).toFixed(0)}" text-anchor="end">Ferry · Punta de Piedras</text>`; }
   $("#mapa .towns").innerHTML = e.zonas.map(([t, s]) => {
     const p = PUEBLOS[t], [x, y] = xy(p.ll), r = 5 + Math.sqrt(p.hab) / 75, [dx, dy, an] = p.lab;
     return `<g class="tw ${s}" data-z="${t}"><circle class="pop" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><circle class="pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s === "base" ? 6 : 4}"/><text x="${(x + dx).toFixed(0)}" y="${(y + dy).toFixed(0)}" text-anchor="${an}">${t}</text></g>`;
   }).join("");
   let fl = $("#mapa .fleet");
   if (!fl) { fl = document.createElementNS("http://www.w3.org/2000/svg", "g"); fl.setAttribute("class", "fleet"); $("#mapa").appendChild(fl); }
-  fl.innerHTML = `<path class="trip" pathLength="100" d=""/><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/><g class="bt"><path class="wake" d="M-26 6q4 -3 8 0t8 0t8 0"/><path class="hull" d="M-16 -1h32l-5 8h-22z"/><rect class="deck" x="-9" y="-8" width="15" height="7" rx="1.5"/><rect class="win2" x="-6.5" y="-6" width="3" height="2.6" rx=".6"/><rect class="win2" x="-1.5" y="-6" width="3" height="2.6" rx=".6"/><path class="stack" d="M7 -12h3.4v11H7z"/><path class="band" d="M-16 -1h32l-1 1.8h-30z"/></g></g></g>`;
-  MAPA.near = (t) => bases.slice().sort((x, y) => dist(t, x) - dist(t, y))[0];
+  fl.innerHTML = `<g class="trips"></g><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/><g class="bt"><path class="wake" d="M-26 6q4 -3 8 0t8 0t8 0"/><path class="hull" d="M-16 -1h32l-5 8h-22z"/><rect class="deck" x="-9" y="-8" width="15" height="7" rx="1.5"/><rect class="win2" x="-6.5" y="-6" width="3" height="2.6" rx=".6"/><rect class="win2" x="-1.5" y="-6" width="3" height="2.6" rx=".6"/><path class="stack" d="M7 -12h3.4v11H7z"/><path class="band" d="M-16 -1h32l-1 1.8h-30z"/></g></g></g>`;
   $("#zonas").innerHTML = e.zonas.map(([t, s, d]) => `<li><button type="button" data-z="${t}" aria-pressed="false"><b>${t}</b><span>${diasTxt(d)}</span><i class="st ${s}">${ESTADOS[s]}</i></button></li>`).join("");
   const sum = (f) => e.zonas.filter(f).reduce((n, z) => n + PUEBLOS[z[0]].hab, 0);
   $("#habOk").textContent = "≈ " + fmtN(sum((z) => z[1] !== "tbc"));
@@ -178,35 +180,57 @@ function intro() {
   MAPA.io.observe(m);
 }
 
+const curva = ([x1, y1], [x2, y2]) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18; return `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+function marD() {
+  const [x1, y1] = xy(PUEBLOS["Cumaná"].ll), [x2, y2] = xy(PUEBLOS["Punta de Piedras"].ll), [ax, ay] = xy([-64.36, 10.5]), [bx, by] = xy([-64.30, 10.80]);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${ax.toFixed(1)} ${ay.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+/* Tramos: a la isla siempre en ferry Cumaná → Punta de Piedras; en tierra, en camión. */
+function rutas(t) {
+  const p = PUEBLOS[t];
+  if (p.isla) {
+    const L = [{ d: marD(), barco: true }];
+    if (t !== "Punta de Piedras") L.push({ d: curva(xy(PUEBLOS["Punta de Piedras"].ll), xy(p.ll)) });
+    return L;
+  }
+  const b = MAPA.near(t);
+  return !b || b === t ? [] : [{ d: curva(xy(PUEBLOS[b].ll), xy(p.ll)) }];
+}
+
 function conducir(t) {
-  const m = $("#mapa"), trip = m.querySelector(".trip"), truck = m.querySelector(".truck"), tk = m.querySelector(".tk");
-  const id = ++viaje, base = MAPA.near(t);
-  const link = m.querySelector(`.links .lk[data-z="${CSS.escape(t)}"]`);
+  const m = $("#mapa"), trips = m.querySelector(".trips"), truck = m.querySelector(".truck"), tk = m.querySelector(".tk");
+  const id = ++viaje, legs = rutas(t);
   m.querySelectorAll(".tw").forEach((g) => g.classList.remove("llega"));
-  if (!link || !base || base === t) { truck.setAttribute("opacity", "0"); trip.setAttribute("d", ""); pulso(t); return; }
-  trip.setAttribute("d", link.getAttribute("d"));
-  if (quieto()) { truck.setAttribute("opacity", "0"); pulso(t); return; }
-  const L = trip.getTotalLength(), dur = Math.min(2600, 900 + L * 4.2), t0 = performance.now();
+  trips.innerHTML = legs.map((l) => `<path class="trip" pathLength="100" d="${l.d}"/>`).join("");
+  truck.setAttribute("opacity", "0");
+  if (!legs.length || quieto()) { trips.querySelectorAll(".trip").forEach((p) => p.style.strokeDashoffset = 0); pulso(t); return; }
   const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  trip.getAnimations().forEach((a) => a.cancel());
-  trip.animate([{ strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: dur, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
-  const barco = PUEBLOS[t].mun === "Estado Nueva Esparta";
-  truck.classList.toggle("boat", barco);
-  truck.setAttribute("opacity", "1");
-  const paso = (now) => {
+  const tramo = (i) => {
     if (id !== viaje) return;
-    const k = Math.min(1, (now - t0) / dur), d = ease(k) * L;
-    const p = trip.getPointAtLength(d), q = trip.getPointAtLength(Math.min(L, d + 2)), r = trip.getPointAtLength(Math.max(0, d - 2));
-    const dx = q.x - r.x, dy = q.y - r.y, izq = dx < 0;
-    let ang = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI; ang = Math.max(-28, Math.min(28, ang));
-    const salto = barco ? Math.sin(now / 160) * 1.4 : Math.sin(k * Math.PI) * -7;
-    if (barco) ang = Math.sin(now / 230) * 4;
-    truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + salto).toFixed(1)})`);
-    tk.setAttribute("transform", `scale(${izq ? -1 : 1} 1) rotate(${(izq ? -ang : ang).toFixed(1)})`);
-    if (k < 1) requestAnimationFrame(paso);
-    else { pulso(t); truck.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 900, fill: "forwards" }); setTimeout(() => { if (id === viaje) truck.setAttribute("opacity", "0"); }, 1400); }
+    const trip = trips.children[i], barco = !!legs[i].barco, L = trip.getTotalLength();
+    const dur = Math.min(2600, 800 + L * (barco ? 5.5 : 4.2)), t0 = performance.now();
+    trip.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: dur, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+    truck.classList.toggle("boat", barco);
+    truck.setAttribute("opacity", "1");
+    const paso = (now) => {
+      if (id !== viaje) return;
+      const k = Math.min(1, (now - t0) / dur), d = ease(k) * L;
+      const p = trip.getPointAtLength(d), q = trip.getPointAtLength(Math.min(L, d + 2)), r = trip.getPointAtLength(Math.max(0, d - 2));
+      const dx = q.x - r.x, dy = q.y - r.y, izq = dx < 0;
+      let ang = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI; ang = Math.max(-28, Math.min(28, ang));
+      const salto = barco ? Math.sin(now / 160) * 1.4 : Math.sin(k * Math.PI) * -6;
+      if (barco) ang = Math.sin(now / 230) * 4;
+      truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + salto).toFixed(1)})`);
+      tk.setAttribute("transform", `scale(${izq ? -1 : 1} 1) rotate(${(izq ? -ang : ang).toFixed(1)})`);
+      if (k < 1) return requestAnimationFrame(paso);
+      if (i + 1 < legs.length) return setTimeout(() => tramo(i + 1), 250);
+      pulso(t);
+      truck.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 900, fill: "forwards" });
+      setTimeout(() => { if (id === viaje) truck.setAttribute("opacity", "0"); }, 1400);
+    };
+    requestAnimationFrame(paso);
   };
-  requestAnimationFrame(paso);
+  tramo(0);
 }
 
 function pulso(t) {
@@ -250,10 +274,9 @@ function elegirZona(t, mover = true) {
   $("#etaMun").textContent = p.mun;
   $("#etaHab").textContent = fmtN(p.hab);
   $("#etaDias").textContent = diasTxt(d);
-  $("#etaFuente").textContent = (s === "tbc" ? "Zona probable por cercanía: se confirma con la empresa en el diagnóstico." : nota) + " Días de despacho de muestra.";
+  $("#etaFuente").textContent = (p.isla ? "Llega en ferry desde Cumaná hasta Punta de Piedras y sigue en camión por la isla. " : "") + (s === "tbc" ? "Zona probable por cercanía: se confirma con la empresa en el diagnóstico." : nota) + " Días de despacho de muestra.";
   document.querySelectorAll("#mapa .tw").forEach((g) => g.classList.toggle("on", g.dataset.z === t));
   document.querySelectorAll("#mapa .mu").forEach((g) => g.classList.toggle("on", g.dataset.n === p.mun));
-  $("#mapa .land-ne").classList.toggle("on", p.mun === "Estado Nueva Esparta");
   document.querySelectorAll("#zonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === t)));
   if (mover) conducir(t);
 }
