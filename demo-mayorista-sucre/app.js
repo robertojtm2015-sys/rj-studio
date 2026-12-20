@@ -26,35 +26,33 @@ const EMPRESAS = {
   },
 };
 
-const FOTO = [["1714842981153-ffeaf74e7a1a",0.5],["1686820740687-426a7b9b2043",0.5],["1612966893103-790e549a2ab1",0.5],["1474979266404-7eaacbcd87c5",0.5],["1634612831148-03a8550e1d52",0.5],["1647545401750-6dd5539879ac",0.5],["1633442496335-af4d20202da3",0.5],["1572171579626-e79450374587",0.5],["1629654613528-5d0a2e4166de",0.85],["1568657624422-1b8713e79461",0.5],["1616118132534-381148898bb4",0.5],["1600271886742-f049cd451bba",0.5],["1550583724-b2692b85b150",0.5],["1593095948071-474c5cc2989d",0.5],["1571212515416-fef01fc43637",0.5],["1587185717368-4d92f8de4ad2",0.5],["1558961363-fa8fdf82db35",0.5],["1506368197720-c242fdaa44dc",0.5],["1760997707695-f0b5527e5de9",0.5],["1623660053975-cf75a8be0908",0.5],["1582735689369-4fe89db7114c",0.5],["1600857544200-b2f666a9a2ec",0.5],["1624377225030-f0bb343eaa4d",0.5],["1764249453874-46864677b10e",0.5]];
-const fotoUrl = (k, w, h) => `https://images.unsplash.com/photo-${FOTO[k][0]}?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=${FOTO[k][1]}&w=${w}&h=${h}&q=72`;
-const CATS = ["Todo", "Despensa", "Bebidas", "Lácteos", "Snacks", "Limpieza", "Mascotas"];
-const TONO = { Despensa: "#FDEBD3", Bebidas: "#FBE0DE", Lácteos: "#E3EEFD", Snacks: "#FFF1C9", Limpieza: "#DDF4EC", Mascotas: "#EDE5FB" };
+const CATS = ["Todo", "Despensa", "Enlatados", "Lácteos y huevos", "Panadería", "Bebidas", "Limpieza", "Cuidado personal"];
+const TONO = { "Despensa": "#F6EFE4", "Enlatados": "#EEF1F4", "Lácteos y huevos": "#EAF2FC", "Panadería": "#F8F0E3", "Bebidas": "#E6F4FA", "Limpieza": "#E8F5EC", "Cuidado personal": "#EEF0FA" };
 const P = [
-  ["Harina de maíz precocida", "Fardo 20 × 1 kg", "Despensa", 21.5, "bolsa"],
-  ["Arroz blanco tipo I", "Fardo 24 × 1 kg", "Despensa", 27.9, "bolsa"],
-  ["Pasta larga", "Bulto 12 × 1 kg", "Despensa", 15.6, "paquete"],
-  ["Aceite vegetal", "Caja 12 × 1 L", "Despensa", 33.0, "botella"],
-  ["Azúcar refinada", "Fardo 10 × 1 kg", "Despensa", 11.8, "bolsa"],
-  ["Caraotas negras", "Bulto 12 × 500 g", "Despensa", 13.2, "bolsa"],
-  ["Sardinas en salsa de tomate", "Caja 24 × 170 g", "Despensa", 22.0, "lata"],
-  ["Cubitos de pollo", "Exhibidor 24 × 8 un.", "Despensa", 18.4, "caja"],
-  ["Refresco cola", "Paquete 12 × 1 L", "Bebidas", 14.9, "botella"],
-  ["Refresco sabores", "Paquete 6 × 2 L", "Bebidas", 10.5, "botella"],
-  ["Agua mineral", "Paquete 12 × 600 ml", "Bebidas", 5.4, "botella"],
-  ["Jugo de durazno", "Caja 24 × 250 ml", "Bebidas", 12.0, "caja"],
-  ["Leche UHT completa", "Caja 12 × 1 L", "Lácteos", 19.8, "caja"],
-  ["Leche en polvo", "Bulto 12 × 400 g", "Lácteos", 46.5, "lata"],
-  ["Yogur de fresa", "Bandeja 12 × 150 g", "Lácteos", 9.6, "frasco"],
-  ["Margarina", "Caja 24 × 250 g", "Lácteos", 21.0, "frasco"],
-  ["Galletas de chocolate", "Display 12 × 6 un.", "Snacks", 16.8, "paquete"],
-  ["Cereal de maíz", "Caja 12 × 300 g", "Snacks", 24.0, "caja"],
-  ["Papitas fritas", "Display 24 × 30 g", "Snacks", 11.5, "bolsa"],
-  ["Chocolate con leche", "Display 12 × 30 g", "Snacks", 9.4, "paquete"],
-  ["Detergente en polvo", "Bulto 12 × 900 g", "Limpieza", 25.5, "bolsa"],
-  ["Jabón de tocador", "Caja 48 × 110 g", "Limpieza", 19.2, "caja"],
-  ["Cloro", "Caja 12 × 1 L", "Limpieza", 9.9, "botella"],
-  ["Alimento para perros", "Saco 1 × 15 kg", "Mascotas", 24.5, "bolsa"],
+  ["Aceite vegetal", "Caja 12 × 1 L", "Despensa", 26.4, "aceite"],
+  ["Arroz blanco", "Bulto 24 × 1 kg", "Despensa", 25.9, "arroz"],
+  ["Frijoles negros", "Bulto 24 × 1 kg", "Despensa", 38.4, "frijoles"],
+  ["Lentejas", "Bulto 24 × 1 kg", "Despensa", 33.6, "lentejas"],
+  ["Espaguetis", "Bulto 24 × 1 kg", "Despensa", 22.8, "espaguetis"],
+  ["Harina de trigo", "Bulto 20 × 1 kg", "Despensa", 19.6, "harina"],
+  ["Azúcar blanca", "Bulto 20 × 1 kg", "Despensa", 21.0, "azucar"],
+  ["Sal fina", "Caja 24 × 1 kg", "Despensa", 9.6, "sal"],
+  ["Café molido", "Caja 20 × 500 g", "Despensa", 62.0, "cafe"],
+  ["Avena en hojuelas", "Caja 12 × 400 g", "Despensa", 18.0, "avena"],
+  ["Salsa de tomate", "Caja 24 × 397 g", "Despensa", 21.6, "salsa"],
+  ["Atún en aceite", "Caja 48 × 170 g", "Enlatados", 57.6, "atun"],
+  ["Vegetales mixtos", "Caja 24 × 400 g", "Enlatados", 26.4, "vegetales"],
+  ["Sardinas", "Caja 50 × 170 g", "Enlatados", 30.0, "sardinas"],
+  ["Leche entera UHT", "Caja 12 × 1 L", "Lácteos y huevos", 19.8, "leche"],
+  ["Huevos frescos", "Caja 12 cartones × 12", "Lácteos y huevos", 21.0, "huevos"],
+  ["Pan de molde", "Paquete 10 × 500 g", "Panadería", 19.0, "pan"],
+  ["Galletas de soda", "Caja 12 × 6 paquetes", "Panadería", 14.4, "galletas"],
+  ["Agua mineral", "Paquete 12 × 600 ml", "Bebidas", 5.4, "agua"],
+  ["Detergente lavavajillas", "Caja 12 × 500 ml", "Limpieza", 16.8, "detergente"],
+  ["Limpiador multiusos", "Caja 12 × 1 L", "Limpieza", 18.0, "limpiador"],
+  ["Papel higiénico", "Bulto 12 × 4 rollos", "Cuidado personal", 23.4, "papel"],
+  ["Jabón de tocador", "Caja 48 × 110 g", "Cuidado personal", 19.2, "jabon"],
+  ["Crema dental", "Caja 24 × 100 ml", "Cuidado personal", 26.4, "crema"],
 ].map(([n, p, c, usd, f], i) => ({ id: "p" + i, n, p, c, usd, f }));
 
 const FORMAS = {
@@ -112,18 +110,17 @@ function pintarProductos() {
   const lista = P.filter((p) => (estado.cat === "Todo" || p.c === estado.cat) && (!q || (p.n + " " + p.p + " " + p.c).toLowerCase().includes(q)));
   $("#vacio").hidden = lista.length > 0;
   $("#productos").innerHTML = lista.map((p) => {
-    const [a, b] = COLOR[p.c];
     const n = estado.carrito.get(p.id) || 0;
     return `<li class="card">
-      <div class="thumb" style="--tone:${TONO[p.c]}"><span class="sample">Foto de muestra</span>
-        <img src="${fotoUrl(+p.id.slice(1), 480, 360)}" srcset="${fotoUrl(+p.id.slice(1), 480, 360)} 1x, ${fotoUrl(+p.id.slice(1), 960, 720)} 2x" width="480" height="360" alt="" loading="lazy" decoding="async"></div>
+      <div class="thumb" style="--tone:${TONO[p.c]}"><span class="sample">Producto de muestra</span>
+        <img src="img/p/${p.f}.webp" width="640" height="640" alt="${p.n}" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <h3>${p.n}</h3><span class="pres">${p.p}</span>
         <div class="price"><b>${usd(p.usd)}</b><span>${estado.tasa ? bs(p.usd * estado.tasa) : ""}</span></div>
         <div class="qty">
           <button type="button" data-menos="${p.id}" aria-label="Quitar un ${p.n}">−</button>
           <output aria-label="Cantidad de ${p.n}">${n}</output>
-          <button type="button" class="add" data-mas="${p.id}" aria-label="Agregar un ${p.n}">${n ? "Agregar otro" : "Agregar"}</button>
+          <button type="button" class="add" data-mas="${p.id}" aria-label="Agregar un ${p.n}"><span class="lbl">${n ? "Agregar otro" : "Agregar"}</span><span class="pl" aria-hidden="true">+</span></button>
         </div>
       </div></li>`;
   }).join("");

@@ -48,18 +48,18 @@
     wa.innerHTML = ""; tg.innerHTML = '<p class="tg-empty">Aquí llegan los pedidos nuevos.</p>';
     resetPanel();
     const e = emp(), zona = e.zonas[0][0], pref = id() === "milano" ? "PM" : "JLV";
-    const ph = precio("Harina de maíz"), pa = precio("Aceite vegetal");
+    const ph = precio("Arroz blanco"), pa = precio("Aceite vegetal");
     const total = ph * 5 + pa * 2;
     const nro = pref + "-0" + (142 + Math.floor(Math.random() * 40));
 
     await sleep(700, r);
-    bubble(wa, "me", "Buenas. ¿Tienen harina de maíz? ¿A cuánto el fardo?", hora(0));
+    bubble(wa, "me", "Buenas. ¿Tienen arroz? ¿A cuánto el bulto?", hora(0));
     await sleep(900, r); let t = typing(wa); await sleep(1300, r); t.remove();
-    bubble(wa, "bot", `¡Hola! Sí hay 🙌<br><b>Harina de maíz precocida</b> · fardo 20 × 1 kg<br>${usd(ph)} · ${bs(ph * tasa())} al BCV de hoy.<br>¿Cuántos fardos le mando?`, hora(0));
+    bubble(wa, "bot", `¡Hola! Sí hay 🙌<br><b>Arroz blanco</b> · bulto 24 × 1 kg<br>${usd(ph)} · ${bs(ph * tasa())} al BCV de hoy.<br>¿Cuántos bultos le mando?`, hora(0));
     await sleep(1500, r);
     bubble(wa, "me", "Mándame 5. Y 2 cajas de aceite.", hora(1));
     await sleep(800, r); t = typing(wa); await sleep(1400, r); t.remove();
-    bubble(wa, "bot", `Perfecto. Su pedido:<br>• 5 fardos de harina · ${usd(ph * 5)}<br>• 2 cajas de aceite 12 × 1 L · ${usd(pa * 2)}<br><b>Total: ${usd(total)}</b> · ${bs(total * tasa())}<br>Despacho a <b>${esc(zona)}</b>: mañana.<div class="qr-btns"><span class="on">Confirmar</span><span>Agregar algo</span></div>`, hora(1));
+    bubble(wa, "bot", `Perfecto. Su pedido:<br>• 5 bultos de arroz · ${usd(ph * 5)}<br>• 2 cajas de aceite 12 × 1 L · ${usd(pa * 2)}<br><b>Total: ${usd(total)}</b> · ${bs(total * tasa())}<br>Despacho a <b>${esc(zona)}</b>: mañana.<div class="qr-btns"><span class="on">Confirmar</span><span>Agregar algo</span></div>`, hora(1));
     await sleep(1600, r);
     bubble(wa, "me", "Confirmar", hora(2));
     await sleep(700, r); t = typing(wa); await sleep(1000, r); t.remove();
@@ -67,7 +67,7 @@
 
     await sleep(900, r);
     tg.innerHTML = "";
-    const card = bubble(tg, "tg", `<b>🧾 Pedido nuevo ${nro}</b><br>Bodega La Esquina (muestra) · ${esc(zona)}<br>5 fardos harina · 2 cajas aceite<br><b>Total ${usd(total)}</b><div class="tg-btn">Tomar pedido</div>`, hora(2));
+    const card = bubble(tg, "tg", `<b>🧾 Pedido nuevo ${nro}</b><br>Bodega La Esquina (muestra) · ${esc(zona)}<br>5 bultos arroz · 2 cajas aceite<br><b>Total ${usd(total)}</b><div class="tg-btn">Tomar pedido</div>`, hora(2));
     card.classList.add("flash");
     await sleep(1400, r);
     bubble(tg, "tg small", `✔ Tomado por el vendedor de ${esc(zona)}`, hora(3));
