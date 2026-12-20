@@ -5,6 +5,8 @@ const EMPRESAS = {
   jlv: {
     nombre: "Comercializadora JLV", h1: '<span class="pre">Comercializadora</span> JLV', nombreCorto: "Comercializadora JLV", sigla: "JLV",
     zona: "Carúpano · Estado Sucre",
+    sobre: "Distribuidora mayorista de víveres, bebidas, lácteos y limpieza con marcas de alta preferencia, para bodegas, abastos, supermercados y panaderías del Estado Sucre.",
+    rif: "",
     lema: "Líderes en la distribución de marcas de alta preferencia.",
     marcas: ["Coca-Cola", "Parmalat", "Treo", "Tu Cereal", "Del Corral"],
     zonas: [["Carúpano", "Lunes a sábado"], ["Río Caribe", "Martes y viernes"], ["El Pilar", "Miércoles"], ["Cariaco", "Jueves"], ["Tunapuy", "Lunes"], ["Guaca y Guatapanare", "Viernes"]],
@@ -14,6 +16,8 @@ const EMPRESAS = {
   milano: {
     nombre: "Productos Milano", h1: '<span class="pre">Productos</span> Milano', nombreCorto: "Productos Milano", sigla: "M",
     zona: "Carúpano · Cumaná · Oriente",
+    sobre: "Distribuidor de víveres en el Oriente del país, con presencia en Carúpano y Cumaná, y una red de aliados que crece en todo el Estado Sucre.",
+    rif: "Promilca C.A. · RIF J-30110502-8",
     lema: "Distribuidor #1 en el Oriente del país.",
     marcas: ["Maggi", "Savoy", "Toronto", "Parmalat", "Coca-Cola"],
     zonas: [["Carúpano", "Lunes a sábado"], ["Cumaná", "Lunes a sábado"], ["Cariaco", "Martes"], ["Río Caribe", "Jueves"], ["Cumanacoa", "Miércoles"], ["Margarita", "Por encargo"]],
@@ -22,6 +26,8 @@ const EMPRESAS = {
   },
 };
 
+const FOTO = [["1714842981153-ffeaf74e7a1a",0.5],["1686820740687-426a7b9b2043",0.5],["1612966893103-790e549a2ab1",0.5],["1474979266404-7eaacbcd87c5",0.5],["1634612831148-03a8550e1d52",0.5],["1647545401750-6dd5539879ac",0.5],["1633442496335-af4d20202da3",0.5],["1572171579626-e79450374587",0.5],["1629654613528-5d0a2e4166de",0.85],["1568657624422-1b8713e79461",0.5],["1616118132534-381148898bb4",0.5],["1600271886742-f049cd451bba",0.5],["1550583724-b2692b85b150",0.5],["1593095948071-474c5cc2989d",0.5],["1571212515416-fef01fc43637",0.5],["1587185717368-4d92f8de4ad2",0.5],["1558961363-fa8fdf82db35",0.5],["1506368197720-c242fdaa44dc",0.5],["1760997707695-f0b5527e5de9",0.5],["1623660053975-cf75a8be0908",0.5],["1582735689369-4fe89db7114c",0.5],["1600857544200-b2f666a9a2ec",0.5],["1624377225030-f0bb343eaa4d",0.5],["1764249453874-46864677b10e",0.5]];
+const fotoUrl = (k, w, h) => `https://images.unsplash.com/photo-${FOTO[k][0]}?auto=format&fit=crop&crop=focalpoint&fp-x=.5&fp-y=${FOTO[k][1]}&w=${w}&h=${h}&q=72`;
 const CATS = ["Todo", "Despensa", "Bebidas", "Lácteos", "Snacks", "Limpieza", "Mascotas"];
 const TONO = { Despensa: "#FDEBD3", Bebidas: "#FBE0DE", Lácteos: "#E3EEFD", Snacks: "#FFF1C9", Limpieza: "#DDF4EC", Mascotas: "#EDE5FB" };
 const P = [
@@ -76,7 +82,8 @@ function aplicarEmpresa(id) {
   document.body.dataset.empresa = estado.empresa;
   document.title = e.nombre + " · Catálogo mayorista (maqueta)";
   $("#titulo").innerHTML = e.h1;
-  const li = $("#logoImg"); if (li) li.src = "img/logo-" + estado.empresa + ".webp";
+  const fl = $("#ftLogo"); if (fl) { fl.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; fl.width = estado.empresa === "jlv" ? 120 : 58; }
+  const li = $("#logoImg"); if (li) { li.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; li.width = estado.empresa === "jlv" ? 90 : 44; }
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));
   $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
@@ -108,8 +115,8 @@ function pintarProductos() {
     const [a, b] = COLOR[p.c];
     const n = estado.carrito.get(p.id) || 0;
     return `<li class="card">
-      <div class="thumb" style="--tone:${TONO[p.c]}"><span class="sample">Imagen de muestra</span>
-        <svg viewBox="0 0 120 120" aria-hidden="true" style="--a:${a};--b:${b}">${FORMAS[p.f]}</svg></div>
+      <div class="thumb" style="--tone:${TONO[p.c]}"><span class="sample">Foto de muestra</span>
+        <img src="${fotoUrl(+p.id.slice(1), 480, 360)}" srcset="${fotoUrl(+p.id.slice(1), 480, 360)} 1x, ${fotoUrl(+p.id.slice(1), 960, 720)} 2x" width="480" height="360" alt="" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <h3>${p.n}</h3><span class="pres">${p.p}</span>
         <div class="price"><b>${usd(p.usd)}</b><span>${estado.tasa ? bs(p.usd * estado.tasa) : ""}</span></div>
