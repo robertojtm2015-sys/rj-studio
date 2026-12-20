@@ -116,6 +116,7 @@ function aplicarEmpresa(id) {
   document.title = e.nombre + " · Catálogo mayorista (maqueta)";
   $("#titulo").innerHTML = e.h1;
   const fl = $("#ftLogo"); if (fl) { fl.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; fl.width = estado.empresa === "jlv" ? 120 : 58; }
+  const fi = $("#flotaImg"); if (fi) { const c = estado.empresa === "jlv" ? "jlv" : "milano"; fi.src = `img/camion-${c}-1000.webp`; fi.srcset = `img/camion-${c}-1000.webp 1000w, img/camion-${c}-2000.webp 2000w`; }
   const li = $("#logoImg"); if (li) { li.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; li.width = estado.empresa === "jlv" ? 90 : 44; }
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));

@@ -454,3 +454,11 @@ section[id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion:reduce){.tw.llega .pop,.tw.llega .pin{animation:none}.trips .trip{stroke-dashoffset:0}}
 .truck .tk{scale:1.4}
 @media (max-width:760px){.truck .tk{scale:1.6}}
+
+/* Flota */
+.flota{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;aspect-ratio:2/1;background:var(--ink)}
+.flota img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+body[data-empresa="milano"] .flota img{object-position:55% 62%}
+.flota figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 16px;color:#fff;font-size:16px;background:linear-gradient(transparent,rgba(5,15,45,.82))}
+.flota figcaption span{font-size:13.5px;opacity:.85;margin-left:6px}
+@media (max-width:760px){.flota{aspect-ratio:4/3}.flota img{object-position:42% 55%}body[data-empresa="milano"] .flota img{object-position:62% 55%}.flota figcaption span{display:block;margin:2px 0 0}}
