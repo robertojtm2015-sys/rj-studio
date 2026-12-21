@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4.3">
+<link rel="stylesheet" href="styles.css?v=4.5">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -48,7 +48,9 @@
 </header>
 
 <main id="inicio">
-  <section class="hero" aria-labelledby="titulo">
+  <section class="hero hero-full" aria-labelledby="titulo">
+    <picture class="hf-bg"><source id="heroSrcM" media="(max-width: 699px)" srcset="img/galpon-jlv-v-720.webp 720w, img/galpon-jlv-v-1080.webp 1080w" sizes="100vw"><img id="heroImg" src="img/galpon-jlv-1280.webp" srcset="img/galpon-jlv-1280.webp 1280w, img/galpon-jlv-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+    <p class="sample-flag" id="heroFlag">Imagen de muestra · generada con IA</p>
     <div class="hero-main">
       <p class="eyebrow" data-t="zona">Carúpano · Estado Sucre</p>
       <h1 id="titulo">Distribución mayorista desde Carúpano</h1>
@@ -60,30 +62,8 @@
           <button class="btn primary" type="submit">Consultar despacho</button>
         </div>
       </form>
-      <a class="btn secondary" href="#catalogo">Ver productos y precios</a>
-      <div class="hero-brands" id="redesMarcas" hidden>
-        <p>Marcas que mostramos en redes</p>
-        <ul id="redesLista"></ul>
-      </div>
+      <a class="btn secondary hf-sec" href="#catalogo">Ver productos y precios</a>
     </div>
-    <figure class="hero-img">
-      <picture><source id="heroSrcM" media="(max-width: 599px)" srcset="img/portada-jlv-movil-720.webp 720w, img/portada-jlv-movil-1080.webp 1080w" sizes="100vw"><img id="heroImg" src="img/portada-jlv-800.webp" srcset="img/portada-jlv-800.webp 800w, img/portada-jlv-1440.webp 1440w" sizes="(min-width: 960px) 46vw, 100vw" width="1440" height="1080" alt="" fetchpriority="high"></picture>
-      <button type="button" class="hero-offer" data-ver="p0" data-promo>
-        <span class="ho-tag">Oferta de muestra</span>
-        <span class="ho-name" id="hoName">Aceite vegetal · Caja de 12 × 1 L</span>
-        <span class="ho-short" id="hoShort">Aceite vegetal · 12 × 1 L</span>
-        <span class="ho-price" id="hoPrice">$24,90 por caja</span>
-        <span class="ho-cta">Ver oferta</span>
-      </button>
-      <figcaption class="sample-flag" id="heroFlag">Imagen de muestra · generada con IA</figcaption>
-    </figure>
-  </section>
-
-  <section class="ship-week" id="proximos" aria-labelledby="t-semana">
-    <div class="week-head"><h2 id="t-semana" tabindex="-1">Próximos despachos</h2><a class="more" href="#despacho">Ver el mapa de rutas</a></div>
-    <div class="prox-sel" id="proxSel" aria-live="polite"></div>
-    <div class="prox-rutas" id="proxRutas"></div>
-    <p class="prox-key"><span class="tag t-sample">Horario de muestra</span> Días y horas de ejemplo: ventas confirma cada despacho. <span class="tag t-tbc">Zona por confirmar</span> La empresa todavía no confirmó que atiende esa zona.</p>
   </section>
 
   <section class="offers" id="ofertas" aria-labelledby="t-ofertas">
@@ -107,6 +87,19 @@
       </div>
     </div>
   </section>
+
+  <div class="hero-brands" id="redesMarcas" hidden>
+    <p>Marcas que mostramos en redes</p>
+    <ul id="redesLista"></ul>
+  </div>
+
+  <section class="ship-week" id="proximos" aria-labelledby="t-semana">
+    <div class="week-head"><h2 id="t-semana" tabindex="-1">Próximos despachos</h2><a class="more" href="#despacho">Ver el mapa de rutas</a></div>
+    <div class="prox-sel" id="proxSel" aria-live="polite"></div>
+    <div class="prox-rutas" id="proxRutas"></div>
+    <p class="prox-key"><span class="tag t-sample">Horario de muestra</span> Días y horas de ejemplo: ventas confirma cada despacho. <span class="tag t-tbc">Zona por confirmar</span> La empresa todavía no confirmó que atiende esa zona.</p>
+  </section>
+
 
   <section class="brand-strip" id="marcasSec" aria-labelledby="t-marcas" hidden>
     <h2 id="t-marcas">Marcas que distribuimos</h2>
@@ -381,7 +374,7 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=4.3" defer></script>
-<script src="auto.js?v=4.3" defer></script>
+<script src="app.js?v=4.5" defer></script>
+<script src="auto.js?v=4.5" defer></script>
 </body>
 </html>

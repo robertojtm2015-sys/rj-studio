@@ -4,7 +4,7 @@
 const EMPRESAS = {
   jlv: {
     nombre: "Comercializadora JLV", nombreCorto: "Comercializadora JLV", sigla: "JLV",
-    h1: "Distribución mayorista|desde Carúpano",
+    h1: "Llena tus anaqueles|desde Carúpano",
     /* Marcas que aparecen claramente en publicaciones propias de @comercializadorajlv (revisado el 21/12/2026).
        Sin logos: no hay archivos oficiales autorizados. Coca-Cola queda pendiente: no se pudo abrir la publicación. */
     redes: [
@@ -13,7 +13,7 @@ const EMPRESAS = {
       { n: "Tang", post: "https://www.instagram.com/reel/DZw95pixfdx/", prod: "Tang Té de Durazno" },
       { n: "Vaseline", post: "https://www.instagram.com/reel/DbBFo6DO_ja/", prod: "Crema Vaseline" },
     ],
-    zona: "Mayorista · Carúpano, Estado Sucre",
+    zona: "Distribución mayorista · Carúpano, Estado Sucre",
     linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios del Estado Sucre.",
     sobre: "Comercializadora JLV es una distribuidora con sede en Carúpano que atiende comercios del Estado Sucre.",
     rif: "",
@@ -21,7 +21,7 @@ const EMPRESAS = {
     lineaCorta: "Víveres, bebidas y limpieza por caja y por bulto.",
     promo: { id: "p0", usd: 24.9, corto: "Aceite vegetal · 12 × 1 L", post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
     destacados: ["p1", "p3", "p13"], zonaDemo: "Carúpano",
-    foto: { img: "portada-jlv", w: 1440, alt: "Imagen de muestra generada con IA: estanterías con cajas de despacho y muelles de carga" },
+    foto: { img: "galpon-jlv", alt: "Imagen de muestra generada con IA: galpón con estanterías de cajas, muelles de carga y mercancía lista para despacho" },
     fotoEmpresa: null,
     /* Lista de referencia para validar con la empresa. Solo se publica una marca cuando
        la relación está confirmada (confirmada: true); con logo solo si hay archivo oficial autorizado. */
@@ -36,10 +36,10 @@ const EMPRESAS = {
   },
   milano: {
     nombre: "Productos Milano", nombreCorto: "Productos Milano", sigla: "M",
-    h1: "Compra al mayor|para tu negocio",
+    h1: "Tu pedido al mayor,|en minutos",
     /* Pendiente: no se pudieron abrir las publicaciones de @productosmilano.ve para comprobar marcas. */
     redes: [],
-    zona: "Mayorista · Oriente de Venezuela",
+    zona: "Compra al mayor para tu negocio · Oriente de Venezuela",
     linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, con despacho desde Carúpano y Cumaná y presencia en Margarita (zonas y días de muestra).",
     sobre: "Productos Milano (Promilca C.A.) distribuye desde Carúpano y Cumaná y tiene presencia en la Isla de Margarita. Se presenta como «Distribuidor #1 en el Oriente del país».",
     rif: "Promilca C.A. · RIF J-30110502-8",
@@ -47,7 +47,7 @@ const EMPRESAS = {
     lineaCorta: "Víveres por caja y por bulto: Carúpano, Cumaná y Margarita (zonas de muestra).",
     promo: { id: "p2", usd: 20.4, corto: "Harina de maíz · 20 × 1 kg", post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
     destacados: ["p15", "p0", "p20"], zonaDemo: "Cumaná",
-    foto: { img: "portada-milano", w: 1600, alt: "Imagen de muestra generada con IA: bulto de harina de maíz abierto entre cajas y surtido de víveres" },
+    foto: { img: "galpon-milano", alt: "Imagen de muestra generada con IA: galpón con estanterías altas, montacargas y surtido de víveres en paletas" },
     fotoEmpresa: { src: "img/surtido-milano-800.webp", srcset: "img/surtido-milano-800.webp 800w, img/surtido-milano-1200.webp 1200w", alt: "Imagen de muestra generada con IA: estanterías altas con paletas de víveres", pie: "Imagen de muestra generada con IA para ilustrar el surtido. No muestra instalaciones reales de la empresa." },
     marcas: [["Nestlé"], ["Maggi"], ["Savoy"], ["Rosal"], ["Ronco"], ["La Campiña"]].map(([n]) => ({ n, confirmada: false, logo: null })),
     datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
@@ -167,7 +167,7 @@ function aplicarEmpresa(id) {
   document.body.dataset.empresa = estado.empresa;
   $("#promoImg").src = `img/p/${pr.f}.webp`; $("#t-promo").textContent = pr.n; $("#promoPres").textContent = pr.p;
   $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`;
-  $("#hoName").textContent = `${pr.n} · ${pr.p}`; $("#hoShort").innerHTML = e.promo.corto.split(" · ").map((x) => `<span class="nw">${x}</span>`).join(" · "); $("#hoPrice").textContent = `${usd(pr.usd)} por ${unidad(pr)}`; $("#promoAntes").textContent = usd(pr.antes);
+  $("#promoAntes").textContent = usd(pr.antes);
   $("#igProd").innerHTML = e.promo.post; $("#igFicha").textContent = e.promo.ficha;
   $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
   document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
@@ -183,8 +183,8 @@ function aplicarEmpresa(id) {
   $("#zonaAliado").innerHTML = opts; $("#etaZona").innerHTML = opts;
   $("#heroZona").innerHTML = opts + '<option value="otra">Otra zona</option>';
   estado.zona = e.zonaDemo; estado.origen = "Web"; borrador = null;
-  const hi = $("#heroImg"); hi.src = `img/${e.foto.img}-800.webp`; hi.srcset = `img/${e.foto.img}-800.webp 800w, img/${e.foto.img}-${e.foto.w}.webp ${e.foto.w}w`; hi.alt = e.foto.alt;
-  $("#heroSrcM").srcset = `img/${e.foto.img}-movil-720.webp 720w, img/${e.foto.img}-movil-1080.webp 1080w`;
+  const hi = $("#heroImg"); hi.src = `img/${e.foto.img}-1280.webp`; hi.srcset = `img/${e.foto.img}-1280.webp 1280w, img/${e.foto.img}-1920.webp 1920w`; hi.alt = e.foto.alt;
+  $("#heroSrcM").srcset = `img/${e.foto.img}-v-720.webp 720w, img/${e.foto.img}-v-1080.webp 1080w`;
   const cf = $("#coFoto"); cf.hidden = !e.fotoEmpresa;
   cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" srcset="${e.fotoEmpresa.srcset}" sizes="(min-width: 960px) 560px, 100vw" alt="${e.fotoEmpresa.alt}" width="1200" height="900" loading="lazy"><figcaption>${e.fotoEmpresa.pie}</figcaption>` : "";
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
@@ -666,8 +666,8 @@ function cambiar(id, d) {
   const b = $("#badge"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
 }
 
-function abrir() { if (paso === "recibida") paso = "carrito"; $("#pedido").hidden = false; $("#scrim").hidden = false; $("#abrirPedido").setAttribute("aria-expanded", "true"); pintarPedido(); $("#cerrarPedido").focus(); }
-function cerrar(foco = true) { $("#pedido").hidden = true; $("#scrim").hidden = true; $("#abrirPedido").setAttribute("aria-expanded", "false"); if (paso === "recibida") paso = "carrito"; pintarPedido(); if (foco) $("#abrirPedido").focus(); }
+function abrir() { if (paso === "recibida") paso = "carrito"; document.body.classList.add("pedido-abierto"); $("#pedido").hidden = false; $("#scrim").hidden = false; $("#abrirPedido").setAttribute("aria-expanded", "true"); pintarPedido(); $("#cerrarPedido").focus(); }
+function cerrar(foco = true) { document.body.classList.remove("pedido-abierto"); $("#pedido").hidden = true; $("#scrim").hidden = true; $("#abrirPedido").setAttribute("aria-expanded", "false"); if (paso === "recibida") paso = "carrito"; pintarPedido(); if (foco) $("#abrirPedido").focus(); }
 
 function verProducto(id, desdeIG) {
   if (desdeIG) estado.origen = "Instagram";
@@ -868,10 +868,10 @@ document.addEventListener("DOMContentLoaded", () => {
   cfp.addEventListener("click", (e) => { const op = e.target.closest(".cf-op"); if (!op) return; cfCerrar(false); if (op.dataset.cf === "pedido") abrir(); });
   document.addEventListener("click", (e) => { if (!cfp.hidden && !cf.contains(e.target)) cfCerrar(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cfp.hidden) cfCerrar(true); });
-  /* Si el globo taparía un botón de la portada, se aparta hasta que el botón deja de estar debajo. */
-  const choca = () => { const r = cfb.getBoundingClientRect(); return [...document.querySelectorAll("#consulta button, #heroZona, .hero .btn.secondary, #redesLista a")].some((el) => { const q = el.getBoundingClientRect(); return q.width && q.left < r.right + 6 && q.right > r.left - 6 && q.top < r.bottom + 6 && q.bottom > r.top - 6; }); };
-  let cfRaf = 0; const cfRevisar = () => { cancelAnimationFrame(cfRaf); cfRaf = requestAnimationFrame(() => { cf.classList.remove("oculto"); if (cfp.hidden && choca()) cf.classList.add("oculto"); }); };
-  addEventListener("scroll", cfRevisar, { passive: true }); addEventListener("resize", cfRevisar); cfRevisar();
+
+  /* El globo no flota sobre formularios: se aparta con el pedido abierto o al escribir en un campo. */
+  document.addEventListener("focusin", (e) => { if (e.target.matches("input:not([type=radio]):not([type=checkbox]), textarea") && !cf.contains(e.target)) document.body.classList.add("escribiendo"); });
+  document.addEventListener("focusout", () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches("input:not([type=radio]):not([type=checkbox]), textarea")) document.body.classList.remove("escribiendo"); }, 50));
   addEventListener("hashchange", modoVentas);
   modoVentas();
   /* Enlace directo a un producto: ?producto=p0 (y &origen=instagram desde la conversación simulada). */
