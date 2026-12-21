@@ -10,6 +10,7 @@ const EMPRESAS = {
     sobre: "Comercializadora JLV es una distribuidora con sede en Carúpano que atiende comercios del Estado Sucre.",
     rif: "",
     logo: "img/logo-jlv-wide.webp", logoW: 82,
+    marcas: ["Coca-Cola", "Parmalat", "Treo", "Tu Cereal", "Del Corral"],
     datos: [["Sede", "Carúpano, Estado Sucre"], ["Presencia confirmada", "Carúpano y Cumaná", "Según sus publicaciones públicas"], ["Instagram", "@comercializadorajlv"], ["Dirección, RIF y teléfono", "Por confirmar con la empresa"]],
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Sede en Carúpano (perfil de la empresa en LinkedIn e Instagram: «Estado Sucre»)."],
@@ -26,6 +27,7 @@ const EMPRESAS = {
     sobre: "Productos Milano (Promilca C.A.) distribuye desde Carúpano y Cumaná y tiene presencia en la Isla de Margarita. Se presenta como «Distribuidor #1 en el Oriente del país».",
     rif: "Promilca C.A. · RIF J-30110502-8",
     logo: "img/logo-milano.webp", logoW: 42,
+    marcas: ["Maggi", "Savoy", "Toronto", "Parmalat", "Coca-Cola"],
     datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Almacén en la calle Monagas, edificio Promilca, sector Mercado Principal."],
@@ -144,6 +146,7 @@ function aplicarEmpresa(id) {
   $("#heroRes").innerHTML = "";
   $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<tr><td>${z}${s === "tbc" ? '<span class="tbc">por confirmar</span>' : ""}</td><td>${diasTxt(d)}</td></tr>`).join("");
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
+  $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
   $("#minimoTxt").textContent = usd(e.minimo); $("#minimoPaso").textContent = usd(e.minimo);
   pintarMapa(e);
   try { const u = new URL(location.href); u.searchParams.set("empresa", estado.empresa); history.replaceState(null, "", u); } catch (_) {}
@@ -359,7 +362,7 @@ function accionHTML(p) {
 }
 function subHTML(p) {
   const n = estado.carrito.get(p.id) || 0;
-  return n ? `<p class="sub">${n} × ${usd(p.usd)} = <b>${usd(p.usd * n)}</b></p>` : "";
+  return n ? `<p class="sub"><span>En tu pedido</span><b>${usd(p.usd * n)}</b><small>${n} × ${usd(p.usd)}</small></p>` : "";
 }
 function pintarProductos() {
   const q = sinTilde(estado.q.trim());
@@ -405,6 +408,9 @@ function cerrar(foco = true) { $("#pedido").hidden = true; $("#scrim").hidden = 
 
 function whatsapp(texto) { window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener"); }
 
+function tasaHTML(v, nota) {
+  return `<span class="rate-ic" aria-hidden="true">$</span><span class="rate-val"><b>1 USD = ${bs(v)}</b><small>${nota}</small></span><span class="rate-tag">Precios en dólares y bolívares</span>`;
+}
 async function cargarTasa() {
   try {
     const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
@@ -414,10 +420,10 @@ async function cargarTasa() {
     if (!r.ok || !(v > 0)) throw new Error("sin tasa");
     estado.tasa = v; estado.tasaReal = true;
     const f = j.fechaActualizacion ? new Date(j.fechaActualizacion).toLocaleDateString("es-VE") : "hoy";
-    $("#tasa").textContent = `Tasa BCV del ${f}: ${bs(v)} por $`;
+    $("#tasa").innerHTML = tasaHTML(v, `Tasa oficial BCV del ${f}`);
   } catch (_) {
     estado.tasa = TASA_EJEMPLO; estado.tasaReal = false;
-    $("#tasa").textContent = `Tasa de ejemplo: ${bs(TASA_EJEMPLO)} por $ (en la versión real se actualiza sola con el BCV)`;
+    $("#tasa").innerHTML = tasaHTML(TASA_EJEMPLO, "Tasa de ejemplo · en la versión real se actualiza sola con el BCV");
   }
   pintarProductos(); pintarPedido();
 }

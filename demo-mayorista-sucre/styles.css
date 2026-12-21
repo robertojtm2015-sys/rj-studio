@@ -471,3 +471,27 @@ select:focus,input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 
 .price b{display:flex;align-items:baseline}
 .sub{margin:8px 0 0;font-size:14px;color:var(--ink2);text-align:center;font-variant-numeric:lining-nums tabular-nums}
 .sub b{color:var(--navy);font-weight:700}
+/* Línea azul bajo los títulos de sección */
+.sec-head h2,.company h2{position:relative;padding-bottom:12px}
+.sec-head h2::after,.company h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:var(--act)}
+.main-nav a[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--act)}
+/* Tasa del día */
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--act);border-radius:var(--r);background:#fff;max-width:640px}
+.rate-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;flex:none}
+.rate-val{display:grid;gap:2px;flex:1;min-width:180px}
+.rate-val b{font-size:18px;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.rate-val small{font-size:13px;color:var(--muted)}
+.rate-tag{font-size:13px;font-weight:600;color:var(--navy);background:var(--act-soft);padding:4px 10px;border-radius:4px}
+/* Subtotal en la tarjeta */
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--act-soft);text-align:left}
+.sub span{font-size:13px;color:var(--navy)}
+.sub b{font-size:17px}
+/* Marcas */
+.brands{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.brands li{display:grid;place-items:center;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:700 20px/1.1 var(--display);color:var(--navy);text-align:center;letter-spacing:.01em}
+.brands-note{margin-top:8px;color:var(--muted)}
+#productos,.empty-state#vacio{scroll-margin-top:80px}.catalog{min-height:100vh}
+.sub{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:0}
+.sub small{grid-column:1/-1;font-size:13px;color:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+.company h3{margin-top:28px}
+.brands{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
