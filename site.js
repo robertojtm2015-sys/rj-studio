@@ -16,8 +16,8 @@
       cta: "Angebot anfragen",
       eye: "Digitalstudio von Roberto J. in Leipzig",
       h1: "Webdesign und Automatisierung für Vertrieb und Kundenservice",
-      lead: "Ich baue Websites und Systeme, mit denen Sie besser verkaufen und Kunden besser betreuen: Kataloge mit Bestellfunktion, Online-Angebote und automatische Benachrichtigungen für Ihre Kunden und Ihr Team.",
-      leadS: "Websites mit Bestellungen und Angeboten, dazu automatische Benachrichtigungen für Kunden und Team.",
+      lead: "Ich baue Websites und Systeme, mit denen Sie besser verkaufen und Kunden besser betreuen: Kataloge mit Bestellfunktion, Online-Angebote und automatische Benachrichtigungen. Für Unternehmen jeder Art, in jedem Land.",
+      leadS: "Websites mit Bestellungen und Angeboten, dazu automatische Benachrichtigungen. Für Unternehmen jeder Art, weltweit.",
       a1: "Projekte ansehen", a2: "Angebot anfragen",
       note: "Ich arbeite aus der Ferne mit Kunden aus aller Welt. Betreuung auf Spanisch und Deutsch.",
       tDemo: "Demo", tryIt: "Demo ausprobieren",
@@ -25,7 +25,7 @@
       altHero: "Demo Großhandel: Startseite mit Angebot, Lieferabfrage und Katalog",
       altPhone: "Dieselbe Demo auf dem Handy: eine simulierte Instagram-Aktion mit Preis pro Karton",
       pT: "Arbeiten, die Sie sich ansehen können",
-      pS: "Bei jedem Projekt steht, was es ist – Demo, Kundenprojekt oder eigenes Projekt – und wie weit es ist. Ich zeige keine Kennzahlen und keine Kunden, die ich nicht belegen kann.",
+      pS: "Ich arbeite mit Unternehmen jeder Art, in jedem Land. Bei jedem Projekt steht, was es ist und wie weit es ist – ich zeige keine Kennzahlen und keine Kunden, die ich nicht belegen kann.",
       tInter: "Interaktiv", hProb: "Das Problem", hBuilt: "Was ich gebaut habe", hSee: "Was Sie sehen können",
       m1p: "Ein Großhändler bekommt Bestellungen per WhatsApp und Telefon. Kunden fragen Preise einzeln ab, das Team tippt Bestellungen von Hand ab, und niemand weiß genau, wann der Lkw kommt.",
       m1b: "<li>Katalog pro Karton und Gebinde, mit Preisen in Dollar und Bolívar, Angeboten und Suche.</li><li>Lieferabfrage nach Gebiet: nächster Tourtag, Bestellschluss und Karte.</li><li>Anfrage ohne Kundenkonto, mit Zusammenfassung und Referenznummer.</li><li>Verkaufseingang mit Status („Neu“, „In Prüfung“, „Bestätigt“) und Kundenbenachrichtigung per WhatsApp, E-Mail oder Instagram – in der Demo simuliert.</li><li>Weg von einer Instagram-Aktion direkt zum passenden Produkt.</li>",
@@ -42,10 +42,10 @@
       c3bar: "Anbieter für Industriebedarf",
       altSum: "Startseite der englischen Website: Überschrift, Versandkarte und Feld für eine Angebotsanfrage",
       tDev: "In Entwicklung",
-      c3a: "Industriebedarf", c3b: "Website und Angebotsanfragen",
+      c3a: "Industriebedarf", c3b: "Mehrsprachige Website, Angebote und Automatisierung",
       m3p: "Ein Anbieter von Ausrüstung und Material für Öl und Gas, Petrochemie und Energie wollte sich Einkaufsteams in mehreren Ländern seriös präsentieren und vollständige Angebotsanfragen (RFQ) erhalten.",
-      m3b: "<li>Website auf Englisch, mit Spanisch, Portugiesisch und Französisch.</li><li>Produktkatalog nach Kategorie und Branche.</li><li>Formular für Angebotsanfragen und Auftragsverfolgung, vorerst mit Beispieldaten.</li><li>Firmenpräsentation und Markenpaket.</li><li>Automatisierungsoberflächen (Kundenportal, Angebotsannahme und internes Dashboard) mit Beispieldaten entworfen, noch nicht angebunden.</li>",
-      m3s: "Diese Screenshots. Die komplette Website zeige ich in einem Gespräch; Kundenname und Link veröffentliche ich, sobald der Kunde zustimmt.",
+      m3b: "<li>Website auf Englisch, mit Spanisch, Portugiesisch und Französisch.</li><li>Katalog nach Kategorie und Branche, mit einer eigenen Suchmaschinen-Seite pro Kategorie.</li><li>Formular für Angebotsanfragen (RFQ) und Auftragsverfolgung.</li><li>Kundenportal, Angebotsannahme mit einem Klick, Preisanfragen an Lieferanten und Management-Dashboard.</li><li>Automatisierung mit Google Sheets und Apps Script: erfasst jede Anfrage, bestätigt dem Kunden, informiert den Vertrieb, erstellt das Angebot als PDF und fasst nach.</li><li>Firmenpräsentation und Markenpaket.</li>",
+      m3s: "Diese Screenshots. Alles läuft mit Beispieldaten und ist noch nicht mit den Konten des Kunden verbunden. Die komplette Website zeige ich in einem Gespräch; Name und Link veröffentliche ich, sobald der Kunde zustimmt.",
       askDemo: "Vorführung im Gespräch anfragen",
       tPrev: "Vorschau", c4t: "Kurse und Beratung in Radiologie",
       m4: "Website auf Spanisch und Deutsch mit animierter Startseite und Buchung von Modulen und Beratungen. Enthält noch Entwurfshinweise bis zur finalen Version.",
@@ -102,6 +102,25 @@
       outL: "Vorbereitete Nachricht", copyMsg: "Nachricht kopieren", openMail: "Mail-App erneut öffnen",
       ftS: "© 2026 RJ Studio · Roberto J. Diese Website verwendet keine Cookies und keine Analyse. Das Formular sendet keine Daten, es bereitet nur eine E-Mail in Ihrer App vor.",
       ftDemo: "Großhandels-Demo",
+      tFlag: "Leitprojekt",
+      sum1: "Website auf Englisch, Spanisch, Portugiesisch und Französisch für einen Öl- und Gaszulieferer, mit Katalog, Angebotsanfragen und anschlussfertigen Automatisierungen.",
+      sum2: "Interaktive Demo: von einer Instagram-Aktion bis zum Verkaufseingang, mit Lieferung nach Gebiet und Kundenbenachrichtigungen.",
+      sum3: "Veröffentlichte Website mit Terminanfrage, Behandlungsrechner und WhatsApp-Button.",
+      sum4: "Website auf Spanisch und Deutsch für Online-Kurse und -Beratung in Radiologie, mit Buchung per WhatsApp.",
+      dS: "Problem, Lösung und was Sie sehen können",
+      ringL: "Ausgewählte Projekte", flL: "Schritte der Automatisierung", stL: "Meine Arbeitsweise, Schritt für Schritt",
+      labL: "Labor",
+      hint: "Ziehen zum Drehen. Tippen Sie auf ein Projekt, um es anzusehen.",
+      swipe: "Wischen, um mehr zu sehen",
+      pause: "Animation anhalten",
+      play: "Animation fortsetzen",
+      altSumM: "Dieselbe Website auf dem Handy",
+      altMavM: "Dieselbe Website auf dem Handy",
+      altMav: "Startseite der Website von Maverly Tenías",
+      altRsD: "Startseite der Website von R,S Bienestar",
+      m4p: "Eine Radiologie-Fachkraft wollte Online-Kurse und Beratung anbieten, etwa zur Anerkennung des Abschlusses in Deutschland, und Buchungen ohne langes Hin und Her erhalten.",
+      m4b: "<li>Website auf Spanisch und Deutsch, zuerst fürs Handy gedacht.</li><li>Module und Beratungen klar erklärt, für jede Zielgruppe.</li><li>Buchungsbutton für WhatsApp mit vorformulierter Nachricht.</li>",
+      m4s: "Die veröffentlichte Vorschau. Sie enthält noch Entwurfshinweise bis zur finalen Version.",
       _err: { nombre: "Bitte geben Sie Ihren Namen ein.", correo: "Bitte geben Sie eine gültige E-Mail-Adresse ein.", mensaje: "Bitte beschreiben Sie kurz, was Sie brauchen." },
       _copied: "Kopiert", _copyFail: "Bitte manuell kopieren",
       _subj: { cot: "Angebotsanfrage", llamada: "Gesprächsanfrage" },
@@ -117,8 +136,8 @@
       cta: "Request a quote",
       eye: "Roberto J.’s digital studio in Leipzig",
       h1: "Web design and automation for sales and customer service",
-      lead: "I build websites and systems that help you sell and look after customers better: catalogues with ordering, online quotes and automatic updates for your customers and your team.",
-      leadS: "Websites with orders and quotes, plus automatic updates for your customers and your team.",
+      lead: "I build websites and systems that help you sell and look after customers better: catalogues with ordering, online quotes and automatic updates. For businesses of every kind, anywhere in the world.",
+      leadS: "Websites with orders and quotes, plus automatic updates. For businesses of every kind, anywhere.",
       a1: "See projects", a2: "Request a quote",
       note: "I work remotely with clients anywhere. Support in Spanish and German; this English version is for reference.",
       tDemo: "Demo", tryIt: "Try the demo",
@@ -126,7 +145,7 @@
       altHero: "Wholesale demo: home page with the offer, the delivery check and the catalogue",
       altPhone: "The same demo on a phone: a simulated Instagram promo with the price per box",
       pT: "Work you can look at",
-      pS: "Each case says what it is (a demo, a client project or my own project) and where it stands. I don’t show metrics or clients I can’t back up.",
+      pS: "I work with businesses of every kind, in any country. Each case says what it is and where it stands; I don’t show metrics or clients I can’t back up.",
       tInter: "Interactive", hProb: "The problem", hBuilt: "What I built", hSee: "What you can see",
       m1p: "A wholesale distributor takes orders over WhatsApp and the phone. Customers ask for prices one by one, the team copies orders by hand, and nobody knows for sure when the truck is coming.",
       m1b: "<li>Catalogue by box and by bundle, with prices in dollars and bolívars, offers and search.</li><li>Delivery check by area: next route day, order cut-off and map.</li><li>Request without an account, with a summary and a reference number.</li><li>Sales inbox with statuses (“New”, “In review”, “Confirmed”) and customer updates by WhatsApp, email or Instagram, simulated in the demo.</li><li>A path from an Instagram promo straight to the right product.</li>",
@@ -143,10 +162,10 @@
       c3bar: "Industrial supplies provider",
       altSum: "Home page of the English website: headline, shipping map and a field to request a quote",
       tDev: "In development",
-      c3a: "Industrial supplies", c3b: "Website and quote requests",
+      c3a: "Industrial supplies", c3b: "Multilingual website, quotes and automation",
       m3p: "A supplier of equipment and materials for oil and gas, petrochemicals and energy needed to present itself credibly to purchasing teams in several countries and receive complete requests for quotation (RFQ).",
-      m3b: "<li>Website in English, with Spanish, Portuguese and French versions.</li><li>Product catalogue by category and by industry.</li><li>RFQ form and order tracking, with sample data for now.</li><li>Company capability statement and brand kit.</li><li>Automation screens (client portal, quote acceptance and internal dashboard) designed with sample data and not yet connected.</li>",
-      m3s: "These screenshots. I show the full site on a call; the client’s name and link will be published once the client approves.",
+      m3b: "<li>Website in English, with Spanish, Portuguese and French versions.</li><li>Catalogue by category and industry, with its own search-friendly page for each category.</li><li>RFQ form and order tracking.</li><li>Client portal, one-click quote acceptance, price requests to suppliers and a management dashboard.</li><li>Automation in Google Sheets and Apps Script: logs every request, confirms to the client, alerts sales, creates the quote as a PDF and follows up.</li><li>Company capability statement and brand kit.</li>",
+      m3s: "These screenshots. Everything runs on sample data and isn’t connected to the client’s accounts yet. I show the full site on a call; the client’s name and link will be published once the client approves.",
       askDemo: "Ask for a walkthrough on a call",
       tPrev: "Preview", c4t: "Radiology courses and advice",
       m4: "Website in Spanish and German with an animated home page and booking for modules and advice sessions. Draft notices stay until the final version.",
@@ -203,6 +222,25 @@
       outL: "Prepared message", copyMsg: "Copy message", openMail: "Open the email again",
       ftS: "© 2026 RJ Studio · Roberto J. This site uses no cookies or analytics. The form sends no data; it only prepares an email in your app.",
       ftDemo: "Wholesale demo",
+      tFlag: "Flagship project",
+      sum1: "A website in English, Spanish, Portuguese and French for an oil and gas supplier, with a catalogue, quote requests and automations ready to connect.",
+      sum2: "Interactive demo: from an Instagram promo to the sales inbox, with delivery by area and customer updates.",
+      sum3: "A live website with appointment requests, a treatment estimator and a WhatsApp button.",
+      sum4: "A website in Spanish and German for online radiology classes and advice, with booking via WhatsApp.",
+      dS: "Problem, solution and what you can see",
+      ringL: "Featured projects", flL: "Automation steps", stL: "How I work, step by step",
+      labL: "Lab",
+      hint: "Drag to spin. Tap a project to see it.",
+      swipe: "Swipe to see more",
+      pause: "Pause animation",
+      play: "Resume animation",
+      altSumM: "The same website on a phone",
+      altMavM: "The same website on a phone",
+      altMav: "Home page of Maverly Tenías’s website",
+      altRsD: "Home page of the R,S Bienestar website",
+      m4p: "A radiographer wanted to offer online classes and advice, for example on getting a qualification recognised in Germany, and take bookings without lots of back-and-forth messages.",
+      m4b: "<li>Website in Spanish and German, designed for phones first.</li><li>Modules and advice sessions explained clearly for each type of student.</li><li>A button to book via WhatsApp with the message already written.</li>",
+      m4s: "The published preview. It keeps draft notices until the final version.",
       _err: { nombre: "Please enter your name.", correo: "Please enter a valid email address.", mensaje: "Please tell me briefly what you need." },
       _copied: "Copied", _copyFail: "Please copy it manually",
       _subj: { cot: "Quote request", llamada: "Call request" },
@@ -211,6 +249,7 @@
     }
   };
   var ES_EXTRA = {
+    pause: "Pausar animación", play: "Reanudar animación",
     _err: { nombre: "Escribe tu nombre.", correo: "Escribe un correo válido.", mensaje: "Cuéntame brevemente qué necesitas." },
     _copied: "Copiado", _copyFail: "Cópialo a mano",
     _subj: { cot: "Solicitud de cotización", llamada: "Solicitud de llamada" },
@@ -243,6 +282,7 @@
     var err = $("#err"); if (err && err.textContent) { err.textContent = ""; }
     if (save) { try { localStorage.setItem("rj-lang", l); } catch (e) { /* sin almacenamiento */ } }
     var out = $("#out"); if (out && !out.hidden) buildDraft();
+    if (typeof ready !== "undefined" && ready) { syncMotionBtn(); sizeNet(); }
   }
 
   $$(".lang button").forEach(function (b) {
@@ -285,6 +325,271 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
+
+
+  /* ---------- Movimiento: rueda 3D de proyectos y fondo animado ---------- */
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionOff = false, heroVisible = true, ready = false;
+  var motionB = $("#motionB"), motionT = $("#motionT");
+  function syncMotionBtn() {
+    if (!motionB) return;
+    motionB.setAttribute("aria-pressed", String(motionOff));
+    motionT.textContent = t(motionOff ? "play" : "pause");
+  }
+  syncMotionBtn();
+  if (motionB) motionB.addEventListener("click", function () { motionOff = !motionOff; syncMotionBtn(); kickRing(); kickNet(); });
+
+  /* Rueda */
+  var stage = $("#stage"), ring = $("#ring"), rcs = $$(".rc");
+  var N = rcs.length, STEP = 360 / N, ang = 0, vel = 0, spd = 0, R = 300, CW = 150;
+  var AUTO = -0.0065;                 /* grados por milisegundo: avanza solo, sin prisa */
+  var frontEl = null, drag = null, hold = 0, hover = false, focusIn = false, target = null, last = 0, raf = 0, dragEnd = 0;
+
+  function norm(a) { return ((a % 360) + 540) % 360 - 180; }
+  function layout() {
+    if (!ring) return;
+    CW = rcs[0].offsetWidth || 150;
+    R = Math.round((CW / 2 + CW * 0.17) / Math.tan(Math.PI / N));
+    rcs.forEach(function (c, i) { c.style.transform = "rotateY(" + (i * STEP) + "deg) translateZ(" + R + "px)"; });
+    render();
+  }
+  function render() {
+    ring.style.transform = "translateZ(" + (-R) + "px) rotateY(" + ang.toFixed(3) + "deg)";
+    for (var i = 0; i < N; i++) {
+      var a = norm(i * STEP + ang), k = Math.cos(a * Math.PI / 180), c = rcs[i];
+      var o = k <= 0.03 ? 0 : Math.min(1, 0.16 + 0.84 * Math.pow(k, 1.7));
+      if (!c._ph) { c._ph = c.querySelector(".ph"); c._cap = c.querySelector(".cap"); }
+      c._ph.style.setProperty("--dim", (1 - o).toFixed(3));
+      var cv1 = k > 0.78 ? "1" : "0";
+      if (c._cap.style.opacity !== cv1) c._cap.style.opacity = cv1;
+      c.style.pointerEvents = Math.abs(a) < STEP * 0.55 ? "auto" : "none";
+      var f = Math.abs(a) < STEP / 2;
+      if (f !== c._f) {
+        c._f = f; c.classList.toggle("front", f);
+        c.tabIndex = f ? 0 : -1;
+        if (f) { c.removeAttribute("aria-hidden"); frontEl = c; } else c.setAttribute("aria-hidden", "true");
+      }
+    }
+  }
+  function autoWanted() { return !(RM || motionOff || hover || focusIn || Date.now() < hold); }
+  function frame(ts) {
+    raf = 0;
+    var dt = Math.min(48, ts - (last || ts)); last = ts;
+    if (drag) { /* el ángulo lo marca el dedo o el ratón */ }
+    else if (target !== null) {
+      var d = target - ang; ang += d * Math.min(1, dt / 160); spd = 0; vel = 0;
+      if (Math.abs(d) < 0.03) { ang = target; target = null; }
+    } else if (Math.abs(vel) > 0.0005) {
+      ang += vel * dt; vel *= Math.pow(0.94, dt / 16);
+    } else {
+      vel = 0;
+      var want = autoWanted() ? AUTO : 0;
+      spd += (want - spd) * Math.min(1, dt / 900);
+      ang += spd * dt;
+    }
+    if (Math.abs(ang) > 3600) ang = norm(ang);
+    render();
+    var busy = drag || target !== null || Math.abs(vel) > 0.0005 || Math.abs(spd) > 0.00003 || !(RM || motionOff || hover || focusIn);
+    if (busy && heroVisible && !document.hidden) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kickRing() { if (ring && !raf) raf = requestAnimationFrame(frame); }
+
+  if (stage && ring) {
+    layout();
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, a: ang, lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId };
+      vel = 0; target = null; kickRing();
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+        drag.moved = true; stage.classList.add("drag");
+        try { stage.setPointerCapture(e.pointerId); } catch (er) { /* nada */ }
+      }
+      var k = STEP / (CW * 1.25);
+      ang = drag.a + dx * k;
+      var now = performance.now(), dtm = now - drag.lt;
+      if (dtm > 0) drag.v = drag.v * 0.5 + ((e.clientX - drag.lx) * k / dtm) * 0.5;
+      drag.lx = e.clientX; drag.lt = now;
+    });
+    function endDrag() {
+      if (!drag) return;
+      if (drag.moved) {
+        vel = RM ? 0 : Math.max(-0.5, Math.min(0.5, drag.v));
+        dragEnd = performance.now(); stage.classList.remove("drag");
+      }
+      hold = Date.now() + 2600; drag = null; kickRing();
+    }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("lostpointercapture", endDrag);
+    stage.addEventListener("click", function (e) {
+      if (performance.now() - dragEnd < 350) { e.preventDefault(); e.stopPropagation(); return; }
+      if (e.target.closest && e.target.closest(".rc")) return;
+      var r = stage.getBoundingClientRect(), mid = r.left + r.width / 2;
+      if (Math.abs(e.clientX - mid) < CW * 0.4) return;
+      var base = target !== null ? target : Math.round(ang / STEP) * STEP;
+      target = base + (e.clientX > mid ? -STEP : STEP);
+      hold = Date.now() + 3000; kickRing();
+    }, true);
+    stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = true; kickRing(); } });
+    stage.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = false; hold = Date.now() + 600; kickRing(); } });
+    stage.addEventListener("focusin", function (e) {
+      focusIn = true;
+      var i = rcs.indexOf(e.target);
+      if (i > -1) target = ang - norm(i * STEP + ang);
+      kickRing();
+    });
+    stage.addEventListener("focusout", function (e) {
+      if (!stage.contains(e.relatedTarget)) { focusIn = false; hold = Date.now() + 1500; kickRing(); }
+    });
+    stage.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var base = target !== null ? target : Math.round(ang / STEP) * STEP;
+      target = base + (e.key === "ArrowRight" ? -STEP : STEP);
+      if (document.activeElement && document.activeElement.classList.contains("rc")) {
+        var fi = ((Math.round(-target / STEP) % N) + N) % N, nf = rcs[fi];
+        nf.tabIndex = 0; nf.removeAttribute("aria-hidden");
+        var keep = target; nf.focus({ preventScroll: true }); target = keep;
+      }
+      kickRing();
+    });
+    rcs.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var el = document.querySelector(c.getAttribute("href"));
+        if (!el) return;
+        el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");
+        setTimeout(function () { el.classList.remove("hl"); }, 2200);
+      });
+    });
+  }
+
+  /* Fondo: lo que hacemos, conectado (web, pedidos, avisos, redes...) */
+  var NL = {
+    es: ["IA", "Reel", "Instagram", "Catálogo", "Web", "Cotización", "Correo", "Cita", "Hoja de cálculo", "Pedido", "Bandeja de ventas", "Panel", "Aviso al cliente", "WhatsApp"],
+    de: ["KI", "Reel", "Instagram", "Katalog", "Website", "Angebot", "E-Mail", "Termin", "Tabelle", "Bestellung", "Verkaufseingang", "Dashboard", "Kundeninfo", "WhatsApp"],
+    en: ["AI", "Reel", "Instagram", "Catalogue", "Website", "Quote", "Email", "Appointment", "Spreadsheet", "Order", "Sales inbox", "Dashboard", "Customer update", "WhatsApp"]
+  };
+  var POS = [[.05, .3], [.12, .08], [.3, .06], [.5, .16], [.06, .86], [.22, .95], [.4, .96], [.55, .9], [.7, .82], [.63, .06], [.83, .12], [.93, .91], [.96, .5], [.94, .72]];
+  var POSM = [[.14, .57], [.5, .545], [.86, .57], [.08, .7], [.92, .7], [.08, .83], [.92, .83], [.3, .95], [.7, .95], [.12, .965], [.88, .965], [.5, .985], [.2, .6], [.8, .6]];
+  var LINKS = [[0, 1], [1, 2], [2, 3], [3, 9], [9, 10], [10, 12], [12, 13], [4, 5], [5, 6], [4, 7], [7, 8], [8, 11], [10, 11], [4, 3]];
+  var cv = $("#net"), cx = cv && cv.getContext && cv.getContext("2d");
+  var W = 0, H = 0, DPR = 1, nodes = [], pk = [], nraf = 0, nlast = 0, small = false;
+
+  function sizeNet() {
+    if (!cx) return;
+    var r = cv.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; small = W < 760;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var ht = $(".hero-t"), hr = cv.getBoundingClientRect();
+    if (ht) { var b = ht.getBoundingClientRect(); EX = [b.left - hr.left - 16, b.top - hr.top - 12, b.right - hr.left + 16, b.bottom - hr.top + 12]; }
+    measure(); drawNet(0);
+  }
+  var EX = null;
+  function inEx(x, y, pad) { return EX && x > EX[0] - pad && x < EX[2] + pad && y > EX[1] - pad && y < EX[3] + pad; }
+  function nodeOk(i) {
+    var n = nodes[i]; if (!n) return false;
+    var x = n.x * W, y = n.y * H;
+    if (x - n.w / 2 < 4 || x + n.w / 2 > W - 4 || y < 14 || y > H - 14) return false;
+    return !(EX && x + n.w / 2 > EX[0] && x - n.w / 2 < EX[2] && y + n.h / 2 + 6 > EX[1] && y - n.h / 2 - 6 < EX[3]);
+  }
+  function linkOk(l, i) {
+    if (!nodeOk(l[0]) || !nodeOk(l[1])) return false;
+    var a = [nodes[l[0]].x * W, nodes[l[0]].y * H], b = [nodes[l[1]].x * W, nodes[l[1]].y * H], c = ctrl(a, b, i);
+    for (var s = 1; s < 12; s++) { var p = qpt(a, c, b, s / 12); if (inEx(p[0], p[1], 0)) return false; }
+    return true;
+  }
+  function measure() {
+    if (!cx) return;
+    var labels = NL[lang] || NL.es, P = small ? POSM : POS;
+    cx.font = (small ? "600 11px " : "600 12.5px ") + '"DM Sans", system-ui, sans-serif';
+    nodes = labels.map(function (s, i) {
+      var old = nodes[i] || {};
+      return { s: s, x: P[i][0], y: P[i][1], w: cx.measureText(s).width + (small ? 24 : 28), h: small ? 24 : 28, ph: i * 1.7, pulse: old.pulse || 0 };
+    });
+    if (!pk.length) pk = LINKS.map(function () { return { p: -Math.random() * 3, dur: 2600 + Math.random() * 2400 }; });
+    if (W) { nodes.forEach(function (n, i) { n.ok = nodeOk(i); }); LINKS.forEach(function (l, i) { l.ok = linkOk(l, i); }); }
+  }
+  function pos(n, t) { return [n.x * W, n.y * H + Math.sin(t * 0.0006 + n.ph) * (small ? 3 : 5)]; }
+  function ctrl(a, b, i) {
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+    var s = (i % 2 ? 1 : -1) * 0.18;
+    return [mx - dy * s, my + dx * s];
+  }
+  function qpt(a, c, b, t) { var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
+  function pill(x, y, w, h) {
+    var r = h / 2; cx.beginPath();
+    cx.moveTo(x + r, y); cx.lineTo(x + w - r, y); cx.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2);
+    cx.lineTo(x + r, y + h); cx.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); cx.closePath();
+  }
+  function drawNet(t) {
+    if (!cx || !W) return;
+    cx.clearRect(0, 0, W, H);
+    var P = nodes.map(function (n) { return pos(n, t); });
+    var live = !(RM || motionOff);
+    cx.lineWidth = 1;
+    LINKS.forEach(function (l, i) {
+      if (!l.ok) return;
+      var a = P[l[0]], b = P[l[1]], c = ctrl(a, b, i);
+      cx.strokeStyle = "rgba(207,234,122,.16)";
+      cx.beginPath(); cx.moveTo(a[0], a[1]); cx.quadraticCurveTo(c[0], c[1], b[0], b[1]); cx.stroke();
+      var k = pk[i];
+      if (live && k.p >= 0 && k.p <= 1) {
+        for (var j = 4; j >= 0; j--) {
+          var tt = Math.max(0, k.p - j * 0.025), pt = qpt(a, c, b, tt);
+          cx.fillStyle = "rgba(207,234,122," + (0.9 - j * 0.18).toFixed(2) + ")";
+          cx.beginPath(); cx.arc(pt[0], pt[1], j ? 2 : 3, 0, Math.PI * 2); cx.fill();
+        }
+        var hp = qpt(a, c, b, k.p);
+        cx.fillStyle = "rgba(207,234,122,.14)"; cx.beginPath(); cx.arc(hp[0], hp[1], 10, 0, Math.PI * 2); cx.fill();
+      }
+    });
+    cx.textBaseline = "middle"; cx.textAlign = "left";
+    nodes.forEach(function (n, i) {
+      if (!n.ok) return;
+      var p = P[i], x = p[0] - n.w / 2, y = p[1] - n.h / 2, g = n.pulse;
+      pill(x, y, n.w, n.h);
+      cx.fillStyle = "rgba(10,33,25,.92)"; cx.fill();
+      cx.strokeStyle = "rgba(207,234,122," + (0.22 + 0.6 * g).toFixed(2) + ")"; cx.stroke();
+      cx.fillStyle = "rgba(207,234,122," + (0.55 + 0.45 * g).toFixed(2) + ")";
+      cx.beginPath(); cx.arc(x + 12, p[1], 3, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = "rgba(246,241,230," + (0.62 + 0.35 * g).toFixed(2) + ")";
+      cx.fillText(n.s, x + (small ? 19 : 21), p[1] + 0.5);
+    });
+  }
+  function netFrame(ts) {
+    nraf = 0;
+    var dt = Math.min(48, ts - (nlast || ts)); nlast = ts;
+    pk.forEach(function (k, i) {
+      k.p += dt / k.dur;
+      if (k.p >= 1 && k.p - dt / k.dur < 1) { var n = nodes[LINKS[i][1]]; if (n) n.pulse = 1; }
+      if (k.p > 1.04) { k.p = -(0.6 + Math.random() * 2.6); k.dur = 2600 + Math.random() * 2400; }
+    });
+    nodes.forEach(function (n) { n.pulse *= Math.pow(0.955, dt / 16); });
+    drawNet(ts);
+    if (!(RM || motionOff) && heroVisible && !document.hidden) nraf = requestAnimationFrame(netFrame); else nlast = 0;
+  }
+  function kickNet() { if (cx && !nraf) { if (RM || motionOff) drawNet(performance.now()); else nraf = requestAnimationFrame(netFrame); } }
+
+  if (cx) {
+    sizeNet();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); drawNet(performance.now()); });
+  }
+  var hero = $(".hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; if (heroVisible) { kickRing(); kickNet(); } }).observe(hero);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { kickRing(); kickNet(); } });
+  var rz = 0;
+  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { layout(); sizeNet(); }, 120); });
+  ready = true;
+  kickRing(); kickNet();
 
   /* ---------- Copiar ---------- */
   function copy(text, btn) {
