@@ -392,6 +392,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".switch").addEventListener("click", (e) => { const b = e.target.closest("[data-empresa]"); if (b) aplicarEmpresa(b.dataset.empresa); });
   $("#categorias").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; estado.cat = b.dataset.cat; pintarCategorias(); pintarProductos(); });
+  const nav = document.querySelector(".nav"), tk = $("#tkTrack");
+  const fijarNav = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
+  const flechas = () => {
+    const over = tk.scrollWidth > tk.clientWidth + 4, fino = matchMedia("(pointer: fine)").matches;
+    document.querySelector(".tk-arr.tk-prev").hidden = !(over && fino && tk.scrollLeft > 4);
+    document.querySelector(".tk-arr.tk-next").hidden = !(over && fino && tk.scrollLeft + tk.clientWidth < tk.scrollWidth - 4);
+  };
+  fijarNav(); flechas();
+  addEventListener("resize", () => { fijarNav(); flechas(); });
+  tk.addEventListener("scroll", flechas, { passive: true });
+  new ResizeObserver(() => { fijarNav(); flechas(); }).observe(tk.firstElementChild);
+  document.querySelector(".tk-arr.tk-prev").addEventListener("click", () => tk.scrollBy({ left: -tk.clientWidth * 0.7 }));
+  document.querySelector(".tk-arr.tk-next").addEventListener("click", () => tk.scrollBy({ left: tk.clientWidth * 0.7 }));
+  const ob = $("#abrirOpciones"), op = $("#opciones");
+  $("#optsList").innerHTML = document.querySelector(".tk-list").innerHTML;
+  const cerrarOp = (foco) => { op.hidden = true; ob.setAttribute("aria-expanded", "false"); if (foco) ob.focus(); };
+  ob.addEventListener("click", (e) => { e.stopPropagation(); const abrir = op.hidden; op.hidden = !abrir; ob.setAttribute("aria-expanded", String(abrir)); if (abrir) { $("#optsList").innerHTML = document.querySelector(".tk-list").innerHTML; op.querySelector("a")?.focus(); } });
+  op.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarOp(false); });
+  document.addEventListener("click", (e) => { if (!op.hidden && !op.contains(e.target)) cerrarOp(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !op.hidden) cerrarOp(true); });
   $("#mapaPausa").addEventListener("click", (ev) => {
     MAPA.pausa = !MAPA.pausa;
     ev.currentTarget.setAttribute("aria-pressed", String(MAPA.pausa));

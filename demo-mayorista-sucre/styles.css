@@ -422,7 +422,7 @@ body[data-empresa="milano"] .ft-logo{background:transparent;padding:0;border-rad
 .thumb img{inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(10,23,51,.18))}
 .card:hover .thumb img{transform:scale(1.06) translateY(-4px)}
 @media (max-width:720px){.grid{grid-template-columns:1fr 1fr!important;gap:10px}.card-body{padding:10px 11px 12px}.card h3{font-size:15px}.qty .add{font-size:13px;padding:8px 6px}}
-section[id]{scroll-margin-top:76px}
+section[id]{scroll-margin-top:calc(var(--navh,68px) + 64px)}
 @media (max-width:720px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*clamp(16px,4vw,48px));padding:2px clamp(16px,4vw,48px) 6px}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}.thumb .sample{font-size:12px;left:6px;top:6px;padding:2px 7px}}
 @media (max-width:720px){.card .price{flex-direction:column;align-items:flex-start;gap:0}.card .price span{font-size:12px}.qty{gap:5px}.qty button{width:34px;height:38px;border-radius:10px}.qty output{min-width:18px}.qty .add{min-width:0;font-size:13px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .qty .pl{display:none;font-size:20px;line-height:1}
@@ -466,20 +466,20 @@ body[data-empresa="milano"] .flota img{object-position:55% 62%}
 .map-pause:hover{background:rgba(255,255,255,.12)}
 @media (prefers-reduced-motion:reduce){.map-pause{display:none}}
 
-/* Barra de accesos que corre de derecha a izquierda */
-.ticker{position:relative;overflow:hidden;background:color-mix(in srgb,var(--ink) 78%,var(--ink2));color:#fff;border-bottom:1px solid rgba(255,255,255,.12);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tk-track{display:flex;width:max-content;animation:tkMove 46s linear infinite}
-.tk-list{display:flex;list-style:none;margin:0;padding:0}
-.tk-list li{display:flex}
-.tk-list a{display:inline-flex;align-items:center;gap:9px;padding:11px 22px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap;border-right:1px solid rgba(255,255,255,.14)}
-.tk-list a:hover{background:rgba(255,255,255,.08)}
-.tk-list a:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
-.tk-list svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Barra de accesos fija (siempre visible bajo el menú) */
+.ticker{position:sticky;top:var(--navh,68px);z-index:19;display:flex;align-items:stretch;background:color-mix(in srgb,var(--ink) 78%,var(--ink2));color:#fff;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 6px 18px rgba(5,15,45,.18)}
+.tk-track{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x proximity}
+.tk-track::-webkit-scrollbar{display:none}
+.tk-list{display:flex;list-style:none;margin:0 auto;padding:0 clamp(8px,3vw,40px);width:max-content}
+.tk-list li{display:flex;scroll-snap-align:start}
+.tk-list a{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;white-space:nowrap;border-radius:10px;margin:4px 2px}
+.tk-list a:hover{background:rgba(255,255,255,.1)}
+.tk-list a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.tk-list svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body:not([data-empresa="milano"]) [data-solo="milano"]{display:none}
-.ticker:focus-within .tk-track{animation-play-state:paused}
-@keyframes tkMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:760px){.tk-list a{font-size:14px;padding:10px 16px}.tk-track{animation-duration:38s}}
-@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-list[aria-hidden]{display:none}.ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+.tk-arr{flex:none;width:40px;border:0;background:color-mix(in srgb,var(--ink) 90%,#000);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.tk-arr:hover{background:var(--ink2)}
+@media (max-width:760px){.tk-list a{font-size:14px;padding:9px 12px}.tk-arr{display:none}}
 .co-mosaic .m2 img{object-position:55% 60%}
 .cart-btn{display:inline-flex;align-items:center;gap:8px}
 .cart-ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -511,3 +511,20 @@ body:not([data-empresa="milano"]) [data-solo="milano"]{display:none}
 #fdQ::-webkit-search-cancel-button{display:none}
 @media (max-width:480px){.fd-p{grid-template-columns:48px 1fr;gap:4px 12px}.fd-p img{width:48px;height:48px;grid-row:1/3}.fd-p .btn{grid-column:2;justify-self:start}}
 @media (max-width:380px){.cart-btn{padding:8px 12px;gap:6px;font-size:14.5px}.cart-ic{width:20px;height:20px}.search-btn{padding:7px 9px}}
+
+/* Botón de opciones (esquina superior derecha) */
+.nav{position:sticky}
+.opt-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.opt-btn:hover,.opt-btn[aria-expanded="true"]{background:rgba(255,255,255,.14)}
+.opt-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.opts{position:absolute;top:calc(100% + 8px);right:clamp(16px,4vw,48px);width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - var(--navh,68px) - 24px);overflow:auto;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 24px 60px rgba(5,15,45,.35);padding:10px;z-index:40}
+.opts-t{margin:6px 10px 8px;font-size:13px;font-weight:700;color:var(--muted)}
+.opts-list{list-style:none;margin:0;padding:0}
+.opts-list a{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.opts-list a:hover,.opts-list a:focus-visible{background:var(--paper);outline:none}
+.opts-list svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.opts:not([hidden]){animation:optIn .35s cubic-bezier(.16,1,.3,1)}}
+@keyframes optIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:380px){.opt-btn{width:40px;height:40px}}
+@media (max-width:420px){.nav{gap:8px;padding:12px 12px}.logo-img{max-height:40px;width:auto}.search-btn{margin-left:auto}}
+@media (max-width:360px){.cart-btn>span:not(.badge){display:none}.cart-btn{padding:8px 10px}}
