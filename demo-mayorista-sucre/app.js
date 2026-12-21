@@ -416,6 +416,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav");
   const fijarNav = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
   fijarNav(); addEventListener("resize", fijarNav);
+  /* Marca en la barra la sección que se está viendo (como en las tiendas grandes). */
+  const mlinks = [...document.querySelectorAll(".menu-bar a")];
+  const io2 = new IntersectionObserver((en) => {
+    en.forEach((x) => {
+      if (!x.isIntersecting) return;
+      mlinks.forEach((l) => l.classList.toggle("on", l.getAttribute("href") === "#" + x.target.id));
+      const act = mlinks.find((l) => l.classList.contains("on")), ul = act && act.closest("ul");
+      if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: act.offsetLeft - 16, behavior: quieto() ? "auto" : "smooth" });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  mlinks.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) io2.observe(s); });
   const ob = $("#abrirOpciones"), op = $("#opciones");
   $("#optsList").innerHTML = document.querySelector(".tk-list").innerHTML;
   const cerrarOp = (foco) => { op.hidden = true; ob.setAttribute("aria-expanded", "false"); if (foco) ob.focus(); };
@@ -423,18 +434,39 @@ document.addEventListener("DOMContentLoaded", () => {
   op.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarOp(false); });
   document.addEventListener("click", (e) => { if (!op.hidden && !op.contains(e.target)) cerrarOp(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !op.hidden) cerrarOp(true); });
-  /* Fotos del encabezado: cambian solas cada 6 s; se pueden pausar. */
-  const sl = [...document.querySelectorAll("#heroSlides img")], sp = $("#slidePausa");
-  let si = 0, sOn = !quieto();
-  const slideTick = () => { if (!sOn || document.hidden) return; sl[si].classList.remove("on"); si = (si + 1) % sl.length; sl[si].loading = "eager"; sl[si].classList.add("on"); };
-  setInterval(slideTick, 6000);
-  if (quieto()) sp.hidden = true;
-  setTimeout(() => sl.forEach((i) => { i.loading = "eager"; }), 2500);
-  sp.addEventListener("click", () => {
-    sOn = !sOn; sp.setAttribute("aria-pressed", String(!sOn));
-    sp.setAttribute("aria-label", sOn ? "Pausar el cambio de fotos" : "Reanudar el cambio de fotos");
-    sp.innerHTML = sOn ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  /* Fotos de la portada: pasan de derecha a izquierda, en bucle, de borde a borde. */
+  const track = document.querySelector("#heroSlides .slides-track");
+  const fotos = [...track.children];
+  track.appendChild(fotos[0].cloneNode(true)).alt = "";
+  let si = 0;
+  setTimeout(() => track.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }), 2000);
+  const pasar = () => {
+    if (quieto() || document.hidden) return;
+    si++; track.style.transition = ""; track.style.transform = `translateX(${-si * 100}%)`;
+  };
+  track.addEventListener("transitionend", () => {
+    if (si === fotos.length) { si = 0; track.style.transition = "none"; track.style.transform = "translateX(0)"; }
   });
+  setInterval(pasar, 5000);
+
+  /* Buscador del encabezado: palabras de ejemplo que se escriben solas, sin parar. */
+  const sw = document.querySelector(".sb-word"), bi = $("#buscar");
+  const ejemplos = () => estado.empresa === "milano"
+    ? ["arroz", "harina de maíz", "aceite", "Maggi", "Margarita", "pasta", "Cumaná"]
+    : ["arroz", "harina de maíz", "aceite", "Coca-Cola", "Carúpano", "atún", "pedido mínimo"];
+  let wi = 0, ci = 0, borrando = false;
+  const escribir = () => {
+    const w = ejemplos()[wi % ejemplos().length];
+    if (quieto()) { sw.textContent = w; return; }
+    ci += borrando ? -1 : 1;
+    sw.textContent = w.slice(0, ci);
+    if (bi && !bi.value) bi.placeholder = "Buscar: " + w.slice(0, ci);
+    let t = borrando ? 45 : 95;
+    if (!borrando && ci >= w.length) { borrando = true; t = 1600; }
+    else if (borrando && ci <= 0) { borrando = false; wi++; t = 300; }
+    setTimeout(escribir, t);
+  };
+  escribir();
   $("#mapaPausa").addEventListener("click", (ev) => {
     MAPA.pausa = !MAPA.pausa;
     ev.currentTarget.setAttribute("aria-pressed", String(MAPA.pausa));
