@@ -295,7 +295,7 @@ function pulso(t) {
 
 function encuadre() {
   const m = $("#mapa"); if (!m) return;
-  m.setAttribute("viewBox", matchMedia("(max-width: 760px)").matches ? "104 34 466 296" : "0 0 885 390");
+  m.setAttribute("viewBox", matchMedia("(max-width: 760px)").matches ? "96 30 496 300" : "0 0 885 390");
 }
 addEventListener("resize", encuadre);
 
