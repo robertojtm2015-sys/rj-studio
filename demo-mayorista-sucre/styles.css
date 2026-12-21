@@ -739,7 +739,7 @@ body.modo-ventas main>section:not(#ventas),body.modo-ventas .foot{display:none}
 @media (min-width:860px){.sales-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sol{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .sol header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.sol-ref{font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums}
+.sol-ref{margin:0;font:700 18px var(--sans);color:var(--navy);font-variant-numeric:tabular-nums}
 .est{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:12px}
 .est-nueva{background:#E3F0FF;color:#0B3D91}.est-rev{background:#FFF4DC;color:#6B4100}.est-ok{background:#E5F5EC;color:#14532D}
 .sol p{margin:0}.sol small{color:var(--muted)}
@@ -767,3 +767,27 @@ body.modo-ventas .contact-fab{display:none}
 .cf-note{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 /* En móvil aparece al bajar de la portada, para no tapar «Consultar despacho». */
 .contact-fab.oculto{opacity:0;pointer-events:none;transform:translateY(8px)}.contact-fab{transition:opacity .2s,transform .2s,bottom .2s}
+/* Canal de contacto y avisos */
+.of-canal{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0;display:grid;gap:6px}
+.of-canal legend{font-weight:600;color:var(--navy);padding:0 4px}
+.radio,.check{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:500;cursor:pointer}
+.radio input,.check input{width:20px;height:20px;accent-color:var(--navy);flex:none}
+#pedido [hidden]{display:none!important}
+.sales-tools{margin:0 0 14px;padding:10px 12px;border:1px dashed var(--line);border-radius:var(--r);max-width:72ch}
+.avisos{display:grid;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.avisos h3{margin:0;font:600 14px var(--sans);color:var(--navy)}
+.av{display:grid;gap:6px;padding:8px 10px;border-radius:6px;background:var(--soft)}
+.av-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+.av-st{font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px}
+.av-ok{background:#E5F5EC;color:#14532D}.av-fail{background:#FDE8E7;color:#9B1C1C}.av-man{background:#FFF4DC;color:#6B4100}
+.av details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:32px;display:flex;align-items:center}
+.av-prev{margin:6px 0 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13.5px;white-space:pre-line}
+.av-prev .meta{display:block;color:var(--muted);font-size:12.5px;margin-bottom:6px;white-space:normal}
+.av-acc{display:flex;flex-wrap:wrap;gap:8px}
+.prob{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.prob select{min-height:40px;max-width:100%}
+.est-prob{background:#FDE8E7;color:#9B1C1C}
+.sol-c{font-size:14px}
+.av-cli{padding:10px 12px;border-radius:6px;background:var(--soft);font-size:14px;width:100%}
+.av-cli .av-prev{margin-top:8px}
+.bloqueo{pointer-events:none}

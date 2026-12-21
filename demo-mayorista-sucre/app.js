@@ -522,6 +522,14 @@ function mostrarPaso() {
   $("#t-pedido").textContent = { carrito: "Tu pedido", datos: "Tu solicitud", resumen: "Revisa tu solicitud", recibida: "Solicitud recibida" }[paso];
 }
 function irPaso(p, foco) { paso = p; pintarPedido(); const el = foco && $(foco); if (el) el.focus(); }
+function pintarCanal() {
+  const f = $("#formPedido"); if (!f) return;
+  const ig = estado.origen === "Instagram";
+  $("#canalIG").hidden = !ig;
+  if (!ig && f.canal.value === "instagram") f.querySelector("[name=canal][value=whatsapp]").checked = true;
+  const c = f.canal.value;
+  $("#fTel").hidden = c !== "whatsapp"; $("#fMail").hidden = c !== "correo"; $("#fIG").hidden = c !== "instagram";
+}
 function pintarZonaPedido() {
   const e = empresa(), z = estado.zona, el = $("#ofZona");
   if (!el) return;
@@ -538,7 +546,7 @@ function pintarResumen() {
   $("#resumen").innerHTML = `<h3 class="of-h">Resumen antes de enviar</h3>
     <ul class="sum-l">${b.items.map((x) => `<li><span>${x.n} ${x.u} · ${x.nombre}<small>${x.pres} · ${usd(x.usd)} por ${x.u1}</small></span><b>${usd(x.usd * x.n)}</b></li>`).join("")}</ul>
     <p class="sum-t"><span>Total de la solicitud (muestra)</span><b>${usd(b.total)}</b></p>
-    <dl class="sum-d"><div><dt>Negocio</dt><dd>${esc(b.negocio)}</dd></div><div><dt>Contacto</dt><dd>${esc(b.contacto)} · ${esc(b.tel)}</dd></div><div><dt>Zona</dt><dd>${b.zona}${b.tbc ? " " + TAG_TBC : ""}</dd></div><div><dt>Origen</dt><dd>${b.origen}</dd></div></dl>
+    <dl class="sum-d"><div><dt>Negocio</dt><dd>${esc(b.negocio)}</dd></div><div><dt>Contacto</dt><dd>${esc(b.contacto)}</dd></div><div><dt>Te avisamos por</dt><dd>${CANAL[b.canal]} · ${esc(b.destino)}</dd></div><div><dt>Zona</dt><dd>${b.zona}${b.tbc ? " " + TAG_TBC : ""}</dd></div><div><dt>Origen</dt><dd>${b.origen}</dd></div></dl>
     <p class="small">Esto es una <b>solicitud</b>, no un pedido confirmado: ventas revisa disponibilidad, precio y despacho, y te confirma. En esta demo no se envía a nadie.</p>
     <button type="button" class="btn primary wide" id="enviarSolicitud">Enviar solicitud</button>
     <button type="button" class="link-btn" id="editarSolicitud">Editar datos</button>`;
@@ -555,38 +563,85 @@ function enviarSolicitud() {
     s = { ...borrador, borrador: borrador.id, num: n, ref: `${PREFIJO[estado.empresa]}-${String(n).padStart(4, "0")}`, estado: "Nueva", fecha: new Date().toISOString() };
     lista.unshift(s);
   }
+  const av = emitirAviso(s, "recibida");
   const persistio = guardarSolicitudes(lista);
   estado.carrito.clear(); estado.origen = "Web";
   pintarProductos();
   $("#recibida").innerHTML = `<p class="ok-ic" aria-hidden="true">✓</p><h3>Solicitud recibida</h3>
     <p class="ref">Referencia <b>${s.ref}</b> · ${usd(s.total)}</p>
     <p>Aún <b>no es un pedido confirmado</b>. Ventas revisa disponibilidad y despacho para ${s.zona} y te confirma.</p>
+    <div class="av-cli">${av.estado === "enviado" ? `Te enviamos un resumen por <b>${CANAL[s.canal]}</b> (simulado).` : `Tu solicitud quedó guardada, pero <b>no pudimos enviarte el resumen por ${CANAL[s.canal]}</b>. Ventas lo reintentará o te contactará.`}
+      <details><summary>Vista previa del aviso</summary>${previaHTML(av)}</details></div>
     <p class="demo-note"><b>Modo demo:</b> la solicitud se guardó ${persistio ? "solo en este navegador" : "solo mientras esta página esté abierta"}. Ningún vendedor ni otro dispositivo la recibió.</p>
     <a class="btn secondary wide" href="#ventas" id="irVentas">Ver cómo la recibe ventas (demo)</a>
     <button type="button" class="link-btn" id="seguir">Seguir comprando</button>`;
   borrador = null;
   setTimeout(() => { enviando = false; }, 400);
+  /* Evita que el segundo toque de un doble toque active un botón de la pantalla siguiente. */
+  const rc = $("#recibida"); rc.classList.add("bloqueo"); setTimeout(() => rc.classList.remove("bloqueo"), 700);
   irPaso("recibida", "#recibida");
 }
 
 /* ---------- Bandeja de ventas (demo, solo este navegador) ---------- */
-const SIG = { "Nueva": ["En revisión", "Pasar a «En revisión»"], "En revisión": ["Confirmada", "Confirmar pedido"] };
+const SIG = { "Nueva": ["En revisión", "Pasar a «En revisión»"], "En revisión": ["Confirmada", "Confirmar pedido"], "Con problema": ["Confirmada", "Confirmar pedido"] };
+const CANAL = { whatsapp: "WhatsApp", correo: "Correo", instagram: "Instagram" };
+const MOTIVOS = {
+  stock: ["Falta stock", (s) => `No tenemos stock suficiente de uno de los productos de tu solicitud ${s.ref}.`, "Responde a este mensaje para decirnos si prefieres esperar la reposición, cambiar la cantidad o elegir otro producto."],
+  zona: ["Zona no confirmada", (s) => `Todavía no confirmamos despacho a ${s.zona} para tu solicitud ${s.ref}.`, "Responde para coordinar: podemos proponerte un punto de entrega cercano o avisarte cuando la ruta esté confirmada."],
+  despacho: ["Cambió el despacho", (s) => `Cambió el día de despacho para ${s.zona}; tu solicitud ${s.ref} no sale en la fecha prevista.`, "Responde para confirmar si te sirve la nueva fecha que te propondrá ventas."],
+};
+function textoAviso(s, tipo, motivo) {
+  const em = empresa(), lin = s.items.map((x) => `• ${x.n} ${x.u} · ${x.nombre} (${x.pres}): ${usd(x.usd * x.n)}`).join("\n");
+  const z = em.zonas.find((x) => x[0] === s.zona), r = z ? proximaEntrega(z[2]) : null;
+  if (tipo === "recibida") return { asunto: `Recibimos tu solicitud ${s.ref}`, cuerpo: `Hola ${s.contacto}, recibimos tu solicitud ${s.ref} para ${s.negocio}.\n\n${lin}\nTotal de la solicitud: ${usd(s.total)} (precios de muestra)\nZona: ${s.zona}\n\nTodavía no es un pedido confirmado: ventas revisa disponibilidad y despacho y te confirma por este mismo medio.\n\n${em.nombre} (demo)` };
+  if (tipo === "confirmado") return { asunto: `Pedido confirmado ${s.ref}`, cuerpo: `Hola ${s.contacto}, ventas confirmó tu pedido ${s.ref}.\n\nConfirmado:\n${lin}\nTotal: ${usd(s.total)}\nDespacho: ${s.zona}${r ? `, ${fecha(r.d)}` : ""} (fecha de muestra)\n\nSiguiente paso: un vendedor te contactará para coordinar el pago y la hora de entrega.\n\n${em.nombre} (demo)` };
+  const m = MOTIVOS[motivo];
+  return { asunto: `Hay un problema con tu solicitud ${s.ref}`, cuerpo: `Hola ${s.contacto}. ${m[1](s)}\n\nQué hacer: ${m[2]}\n\nTu solicitud sigue guardada; no tienes que hacerla de nuevo.\n\n${em.nombre} (demo)` };
+}
+/* Un aviso por evento: si ya existe, no se crea otro. Nunca cambia de canal. */
+function emitirAviso(s, tipo, motivo) {
+  s.avisos = s.avisos || [];
+  const key = tipo === "problema" ? "problema-" + motivo : tipo;
+  let av = s.avisos.find((x) => x.key === key);
+  if (av) return av;
+  const falla = leerFallo();
+  if (falla) fijarFallo(false);
+  const t = textoAviso(s, tipo, motivo);
+  av = { key, tipo, motivo: motivo || null, canal: s.canal, destino: s.destino, asunto: t.asunto, cuerpo: t.cuerpo, estado: falla ? "no-enviado" : "enviado", intentos: 1, fecha: new Date().toISOString() };
+  s.avisos.push(av);
+  return av;
+}
+function leerFallo() { try { return localStorage.getItem("rjdemo-fallo") === "1"; } catch (_) { return !!memoria.fallo; } }
+function fijarFallo(v) { memoria.fallo = v; try { localStorage.setItem("rjdemo-fallo", v ? "1" : "0"); } catch (_) {} const c = $("#simFallo"); if (c) c.checked = v; }
+const NOMBRE_AVISO = { recibida: "Solicitud recibida", confirmado: "Pedido confirmado", problema: "Hay un problema" };
+function previaHTML(av) {
+  return `<div class="av-prev"><span class="meta">${CANAL[av.canal]} · Para: ${esc(av.destino)}${av.canal === "correo" ? ` · Asunto: ${esc(av.asunto)}` : ""}</span>${esc(av.cuerpo)}</div>`;
+}
+function avisoHTML(s, av) {
+  const st = av.estado === "enviado" ? `<span class="av-st av-ok">Enviado (simulado)</span>` : av.estado === "manual" ? `<span class="av-st av-man">Ventas contactará manualmente</span>` : `<span class="av-st av-fail">Aviso no enviado</span>`;
+  const acc = av.estado === "no-enviado" ? `<div class="av-acc"><button type="button" class="btn primary sm" data-reintentar="${s.ref}|${av.key}">Reintentar envío por ${CANAL[av.canal]}</button><button type="button" class="btn secondary sm" data-manual="${s.ref}|${av.key}">Contactar manualmente</button></div><p class="small">El pedido sigue guardado. Reintentar usa el mismo canal que eligió el cliente.</p>` : "";
+  return `<div class="av"><div class="av-h"><b>${NOMBRE_AVISO[av.tipo]}${av.motivo ? ": " + MOTIVOS[av.motivo][0].toLowerCase() : ""}</b>${st}${av.intentos > 1 ? `<span class="small">${av.intentos} intentos</span>` : ""}</div>
+    <details><summary>Vista previa del aviso</summary>${previaHTML(av)}</details>${acc}</div>`;
+}
 function pintarBandeja() {
   const l = leerSolicitudes();
   $("#bandeja").innerHTML = l.length ? l.map((s) => `<article class="sol" data-ref="${s.ref}">
-      <header><b class="sol-ref">${s.ref}</b><span class="est est-${s.estado === "Nueva" ? "nueva" : s.estado === "En revisión" ? "rev" : "ok"}">${s.estado}</span>${s.origen === "Instagram" ? '<span class="tag t-ig">Origen: Instagram</span>' : '<span class="tag">Origen: web</span>'}</header>
-      <p class="sol-neg">${esc(s.negocio)} <small>· ${esc(s.contacto)} · ${esc(s.tel)} · datos ficticios</small></p>
+      <header><h2 class="sol-ref">${s.ref}</h2><span class="est est-${s.estado === "Nueva" ? "nueva" : s.estado === "En revisión" ? "rev" : s.estado === "Con problema" ? "prob" : "ok"}">${s.estado}</span>${s.origen === "Instagram" ? '<span class="tag t-ig">Origen: Instagram</span>' : '<span class="tag">Origen: web</span>'}</header>
+      <p class="sol-neg">${esc(s.negocio)} <small>· ${esc(s.contacto)} · datos ficticios</small></p>
+      <p class="sol-c">Contacto preferido: <b>${CANAL[s.canal]}</b> · ${esc(s.destino)}</p>
       <p class="sol-z">Zona: <b>${s.zona}</b>${s.tbc ? " " + TAG_TBC : ""}</p>
       <ul>${s.items.map((x) => `<li>${x.n} ${x.u} · ${x.nombre} (${x.pres}) <b>${usd(x.usd * x.n)}</b></li>`).join("")}</ul>
       <p class="sol-t">Total: <b>${usd(s.total)}</b></p>
-      ${SIG[s.estado] ? `<button type="button" class="btn ${s.estado === "Nueva" ? "secondary" : "primary"} sm" data-avanzar="${s.ref}">${SIG[s.estado][1]}</button>` : '<p class="small">Confirmada por ventas en la demo. En producción, aquí se avisaría al cliente.</p>'}
+      ${SIG[s.estado] ? `<button type="button" class="btn ${s.estado === "Nueva" ? "secondary" : "primary"} sm" data-avanzar="${s.ref}">${SIG[s.estado][1]}</button>` : '<p class="small">Confirmada por ventas en la demo.</p>'}
+      ${s.estado !== "Confirmada" ? `<div class="prob"><label class="visually-hidden" for="mot-${s.ref}">Motivo del problema</label><select id="mot-${s.ref}">${Object.entries(MOTIVOS).map(([k, m]) => `<option value="${k}">${m[0]}</option>`).join("")}</select><button type="button" class="btn secondary sm" data-problema="${s.ref}">Avisar un problema</button></div>` : ""}
+      ${(s.avisos || []).length ? `<div class="avisos"><h3>Avisos al cliente</h3>${s.avisos.map((av) => avisoHTML(s, av)).join("")}</div>` : ""}
     </article>`).join("") : `<p class="empty-sales">Todavía no hay solicitudes de prueba en este navegador. Agrega productos y envía una solicitud desde «Tu pedido».</p>`;
 }
 function modoVentas() {
   const on = location.hash === "#ventas";
   document.body.classList.toggle("modo-ventas", on);
   $("#ventas").hidden = !on;
-  if (on) { pintarBandeja(); cerrar(false); scrollTo(0, 0); $("#t-ventas").focus(); }
+  if (on) { fijarFallo(leerFallo()); pintarBandeja(); cerrar(false); scrollTo(0, 0); $("#t-ventas").focus(); }
   pintarPedido();
 }
 
@@ -725,26 +780,32 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#scrim").addEventListener("click", () => cerrar());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#pedido").hidden) cerrar(); });
 
-  $("#aSolicitud").addEventListener("click", () => { pintarZonaPedido(); irPaso("datos", "#formPedido [name=negocio]"); });
+  $("#aSolicitud").addEventListener("click", () => { pintarZonaPedido(); pintarCanal(); irPaso("datos", "#formPedido [name=negocio]"); });
   $("#datosEjemplo").addEventListener("click", () => {
     const f = $("#formPedido");
     f.negocio.value = estado.empresa === "jlv" ? "Bodega La Esquina (ficticia)" : "Abasto El Mercadito (ficticio)";
     f.contacto.value = estado.empresa === "jlv" ? "María Pérez (ficticia)" : "José Rodríguez (ficticio)";
     f.tel.value = "0414-000-0000";
+    f.mail.value = estado.empresa === "jlv" ? "compras@bodega-la-esquina.test" : "compras@el-mercadito.test";
     $("#ofErr").textContent = "";
   });
+  $("#formPedido").addEventListener("change", (e) => { if (e.target.name === "canal") pintarCanal(); });
   $("#formPedido").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, err = $("#ofErr");
     const zonaSel = f.querySelector("[name=zona]");
-    const falta = ["negocio", "contacto", "tel"].find((k) => !f[k].value.trim()) || (zonaSel && !zonaSel.value ? "zona" : null);
-    if (falta) { err.textContent = { negocio: "Escribe el nombre del negocio.", contacto: "Escribe un nombre de contacto.", tel: "Escribe un teléfono.", zona: "Elige tu zona de despacho." }[falta]; (f[falta] || zonaSel).focus(); return; }
+    const canal = f.canal.value;
+    const campo = canal === "whatsapp" ? "tel" : canal === "correo" ? "mail" : null;
+    let falta = ["negocio", "contacto"].find((k) => !f[k].value.trim()) || (campo && !f[campo].value.trim() ? campo : null) || (zonaSel && !zonaSel.value ? "zona" : null);
+    if (!falta && campo === "mail" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail.value.trim())) falta = "mailMal";
+    if (falta) { err.textContent = { negocio: "Escribe el nombre del negocio.", contacto: "Escribe un nombre de contacto.", tel: "Escribe tu número de WhatsApp.", mail: "Escribe tu correo.", mailMal: "Revisa el correo: falta algo (ejemplo: nombre@dominio.com).", zona: "Elige tu zona de despacho." }[falta]; (f[falta === "mailMal" ? "mail" : falta] || zonaSel).focus(); return; }
     err.textContent = "";
     if (zonaSel) { estado.zona = zonaSel.value; $("#heroZona").value = estado.zona; pintarProximos(); }
     const z = empresa().zonas.find((x) => x[0] === estado.zona);
     borrador = {
       id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      negocio: f.negocio.value.trim(), contacto: f.contacto.value.trim(), tel: f.tel.value.trim(),
+      negocio: f.negocio.value.trim(), contacto: f.contacto.value.trim(),
+      canal, destino: canal === "whatsapp" ? f.tel.value.trim() : canal === "correo" ? f.mail.value.trim() : "@bodega_lamaria (conversación simulada)",
       zona: estado.zona, tbc: !!z && z[1] === "tbc", origen: estado.origen,
       items: itemsPedido().map(({ p, n }) => ({ id: p.id, nombre: p.n, pres: p.p, n, u: unidad(p, n), u1: unidad(p), usd: p.usd })),
     };
@@ -763,10 +824,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("#cbBtn").addEventListener("click", abrir);
   $("#borrarDemo").addEventListener("click", () => { guardarSolicitudes([]); pintarBandeja(); });
+  $("#simFallo").addEventListener("change", (e) => fijarFallo(e.target.checked));
   $("#bandeja").addEventListener("click", (e) => {
+    const pr = e.target.closest("[data-problema]"), re = e.target.closest("[data-reintentar]"), ma = e.target.closest("[data-manual]");
+    if (pr || re || ma) {
+      const l = leerSolicitudes();
+      if (pr) { const s = l.find((x) => x.ref === pr.dataset.problema); emitirAviso(s, "problema", $("#mot-" + s.ref).value); s.estado = "Con problema"; }
+      else { const [ref, key] = (re || ma).dataset[re ? "reintentar" : "manual"].split("|"); const av = l.find((x) => x.ref === ref).avisos.find((x) => x.key === key);
+        if (re) { av.intentos += 1; const falla = leerFallo(); if (falla) fijarFallo(false); av.estado = falla ? "no-enviado" : "enviado"; } else av.estado = "manual"; }
+      guardarSolicitudes(l); pintarBandeja(); return;
+    }
     const b = e.target.closest("[data-avanzar]"); if (!b) return;
     const l = leerSolicitudes(), s = l.find((x) => x.ref === b.dataset.avanzar);
-    if (s && SIG[s.estado]) { s.estado = SIG[s.estado][0]; guardarSolicitudes(l); pintarBandeja(); const nb = document.querySelector(`.sol[data-ref="${s.ref}"] [data-avanzar]`) || document.querySelector(`.sol[data-ref="${s.ref}"]`); nb?.focus?.(); }
+    if (s && SIG[s.estado]) { s.estado = SIG[s.estado][0]; if (s.estado === "Confirmada") emitirAviso(s, "confirmado"); guardarSolicitudes(l); pintarBandeja(); const nb = document.querySelector(`.sol[data-ref="${s.ref}"] [data-avanzar]`) || document.querySelector(`.sol[data-ref="${s.ref}"]`); nb?.focus?.(); }
   });
   /* Globo de atención al cliente */
   const cf = $("#contacto"), cfb = $("#cfBtn"), cfp = $("#cfPanel");

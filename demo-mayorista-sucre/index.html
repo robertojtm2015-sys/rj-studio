@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4.1">
+<link rel="stylesheet" href="styles.css?v=4.2">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -296,6 +296,9 @@
       <h1 id="t-ventas" tabindex="-1">Bandeja de ventas <span class="tag tag-sim">Demo</span></h1>
       <p class="sales-warn"><b>Solo en este navegador.</b> Esta bandeja muestra las solicitudes de prueba hechas aquí mismo. Ningún vendedor ni otro dispositivo las recibe, y confirmar no avisa a nadie.</p>
     </div>
+    <div class="sales-tools">
+      <label class="check"><input type="checkbox" id="simFallo"> Simular que el próximo aviso falla (prueba de la demo)</label>
+    </div>
     <div class="sales-list" id="bandeja" aria-live="polite"></div>
     <button type="button" class="btn secondary sm" id="borrarDemo">Borrar solicitudes de prueba</button>
   </section>
@@ -359,7 +362,15 @@
       <button type="button" class="link-btn" id="datosEjemplo">Usar datos de ejemplo</button>
       <label>Nombre del negocio<input type="text" name="negocio" required autocomplete="organization"></label>
       <label>Nombre de contacto<input type="text" name="contacto" required autocomplete="name"></label>
-      <label>Teléfono<input type="tel" name="tel" required autocomplete="tel" inputmode="tel"></label>
+      <fieldset class="of-canal">
+        <legend>¿Por dónde prefieres que te contactemos?</legend>
+        <label class="radio"><input type="radio" name="canal" value="whatsapp" checked> WhatsApp</label>
+        <label class="radio"><input type="radio" name="canal" value="correo"> Correo</label>
+        <label class="radio" id="canalIG" hidden><input type="radio" name="canal" value="instagram"> Instagram, en la conversación que iniciaste</label>
+      </fieldset>
+      <label id="fTel">Número de WhatsApp<input type="tel" name="tel" autocomplete="tel" inputmode="tel"></label>
+      <label id="fMail" hidden>Correo<input type="email" name="mail" autocomplete="email" inputmode="email"></label>
+      <p class="small" id="fIG" hidden>Te responderemos en la conversación con <b>@bodega_lamaria</b> (simulada).</p>
       <div class="of-zona" id="ofZona"></div>
       <p class="of-err" id="ofErr" role="alert"></p>
       <button class="btn primary wide" type="submit">Revisar solicitud</button>
@@ -370,7 +381,7 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=4.1" defer></script>
-<script src="auto.js?v=4.1" defer></script>
+<script src="app.js?v=4.2" defer></script>
+<script src="auto.js?v=4.2" defer></script>
 </body>
 </html>
