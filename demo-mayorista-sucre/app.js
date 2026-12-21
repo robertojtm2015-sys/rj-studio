@@ -519,7 +519,7 @@ function mostrarPaso() {
   $("#formPedido").hidden = paso !== "datos";
   $("#resumen").hidden = paso !== "resumen";
   $("#recibida").hidden = paso !== "recibida";
-  $("#t-pedido").textContent = { carrito: "Tu pedido", datos: "Tu solicitud", resumen: "Revisa tu solicitud", recibida: "Solicitud recibida" }[paso];
+  $("#t-pedido").textContent = { carrito: "Tu pedido", datos: "Tu solicitud", resumen: "Revisa tu solicitud", recibida: "Solicitud guardada (demo)" }[paso];
 }
 function irPaso(p, foco) { paso = p; pintarPedido(); const el = foco && $(foco); if (el) el.focus(); }
 function pintarCanal() {
@@ -567,13 +567,17 @@ function enviarSolicitud() {
   const persistio = guardarSolicitudes(lista);
   estado.carrito.clear(); estado.origen = "Web";
   pintarProductos();
-  $("#recibida").innerHTML = `<p class="ok-ic" aria-hidden="true">✓</p><h3>Solicitud recibida</h3>
-    <p class="ref">Referencia <b>${s.ref}</b> · ${usd(s.total)}</p>
-    <p>Aún <b>no es un pedido confirmado</b>. Ventas revisa disponibilidad y despacho para ${s.zona} y te confirma.</p>
-    <div class="av-cli">${av.estado === "enviado" ? `Te enviamos un resumen por <b>${CANAL[s.canal]}</b> (simulado).` : `Tu solicitud quedó guardada, pero <b>no pudimos enviarte el resumen por ${CANAL[s.canal]}</b>. Ventas lo reintentará o te contactará.`}
+  const cn = CANAL[s.canal].toLowerCase(), cnTxt = s.canal === "correo" ? "por correo" : s.canal === "whatsapp" ? "por WhatsApp" : "en Instagram";
+  $("#recibida").innerHTML = `<dl class="rc-dl">
+      <div><dt>Referencia</dt><dd>${s.ref}</dd></div>
+      <div><dt>Total estimado</dt><dd>${usd(s.total)}</dd></div>
+      <div><dt>Te avisamos por</dt><dd>${CANAL[s.canal]} · ${esc(s.destino)}</dd></div>
+    </dl>
+    <p class="rc-pend">Ventas aún debe confirmar disponibilidad y despacho.</p>
+    <div class="av-cli">${av.estado === "enviado" ? `Así se vería el aviso ${cnTxt}.` : `<b>No se pudo enviar el aviso ${cnTxt}</b> (simulado). Tu solicitud sí quedó guardada; ventas lo reintentará o te contactará.`}
       <details><summary>Vista previa del aviso</summary>${previaHTML(av)}</details></div>
-    <p class="demo-note"><b>Modo demo:</b> la solicitud se guardó ${persistio ? "solo en este navegador" : "solo mientras esta página esté abierta"}. Ningún vendedor ni otro dispositivo la recibió.</p>
-    <a class="btn secondary wide" href="#ventas" id="irVentas">Ver cómo la recibe ventas (demo)</a>
+    <p class="demo-note"><b>Modo demo:</b> se guardó ${persistio ? "solo en este navegador" : "solo mientras esta página esté abierta"}. Ningún vendedor ni otro dispositivo la recibió.</p>
+    <a class="btn secondary wide" href="#ventas" id="irVentas">Ver bandeja de ventas (demo)</a>
     <button type="button" class="link-btn" id="seguir">Seguir comprando</button>`;
   borrador = null;
   setTimeout(() => { enviando = false; }, 400);
@@ -608,6 +612,7 @@ function emitirAviso(s, tipo, motivo) {
   if (falla) fijarFallo(false);
   const t = textoAviso(s, tipo, motivo);
   av = { key, tipo, motivo: motivo || null, canal: s.canal, destino: s.destino, asunto: t.asunto, cuerpo: t.cuerpo, estado: falla ? "no-enviado" : "enviado", intentos: 1, fecha: new Date().toISOString() };
+  if (tipo === "confirmado") s.avisos.forEach((x) => { if (x.estado === "no-enviado") { x.estado = "obsoleto"; x.nota = "El pedido ya se confirmó: este aviso no se reintenta. Lo vigente es el aviso de confirmación."; } });
   s.avisos.push(av);
   return av;
 }
@@ -617,9 +622,15 @@ const NOMBRE_AVISO = { recibida: "Solicitud recibida", confirmado: "Pedido confi
 function previaHTML(av) {
   return `<div class="av-prev"><span class="meta">${CANAL[av.canal]} · Para: ${esc(av.destino)}${av.canal === "correo" ? ` · Asunto: ${esc(av.asunto)}` : ""}</span>${esc(av.cuerpo)}</div>`;
 }
+const manualAbierto = new Set();
 function avisoHTML(s, av) {
-  const st = av.estado === "enviado" ? `<span class="av-st av-ok">Enviado (simulado)</span>` : av.estado === "manual" ? `<span class="av-st av-man">Ventas contactará manualmente</span>` : `<span class="av-st av-fail">Aviso no enviado</span>`;
-  const acc = av.estado === "no-enviado" ? `<div class="av-acc"><button type="button" class="btn primary sm" data-reintentar="${s.ref}|${av.key}">Reintentar envío por ${CANAL[av.canal]}</button><button type="button" class="btn secondary sm" data-manual="${s.ref}|${av.key}">Contactar manualmente</button></div><p class="small">El pedido sigue guardado. Reintentar usa el mismo canal que eligió el cliente.</p>` : "";
+  const k = s.ref + "|" + av.key;
+  const st = av.estado === "enviado" ? `<span class="av-st av-ok">Enviado (simulado)</span>` : av.estado === "obsoleto" ? `<span class="av-st av-old">No enviado · ya no aplica</span>` : `<span class="av-st av-fail">Aviso no enviado</span>`;
+  let acc = "";
+  if (av.estado === "no-enviado") acc = `<div class="av-acc"><button type="button" class="btn primary sm" data-reintentar="${k}">Reintentar envío por ${CANAL[av.canal]}</button><button type="button" class="btn secondary sm" data-manual="${k}" aria-expanded="${manualAbierto.has(k)}">Contactar manualmente</button></div>
+    ${manualAbierto.has(k) ? `<div class="manual"><label for="mt-${s.ref}-${av.key}">Mensaje listo para copiar (${CANAL[av.canal]} · ${esc(av.destino)})</label><textarea id="mt-${s.ref}-${av.key}" readonly rows="7">${esc(av.cuerpo)}</textarea><button type="button" class="btn secondary sm" data-copiar="${s.ref}-${av.key}">Copiar mensaje</button><p class="small" aria-live="polite" id="cp-${s.ref}-${av.key}">En la demo no se abre ninguna app y el aviso sigue como no enviado.</p></div>` : ""}
+    <p class="small">El pedido sigue guardado. Reintentar usa el mismo canal que eligió el cliente.</p>`;
+  if (av.estado === "obsoleto") acc = `<p class="small">${av.nota}</p>`;
   return `<div class="av"><div class="av-h"><b>${NOMBRE_AVISO[av.tipo]}${av.motivo ? ": " + MOTIVOS[av.motivo][0].toLowerCase() : ""}</b>${st}${av.intentos > 1 ? `<span class="small">${av.intentos} intentos</span>` : ""}</div>
     <details><summary>Vista previa del aviso</summary>${previaHTML(av)}</details>${acc}</div>`;
 }
@@ -825,16 +836,28 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#cbBtn").addEventListener("click", abrir);
   $("#borrarDemo").addEventListener("click", () => { guardarSolicitudes([]); pintarBandeja(); });
   $("#simFallo").addEventListener("change", (e) => fijarFallo(e.target.checked));
+  /* Un doble toque cuenta como una sola acción: se ignoran toques a menos de 450 ms de la acción anterior. */
+  let ultimaAccion = 0, ultimaClave = "";
   $("#bandeja").addEventListener("click", (e) => {
-    const pr = e.target.closest("[data-problema]"), re = e.target.closest("[data-reintentar]"), ma = e.target.closest("[data-manual]");
-    if (pr || re || ma) {
+    const cp = e.target.closest("[data-copiar]");
+    if (cp) { const ta = document.getElementById("mt-" + cp.dataset.copiar), out = document.getElementById("cp-" + cp.dataset.copiar); ta.select();
+      const ok = () => { out.textContent = "Mensaje copiado. El aviso sigue como no enviado."; };
+      try { navigator.clipboard.writeText(ta.value).then(ok, () => { out.textContent = "Selecciona el texto y cópialo con el menú del teléfono."; }); } catch (_) { out.textContent = "Selecciona el texto y cópialo con el menú del teléfono."; }
+      return; }
+    const ma = e.target.closest("[data-manual]");
+    if (ma) { const k = ma.dataset.manual; manualAbierto.has(k) ? manualAbierto.delete(k) : manualAbierto.add(k); pintarBandeja(); const [ref, key] = k.split("|"); document.getElementById(`mt-${ref}-${key}`)?.focus(); return; }
+    const pr = e.target.closest("[data-problema]"), re = e.target.closest("[data-reintentar]"), b = e.target.closest("[data-avanzar]");
+    if (!pr && !re && !b) return;
+    /* Solo se ignora el segundo toque sobre la misma acción (misma solicitud y mismo botón): otro botón responde enseguida. */
+    const clave = pr ? "p" + pr.dataset.problema : re ? "r" + re.dataset.reintentar : "a" + b.dataset.avanzar, ahora = performance.now();
+    if (clave === ultimaClave && ahora - ultimaAccion < 450) return; ultimaAccion = ahora; ultimaClave = clave;
+    if (pr || re) {
       const l = leerSolicitudes();
       if (pr) { const s = l.find((x) => x.ref === pr.dataset.problema); emitirAviso(s, "problema", $("#mot-" + s.ref).value); s.estado = "Con problema"; }
-      else { const [ref, key] = (re || ma).dataset[re ? "reintentar" : "manual"].split("|"); const av = l.find((x) => x.ref === ref).avisos.find((x) => x.key === key);
-        if (re) { av.intentos += 1; const falla = leerFallo(); if (falla) fijarFallo(false); av.estado = falla ? "no-enviado" : "enviado"; } else av.estado = "manual"; }
+      else { const [ref, key] = re.dataset.reintentar.split("|"); const av = l.find((x) => x.ref === ref).avisos.find((x) => x.key === key);
+        if (av.estado === "no-enviado") { av.intentos += 1; const falla = leerFallo(); if (falla) fijarFallo(false); av.estado = falla ? "no-enviado" : "enviado"; manualAbierto.delete(re.dataset.reintentar); } }
       guardarSolicitudes(l); pintarBandeja(); return;
     }
-    const b = e.target.closest("[data-avanzar]"); if (!b) return;
     const l = leerSolicitudes(), s = l.find((x) => x.ref === b.dataset.avanzar);
     if (s && SIG[s.estado]) { s.estado = SIG[s.estado][0]; if (s.estado === "Confirmada") emitirAviso(s, "confirmado"); guardarSolicitudes(l); pintarBandeja(); const nb = document.querySelector(`.sol[data-ref="${s.ref}"] [data-avanzar]`) || document.querySelector(`.sol[data-ref="${s.ref}"]`); nb?.focus?.(); }
   });
