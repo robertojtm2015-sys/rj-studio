@@ -146,6 +146,7 @@ function aplicarEmpresa(id) {
   $("#heroRes").innerHTML = "";
   $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<tr><td>${z}${s === "tbc" ? '<span class="tbc">por confirmar</span>' : ""}</td><td>${diasTxt(d)}</td></tr>`).join("");
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
+  $("#heroProds").innerHTML = P.slice(0, 4).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b></button></li>`).join("");
   $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
   $("#minimoTxt").textContent = usd(e.minimo); $("#minimoPaso").textContent = usd(e.minimo);
   pintarMapa(e);
@@ -188,9 +189,30 @@ function pintarMapa(e) {
   if (!fl) { fl = document.createElementNS("http://www.w3.org/2000/svg", "g"); fl.setAttribute("class", "fleet"); $("#mapa").appendChild(fl); }
   fl.innerHTML = `<g class="trips"></g><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/><g class="bt"><path class="wake" d="M-26 6q4 -3 8 0t8 0t8 0"/><path class="hull" d="M-16 -1h32l-5 8h-22z"/><rect class="deck" x="-9" y="-8" width="15" height="7" rx="1.5"/><rect class="win2" x="-6.5" y="-6" width="3" height="2.6" rx=".6"/><rect class="win2" x="-1.5" y="-6" width="3" height="2.6" rx=".6"/><path class="stack" d="M7 -12h3.4v11H7z"/><path class="band" d="M-16 -1h32l-1 1.8h-30z"/></g></g></g>`;
   $("#zonas").innerHTML = e.zonas.map(([t, s, d]) => `<li><button type="button" data-z="${t}" aria-pressed="false"><b>${t}</b><span>${diasTxt(d)}</span><i class="st ${s}">${ESTADOS[s]}</i></button></li>`).join("");
+  $("#mapa .supply")?.remove();
   encuadre();
   elegirZona(e.zonas[0][0], false);
   MAPA.visto = false; intro();
+}
+
+/* Ruta de abastecimiento (ilustrativa): la mercancía entra por el oeste hasta Cumaná;
+   de ahí cruza en ferry a Margarita (si la empresa atiende la isla) y sigue por tierra a Carúpano,
+   que reparte a los pueblos cercanos. */
+function pintarAbasto(e) {
+  const m = $("#mapa"); let g = m.querySelector(".supply");
+  if (!g) { g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "supply"); m.insertBefore(g, m.querySelector(".towns")); }
+  const cu = xy(PUEBLOS["Cumaná"].ll), ca = xy(PUEBLOS["Carúpano"].ll), vx = m.viewBox.baseVal.x, ini = [vx + 2, cu[1] + 76];
+  const tramos = [
+    { d: suave([ini, [(ini[0] + cu[0]) / 2, cu[1] + 52], [cu[0] - 14, cu[1] + 20], cu]), t: [0, .34], c: "in" },
+    { d: viaTierra("Cumaná", "Carúpano"), t: [.36, .78], c: "land" },
+  ];
+  if (e.zonas.some((z) => PUEBLOS[z[0]].isla)) tramos.push({ d: marD(), t: [.36, .7], c: "sea" });
+  let h = tramos.map((s, i) => `<path id="ab${i}" class="ab ${s.c}" d="${s.d}"/>`).join("");
+  if (!quieto()) h += tramos.map((s, i) => [0, .5, 1, 1.5].map((o) => {
+    const [a0, a1] = s.t;
+    return `<circle class="ab-dot ${s.c}" r="3.2" opacity="0"><animateMotion dur="7s" begin="${o}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${a0};${a1};1"><mpath href="#ab${i}"/></animateMotion><animate attributeName="opacity" dur="7s" begin="${o}s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;${a0};${(a0 + .02).toFixed(2)};${(a1 - .02).toFixed(2)};${a1};1"/></circle>`;
+  }).join("")).join("");
+  g.innerHTML = h;
 }
 
 const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -230,6 +252,25 @@ function siguiente(c) {
   conducir(t, () => setTimeout(() => siguiente(c), 80));
 }
 
+/* Trazo suave por varios puntos (Catmull-Rom a curvas de Bézier). */
+function suave(P) {
+  let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+/* Por tierra entre Cumaná y los pueblos del este se bordea el golfo de Cariaco por el sur (vía nacional). */
+function viaTierra(a, b) {
+  const A = xy(PUEBLOS[a].ll), B = xy(PUEBLOS[b].ll), cu = xy(PUEBLOS["Cumaná"].ll), ca = xy(PUEBLOS["Cariaco"].ll);
+  const sur = [(cu[0] + ca[0]) / 2, Math.max(cu[1], ca[1]) + 30];
+  const cruza = (P, Q) => (P === "Cumaná" && xy(PUEBLOS[Q].ll)[0] > ca[0] - 5);
+  if (cruza(a, b)) return suave(b === "Cariaco" ? [A, sur, B] : [A, sur, ca, B]);
+  if (cruza(b, a)) return suave(a === "Cariaco" ? [A, sur, B] : [A, ca, sur, B]);
+  return curva(A, B);
+}
 const curva = ([x1, y1], [x2, y2]) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18; return `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
 function marD(rev) {
   let [x1, y1] = xy(PUEBLOS["Cumaná"].ll), [x2, y2] = xy(PUEBLOS["Punta de Piedras"].ll), [ax, ay] = xy([-64.36, 10.5]), [bx, by] = xy([-64.30, 10.80]);
@@ -245,7 +286,7 @@ function rutas(t) {
     return L;
   }
   const b = MAPA.near(t);
-  return !b || b === t ? [] : [{ d: curva(xy(PUEBLOS[b].ll), xy(p.ll)) }];
+  return !b || b === t ? [] : [{ d: viaTierra(b, t) }];
 }
 
 /* Ruta del vehículo desde donde está ahora hasta el próximo pueblo: en tierra va en camión;
@@ -253,7 +294,7 @@ function rutas(t) {
 function rutaDesde(de, a) {
   if (!de || de === a) return [];
   const P1 = PUEBLOS[de], P2 = PUEBLOS[a], L = [];
-  const c = (x, y) => { if (x !== y) L.push({ d: curva(xy(PUEBLOS[x].ll), xy(PUEBLOS[y].ll)) }); };
+  const c = (x, y) => { if (x !== y) L.push({ d: viaTierra(x, y) }); };
   if (!!P1.isla === !!P2.isla) { c(de, a); return L; }
   if (!P1.isla) { c(de, "Cumaná"); L.push({ d: marD(false), barco: true }); c("Punta de Piedras", a); }
   else { c(de, "Punta de Piedras"); L.push({ d: marD(true), barco: true }); c("Cumaná", a); }
@@ -308,7 +349,8 @@ function pulso(t) {
 
 function encuadre() {
   const m = $("#mapa"); if (!m) return;
-  m.setAttribute("viewBox", matchMedia("(max-width: 760px)").matches ? "96 30 496 300" : "0 0 885 390");
+  const vb = matchMedia("(max-width: 760px)").matches ? "96 30 496 300" : "0 0 885 390";
+  if (m.getAttribute("viewBox") !== vb || !m.querySelector(".supply")) { m.setAttribute("viewBox", vb); if (MAPA.e) pintarAbasto(MAPA.e); }
 }
 addEventListener("resize", encuadre);
 
@@ -475,7 +517,7 @@ document.addEventListener("DOMContentLoaded", () => {
     MAPA.pausa = !MAPA.pausa;
     ev.currentTarget.setAttribute("aria-pressed", String(MAPA.pausa));
     ev.currentTarget.textContent = MAPA.pausa ? "Reanudar animación" : "Pausar animación";
-    if (MAPA.pausa) MAPA.cadena++; else arrancarTour(200);
+    if (MAPA.pausa) { MAPA.cadena++; $("#mapa").pauseAnimations(); } else { arrancarTour(200); $("#mapa").unpauseAnimations(); }
   });
   $("#etaZona").addEventListener("change", (e) => { MAPA.tocado = true; elegirZona(e.target.value); });
   $("#zonas").addEventListener("click", (e) => { const b = e.target.closest("[data-z]"); if (b) { MAPA.tocado = true; elegirZona(b.dataset.z); } });

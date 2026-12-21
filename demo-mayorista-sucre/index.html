@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3.2">
+<link rel="stylesheet" href="styles.css?v=3.4">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -61,6 +61,10 @@
       </form>
       <div class="zone-out" id="heroRes" aria-live="polite"></div>
       <a class="btn secondary" href="#catalogo">Ver productos y precios</a>
+      <div class="hero-prods">
+        <p class="hp-h">Lo más pedido <span>· precios de muestra</span></p>
+        <ul id="heroProds"></ul>
+      </div>
     </div>
     <aside class="hero-side" aria-labelledby="t-semana">
       <div class="hs-head"><h2 id="t-semana">Despachos de esta semana</h2><span class="tag">Horario de muestra</span></div>
@@ -224,9 +228,11 @@
         <span><i class="lg base"></i>Almacén o sede</span>
         <span><i class="lg ok"></i>Presencia confirmada</span>
         <span><i class="lg tbc"></i>Por confirmar con la empresa</span>
+        <span><i class="lg ab"></i>Abastecimiento por tierra desde Anzoátegui (ejemplo)</span>
         <button type="button" class="map-pause" id="mapaPausa" aria-pressed="false">Pausar animación</button>
       </figcaption>
     </figure>
+    <p class="ab-note">Ruta de ejemplo, por confirmar con la empresa: la mercancía llega por tierra a Cumaná desde Anzoátegui por la vía nacional<span class="ab-isla">, cruza en ferry a Margarita</span> y sigue por tierra, bordeando el golfo de Cariaco, hasta Carúpano, desde donde se reparte a los pueblos cercanos.</p>
     <ul class="ship-notes">
       <li><b>Pedido mínimo:</b> <span id="minimoTxt">$100</span> por despacho (muestra).</li>
       <li><b>Pagos:</b> pago móvil, transferencia, Zelle o efectivo (por confirmar).</li>
@@ -335,7 +341,7 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=3.2" defer></script>
-<script src="auto.js?v=3.2" defer></script>
+<script src="app.js?v=3.4" defer></script>
+<script src="auto.js?v=3.4" defer></script>
 </body>
 </html>
