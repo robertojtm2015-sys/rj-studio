@@ -57,6 +57,20 @@ const FERIADOS = ["12-24", "12-25", "12-31", "01-01"];
 const ESTADOS = { base: "Almacén o sede", ok: "Presencia confirmada", tbc: "Por confirmar con la empresa" };
 const fmtN = (n) => n.toLocaleString("es-VE");
 
+/* Servicios para el buscador del encabezado. */
+const SERVICIOS = [
+  ["Pedir por WhatsApp", "Arma tu pedido y te responden al momento", "#automatizacion", "whatsapp pedido chat mensaje comprar vendedor"],
+  ["Días de entrega por pueblo", "Elige tu pueblo y mira cuándo llega", "#despacho", "entrega despacho cuando llega dia ruta camion envio"],
+  ["Mapa de cobertura", "Dónde despachamos en Sucre y Margarita", "#despacho", "mapa cobertura zona pueblos municipios"],
+  ["Tasa BCV del día", "Precios en $ y en Bs", "#catalogo", "tasa bcv dolar bolivares precio cambio"],
+  ["Mi cuenta de cliente", "Repite pedidos y mira tu estado de cuenta", "#portal", "cuenta cliente portal estado factura repetir"],
+  ["Lista de precios por Instagram", "Comenta «PRECIO» y te llega el catálogo", "#redes", "instagram precio lista catalogo redes"],
+  ["Hazte aliado", "Registra tu bodega, abasto o panadería", "#aliados", "aliado registro bodega abasto panaderia cliente nuevo"],
+  ["Quiénes somos", "La empresa, su almacén y su flota", "#empresa", "empresa quienes somos almacen flota contacto"],
+  ["Pedido mínimo", "Monto mínimo por despacho", "#catalogo", "minimo pedido monto"],
+];
+const sinTilde = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 const CATS = ["Todo", "Despensa", "Enlatados", "Lácteos y huevos", "Panadería", "Bebidas", "Limpieza", "Cuidado personal"];
 const TONO = { "Despensa": "#F6EFE4", "Enlatados": "#EEF1F4", "Lácteos y huevos": "#EAF2FC", "Panadería": "#F8F0E3", "Bebidas": "#E6F4FA", "Limpieza": "#E8F5EC", "Cuidado personal": "#EEF0FA" };
 const P = [
@@ -116,6 +130,7 @@ function aplicarEmpresa(id) {
   document.title = e.nombre + " · Catálogo mayorista (maqueta)";
   $("#titulo").innerHTML = e.h1;
   const fl = $("#ftLogo"); if (fl) { fl.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; fl.width = estado.empresa === "jlv" ? 120 : 58; }
+  const mt = $("#mosTruck"); if (mt) { const c = estado.empresa === "jlv" ? "jlv" : "milano"; mt.src = `img/camion-${c}-1000.webp`; mt.srcset = `img/camion-${c}-1000.webp 1000w, img/camion-${c}-2000.webp 2000w`; }
   const fi = $("#flotaImg"); if (fi) { const c = estado.empresa === "jlv" ? "jlv" : "milano"; fi.src = `img/camion-${c}-1000.webp`; fi.srcset = `img/camion-${c}-1000.webp 1000w, img/camion-${c}-2000.webp 2000w`; }
   const li = $("#logoImg"); if (li) { li.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; li.width = estado.empresa === "jlv" ? 90 : 44; }
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
@@ -125,6 +140,7 @@ function aplicarEmpresa(id) {
   const opts = e.zonas.map(([z]) => `<option>${z}</option>`).join("");
   $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts; $("#etaZona").innerHTML = opts;
   $("#minimoTxt").textContent = usd(e.minimo);
+  document.querySelectorAll(".tk-min").forEach((s) => { s.textContent = `Pedido mínimo ${usd(e.minimo)}`; });
   $("#nProductos").textContent = P.length;
   pintarMapa(e);
   try { const u = new URL(location.href); u.searchParams.set("empresa", estado.empresa); history.replaceState(null, "", u); } catch (_) {}
@@ -173,12 +189,29 @@ function intro() {
     if (quieto()) return;
     m.querySelectorAll(".tw").forEach((g, i) => g.animate([{ opacity: 0, transform: "scale(.3)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 120 + i * 90, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
     m.querySelectorAll(".links .lk").forEach((p, i) => p.animate([{ strokeDasharray: "100 100", strokeDashoffset: 100 }, { strokeDasharray: "100 100", strokeDashoffset: 0 }], { duration: 1100, delay: 400 + i * 110, easing: "cubic-bezier(.65,0,.35,1)", fill: "backwards" }));
-    const e = EMPRESAS[estado.empresa], dest = e.zonas.find((z) => z[1] === "ok") || e.zonas.find((z) => z[1] !== "base");
-    if (dest) setTimeout(() => { if (!MAPA.tocado) elegirZona(dest[0]); }, 1500);
+    arrancarTour(1500);
   };
+  MAPA.esperando = true;
   if (MAPA.io) MAPA.io.disconnect();
-  MAPA.io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { go(); MAPA.io.disconnect(); } }, { threshold: 0.35 });
+  MAPA.io = new IntersectionObserver((en) => {
+    MAPA.vis = en[en.length - 1].isIntersecting;
+    if (!MAPA.vis) return;
+    if (!MAPA.visto) go(); else if (MAPA.esperando) arrancarTour(300);
+  }, { threshold: 0.2 });
   MAPA.io.observe(m);
+}
+
+/* Recorrido continuo: el camión (o el ferry) visita todas las zonas, una tras otra, sin parar.
+   Solo se detiene si el mapa no está a la vista, si la persona lo pausa o si pidió menos movimiento. */
+MAPA.cadena = 0; MAPA.k = 0;
+function arrancarTour(espera) { const c = ++MAPA.cadena; setTimeout(() => siguiente(c), espera); }
+function siguiente(c) {
+  if (c !== MAPA.cadena) return;
+  if (!MAPA.vis || MAPA.pausa || quieto()) { MAPA.esperando = true; return; }
+  MAPA.esperando = false;
+  const zs = MAPA.e.zonas.filter((z) => z[1] !== "base");
+  if (!zs.length) return;
+  conducir(zs[MAPA.k++ % zs.length][0], () => setTimeout(() => siguiente(c), 900));
 }
 
 const curva = ([x1, y1], [x2, y2]) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18; return `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
@@ -198,13 +231,13 @@ function rutas(t) {
   return !b || b === t ? [] : [{ d: curva(xy(PUEBLOS[b].ll), xy(p.ll)) }];
 }
 
-function conducir(t) {
+function conducir(t, fin) {
   const m = $("#mapa"), trips = m.querySelector(".trips"), truck = m.querySelector(".truck"), tk = m.querySelector(".tk");
   const id = ++viaje, legs = rutas(t);
   m.querySelectorAll(".tw").forEach((g) => g.classList.remove("llega"));
   trips.innerHTML = legs.map((l) => `<path class="trip" pathLength="100" d="${l.d}"/>`).join("");
   truck.setAttribute("opacity", "0");
-  if (!legs.length || quieto()) { trips.querySelectorAll(".trip").forEach((p) => p.style.strokeDashoffset = 0); pulso(t); return; }
+  if (!legs.length || quieto()) { trips.querySelectorAll(".trip").forEach((p) => p.style.strokeDashoffset = 0); pulso(t); if (fin) setTimeout(() => { if (id === viaje) fin(); }, 1200); return; }
   const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const tramo = (i) => {
     if (id !== viaje) return;
@@ -227,7 +260,7 @@ function conducir(t) {
       if (i + 1 < legs.length) return setTimeout(() => tramo(i + 1), 250);
       pulso(t);
       truck.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 900, fill: "forwards" });
-      setTimeout(() => { if (id === viaje) truck.setAttribute("opacity", "0"); }, 1400);
+      setTimeout(() => { if (id !== viaje) return; truck.setAttribute("opacity", "0"); if (fin) fin(); }, 1400);
     };
     requestAnimationFrame(paso);
   };
@@ -279,7 +312,7 @@ function elegirZona(t, mover = true) {
   document.querySelectorAll("#mapa .tw").forEach((g) => g.classList.toggle("on", g.dataset.z === t));
   document.querySelectorAll("#mapa .mu").forEach((g) => g.classList.toggle("on", g.dataset.n === p.mun));
   document.querySelectorAll("#zonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === t)));
-  if (mover) conducir(t);
+  if (mover) { MAPA.cadena++; conducir(t, () => arrancarTour(2200)); }
 }
 
 function pintarCategorias() {
@@ -343,6 +376,7 @@ async function cargarTasa() {
     estado.tasa = v; estado.tasaReal = true;
     const f = j.fechaActualizacion ? new Date(j.fechaActualizacion).toLocaleDateString("es-VE") : "hoy";
     $("#tasa").textContent = `Tasa BCV del ${f}: ${bs(v)} por $`;
+    document.querySelectorAll(".tk-tasa").forEach((s) => { s.textContent = `Tasa BCV hoy: ${bs(v)}`; });
   } catch (_) {
     estado.tasa = TASA_EJEMPLO; estado.tasaReal = false;
     $("#tasa").textContent = `Tasa de ejemplo: ${bs(TASA_EJEMPLO)} por $ (en la versión real se actualiza sola con el BCV)`;
@@ -358,9 +392,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".switch").addEventListener("click", (e) => { const b = e.target.closest("[data-empresa]"); if (b) aplicarEmpresa(b.dataset.empresa); });
   $("#categorias").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; estado.cat = b.dataset.cat; pintarCategorias(); pintarProductos(); });
+  $("#mapaPausa").addEventListener("click", (ev) => {
+    MAPA.pausa = !MAPA.pausa;
+    ev.currentTarget.setAttribute("aria-pressed", String(MAPA.pausa));
+    ev.currentTarget.textContent = MAPA.pausa ? "Reanudar animación" : "Pausar animación";
+    if (MAPA.pausa) MAPA.cadena++; else arrancarTour(200);
+  });
   $("#etaZona").addEventListener("change", (e) => { MAPA.tocado = true; elegirZona(e.target.value); });
   $("#zonas").addEventListener("click", (e) => { const b = e.target.closest("[data-z]"); if (b) { MAPA.tocado = true; elegirZona(b.dataset.z); } });
   $("#mapa").addEventListener("click", (e) => { const g = e.target.closest(".tw"); if (g) { MAPA.tocado = true; elegirZona(g.dataset.z); } });
+  const dlg = $("#buscador"), fq = $("#fdQ");
+  const buscar = () => {
+    const q = sinTilde(fq.value.trim()), e = EMPRESAS[estado.empresa];
+    const prods = P.filter((p) => !q || sinTilde(p.n + " " + p.p + " " + p.c).includes(q)).slice(0, q ? 8 : 4);
+    const servs = SERVICIOS.filter((s) => !q || sinTilde(s.join(" ")).includes(q)).slice(0, q ? 6 : 4);
+    const pueblos = q ? e.zonas.filter((z) => sinTilde(z[0] + " " + PUEBLOS[z[0]].mun).includes(q)).slice(0, 5) : [];
+    let html = "";
+    if (prods.length) html += `<h3>Productos</h3><ul class="fd-list">${prods.map((p) => `<li class="fd-p"><img src="img/p/${p.f}.webp" width="56" height="56" alt=""><div><b>${p.n}</b><span>${p.p} · ${usd(p.usd)}${estado.tasa ? " · " + bs(p.usd * estado.tasa) : ""}</span></div><button type="button" class="btn primary sm" data-fadd="${p.id}" aria-label="Agregar ${p.n} al pedido">Agregar</button></li>`).join("")}</ul>`;
+    if (servs.length) html += `<h3>Servicios</h3><ul class="fd-list">${servs.map((s) => `<li><a class="fd-s" href="${s[2]}" data-fgo><b>${s[0]}</b><span>${s[1]}</span></a></li>`).join("")}</ul>`;
+    if (pueblos.length) html += `<h3>Pueblos</h3><ul class="fd-list">${pueblos.map((z) => `<li><a class="fd-s" href="#despacho" data-fz="${z[0]}" data-fgo><b>${z[0]}</b><span>Despacho: ${diasTxt(z[2])}</span></a></li>`).join("")}</ul>`;
+    $("#fdRes").innerHTML = html || `<p class="fd-empty">No encontramos «${fq.value.replace(/[<>&]/g, "")}». Prueba con otra palabra o escríbenos por WhatsApp.</p>`;
+  };
+  $("#abrirBuscador").addEventListener("click", () => { buscar(); dlg.showModal(); fq.focus(); });
+  $("#cerrarBuscador").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  fq.addEventListener("input", buscar);
+  fq.addEventListener("keydown", (e) => { if (e.key === "Enter") { const q = fq.value; dlg.close(); estado.q = q; $("#buscar").value = q; pintarProductos(); $("#catalogo").scrollIntoView({ behavior: quieto() ? "auto" : "smooth" }); } });
+  $("#fdRes").addEventListener("click", (e) => {
+    const add = e.target.closest("[data-fadd]");
+    if (add) { cambiar(add.dataset.fadd, 1); add.textContent = "Agregado ✓"; setTimeout(() => { add.textContent = "Agregar"; }, 1200); return; }
+    const go = e.target.closest("[data-fgo]");
+    if (go) { if (go.dataset.fz) { MAPA.tocado = true; elegirZona(go.dataset.fz); } dlg.close(); }
+  });
   $("#buscar").addEventListener("input", (e) => { estado.q = e.target.value; pintarProductos(); });
   $("#productos").addEventListener("click", (e) => {
     const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
