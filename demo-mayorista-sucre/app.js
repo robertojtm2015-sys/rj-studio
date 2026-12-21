@@ -48,7 +48,7 @@ const PUEBLOS = {
   "Pampatar": { ll: [-63.7975, 11.0000], mun: "Maneiro (Nueva Esparta)", hab: 63248, lab: [10, 5, "start"], isla: 1 },
   "La Asunción": { ll: [-63.8628, 11.0333], mun: "Arismendi (Nueva Esparta)", hab: 35621, lab: [6, -12, "start"], isla: 1 },
   "Juan Griego": { ll: [-63.9653, 11.0817], mun: "Marcano (Nueva Esparta)", hab: 44867, lab: [-10, -8, "end"], isla: 1 },
-  "Punta de Piedras": { ll: [-64.0975, 10.9006], mun: "Tubores (Nueva Esparta)", hab: 45587, lab: [-10, 16, "end"], isla: 1 },
+  "Punta de Piedras": { ll: [-64.0975, 10.9006], mun: "Tubores (Nueva Esparta)", hab: 45587, lab: [-4, 20, "start"], isla: 1 },
 };
 const MAPA = { L0: -64.75, B1: 11.25, K: 300, C: Math.cos(10.5 * Math.PI / 180) };
 const xy = ([lon, lat]) => [(lon - MAPA.L0) * MAPA.K * MAPA.C, (MAPA.B1 - lat) * MAPA.K];
