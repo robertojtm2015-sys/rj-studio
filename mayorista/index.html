@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4.5">
+<link rel="stylesheet" href="styles.css?v=4.7">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -19,8 +19,8 @@
   <p><b>Demo · Datos de muestra</b><span class="db-more"> Productos, precios, horarios y zonas por confirmar.</span></p>
   </aside>
 
-<nav class="tour" aria-label="Recorrido de la demo">
-  <p class="tour-t">Recorrido de la demo, en 5 pasos</p>
+<nav aria-label="Recorrido de la demo"><details class="tour" id="tour" open>
+  <summary><span class="tour-t">Recorrido de la demo, en 5 pasos</span><span class="tour-s">Empresa ficticia · nada se envía</span></summary>
   <ol>
     <li><a href="#propuesta">1. Promoción en Instagram (simulada)</a></li>
     <li><a href="#ofertas">2. Oferta con foto y precio por caja</a></li>
@@ -28,12 +28,12 @@
     <li><a href="#catalogo">4. Solicitud con referencia</a></li>
     <li><a href="#ventas">5. Bandeja de ventas y aviso</a></li>
   </ol>
-  <a class="tour-back" href="../#proyectos">← Volver al portafolio de RJ Studio</a>
-</nav>
+  <a class="tour-back" href="../#proyectos">← Volver al portafolio de Roberto J.</a>
+</details></nav>
 
 <header class="top">
   <div class="top-in">
-    <a class="logo" href="#inicio"><img id="logoImg" src="img/logo-demo.svg" width="138" height="32" alt="Mayorista Demo, inicio"></a>
+    <a class="logo" href="#inicio"><img id="logoImg" src="img/logo-demo.svg" width="120" height="28" alt="Mayorista Demo, inicio"></a>
     <nav class="main-nav" aria-label="Secciones">
       <a href="#ofertas" class="nav-off">Ver ofertas</a>
       <a href="#catalogo">Productos</a>
@@ -58,7 +58,6 @@
 <main id="inicio">
   <section class="hero hero-full" aria-labelledby="titulo">
     <picture class="hf-bg"><source id="heroSrcM" media="(max-width: 699px)" srcset="img/negocio-v-540.webp 540w, img/negocio-v-675.webp 675w" sizes="100vw"><img id="heroImg" src="img/negocio-1280.webp" srcset="img/negocio-1280.webp 1280w, img/negocio-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Ilustración de muestra: caja abierta de aceite vegetal lista para despacho" fetchpriority="high"></picture>
-    <p class="sample-flag" id="heroFlag">Ilustración de muestra</p>
     <div class="hero-main">
       <p class="eyebrow" data-t="zona">Carúpano · Estado Sucre</p>
       <h1 id="titulo">Distribución mayorista desde Carúpano</h1>
@@ -259,7 +258,9 @@
         <div class="ig-top"><img id="igAv" src="img/avatar-demo.svg" alt="" width="32" height="32"><b id="igUser">mayorista.demo</b><span class="tag tag-sim">Simulación</span></div>
         <div class="ig-post" role="img" id="igPost" aria-label="Publicación de muestra: promoción de aceite vegetal">
           <span class="ig-tag">Promoción de muestra</span>
+          <img class="ig-img" id="igImg" src="img/p/aceite.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
           <b id="igProd">Aceite vegetal<br>caja de 12</b>
+          <span class="ig-price"><span class="ig-p" id="igPrecio">$24,90</span><span class="ig-u" id="igUnidad">por caja</span><s id="igAntes">$26,40</s><span class="ig-of">Oferta de muestra</span></span>
           <span class="ig-cta">Pregúntanos por mensaje directo</span>
         </div>
         <div class="ig-dm" id="igDm" role="log" aria-label="Conversación simulada de Instagram"></div>
@@ -273,23 +274,6 @@
         <li class="flow-replay"><button type="button" class="btn secondary sm" id="igReplay">Ver la conversación de nuevo</button></li>
       </ol>
     </div>
-  </section>
-
-  <section class="join" id="aliados" aria-labelledby="t-aliados">
-    <div class="join-text">
-      <h2 id="t-aliados">¿Quieres ser cliente?</h2>
-      <p>Déjanos tus datos y se prepara un mensaje de WhatsApp para ventas con tu zona y tu tipo de negocio. Tú lo envías.</p>
-    </div>
-    <form class="join-form" id="formAliado" novalidate>
-      <label>Tu nombre<input type="text" name="nombre" required autocomplete="name"></label>
-      <label>Nombre del negocio<input type="text" name="negocio" required autocomplete="organization"></label>
-      <label>Tipo de negocio
-        <select name="tipo"><option>Bodega</option><option>Abasto</option><option>Supermercado</option><option>Panadería</option><option>Restaurante</option><option>Otro</option></select>
-      </label>
-      <label>Zona<select name="zona" id="zonaAliado"></select></label>
-      <button class="btn primary" type="submit">Preparar mensaje de WhatsApp</button>
-      <p class="form-msg" id="msgAliado" role="status"></p>
-    </form>
   </section>
   <section class="sales" id="ventas" aria-labelledby="t-ventas" hidden>
     <div class="sales-head">
@@ -309,7 +293,7 @@
   <div class="ft-grid">
     <div><img class="ft-logo" id="ftLogo" src="img/logo-demo.svg" width="138" height="32" alt=""><p><b data-t="nombre">Mayorista Demo</b><br><span data-t="zona">Carúpano · Estado Sucre</span></p><p class="small" data-t="rif"></p></div>
     <div><b>Comprar</b><a href="#catalogo">Productos y precios</a><a href="#como-pedir">Cómo pedir</a><a href="#despacho">¿Cuándo llega?</a></div>
-    <div><b>Empresa</b><a href="#empresa">Sobre la empresa</a><a href="#aliados">Quiero ser cliente</a><a href="#propuesta">Demo Instagram</a><a href="#ventas">Ver demo para ventas</a></div>
+    <div><b>Empresa</b><a href="#empresa">Sobre la empresa</a><a href="#propuesta">Demo Instagram</a><a href="#ventas">Ver demo para ventas</a></div>
   </div>
   <p class="small ft-note">Demo de RJ Studio (Roberto J.). Empresa ficticia. Productos, precios, promociones, horarios y zonas por confirmar son de muestra; las fotos de productos son ilustraciones de muestra. La tasa se toma del BCV cuando está disponible.</p>
 </footer>
@@ -324,18 +308,6 @@
   <div class="fd-body" id="fdRes" aria-live="polite"></div>
 </dialog>
 
-<div class="contact-fab" id="contacto">
-  <div class="cf-panel" id="cfPanel" role="dialog" aria-labelledby="cfT" hidden>
-    <p class="cf-t" id="cfT">Atención al cliente</p>
-    <p class="cf-sub">¿En qué te ayudamos?</p>
-    <a class="cf-op" href="#proximos">¿Cuándo llega mi pedido?</a>
-    <button type="button" class="cf-op" data-cf="pedido">Revisar mi pedido</button>
-    <a class="cf-op" href="#ofertas">Ver ofertas</a>
-    <a class="cf-op" href="#aliados">Quiero ser cliente</a>
-    <p class="cf-note">Demo: el teléfono y el WhatsApp de la empresa se agregan cuando los confirme.</p>
-  </div>
-  <button type="button" class="cf-btn" id="cfBtn" aria-expanded="false" aria-controls="cfPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Contáctanos</span></button>
-</div>
 
 <div class="cart-bar" id="barraPedido" hidden>
   <span class="cb-txt" id="cbTxt"></span>
@@ -382,7 +354,8 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=4.5" defer></script>
-<script src="auto.js?v=4.5" defer></script>
+<script src="app.js?v=4.7" defer></script>
+<script>if(matchMedia("(max-width: 699px)").matches)document.getElementById("tour").removeAttribute("open")</script>
+<script src="auto.js?v=4.7" defer></script>
 </body>
 </html>

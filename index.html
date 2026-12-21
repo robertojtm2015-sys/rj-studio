@@ -2,856 +2,345 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RJ Studio · Webs, redes con IA y automatización · Roberto J.</title>
-<meta name="description" content="RJ Studio: webs, reels y redes con IA, WhatsApp, agendas y automatizaciones para negocios de Venezuela, Latinoamérica y Alemania.">
-<link rel="canonical" href="https://rjstudio-web.pages.dev/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roberto J. · Diseño web y automatización · RJ Studio</title>
+<meta name="description" content="Roberto J. (RJ Studio, Leipzig): diseño de webs, pedidos y cotizaciones en línea y automatizaciones de ventas y atención. Trabajo a distancia con clientes de cualquier país; atención en español y alemán.">
+<link rel="icon" type="image/svg+xml" href="img/rj-icon.svg?v=17">
+<meta name="theme-color" content="#0F2F25">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RJ Studio">
-<meta property="og:title" content="RJ Studio · Webs, redes con IA y automatización">
-<meta property="og:description" content="RJ Studio: webs, reels y redes con IA, WhatsApp, agendas y automatizaciones para negocios de Venezuela, Latinoamérica y Alemania.">
-<meta property="og:url" content="https://rjstudio-web.pages.dev/">
-<meta property="og:image" content="https://rjstudio-web.pages.dev/img/og.jpg">
+<meta property="og:title" content="Roberto J. · Diseño web y automatización para ventas y atención">
+<meta property="og:description" content="Webs, pedidos y cotizaciones en línea y automatizaciones de ventas y atención. Trabajo a distancia con clientes de cualquier país; atención en español y alemán.">
+<meta property="og:url" content="https://robertojtm2015-sys.github.io/rj-studio/">
+<meta property="og:image" content="https://robertojtm2015-sys.github.io/rj-studio/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portada de la web de RJ Studio">
+<meta property="og:image:alt" content="Portada del portafolio de Roberto J., RJ Studio">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="img/rj-icon.svg?v=17">
-<link rel="preload" href="fonts/fraunces-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Fraunces';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/fraunces-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Fraunces';font-weight:500 600;font-style:normal;font-display:swap;src:url(fonts/fraunces-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Fraunces';font-weight:400 600;font-style:italic;font-display:swap;src:url(fonts/fraunces-400-italic.woff2) format('woff2')}
-@font-face{font-family:'DM';font-weight:400;font-display:swap;src:url(fonts/dm-sans-400-normal.woff2) format('woff2')}
-@font-face{font-family:'DM';font-weight:500 700;font-display:swap;src:url(fonts/dm-sans-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Mono';font-weight:400 600;font-display:swap;src:url(fonts/jetbrains-mono-400.woff2) format('woff2')}
-:root{color-scheme:light;--bg:#FFFFFF;--card:#FFFFFF;--glass:rgba(255,255,255,.82);--ink:#15191C;--ink2:#5B636B;--ink3:#5B636B;--line:#E5E9EC;--line2:#D3D9DF;--fr:#1B4D3E;--fr2:#143B2F;--em:#1B4D3E;--frl:#F3F6F5;--sand:#F3F6F5;--sand2:#F3F6F5;--sage:#8A939B;--dk:#22272B;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
-@supports (overflow:clip){html{overflow-x:clip}}
-body{font:400 16px/1.6 'DM',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
-.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
-:focus-visible{outline:2px solid var(--fr);outline-offset:3px;border-radius:4px}
-.fg{font-family:'DM',system-ui,sans-serif;font-weight:400;letter-spacing:-.012em;line-height:1.02}
-.k{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--em)}
-.k::before{content:'';width:18px;height:1.5px;background:var(--em)}
-.ico path,.ico circle,.ico rect,.ico line,.ico polyline{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.draft{background:var(--sand2);color:var(--ink2);font-size:12.5px;text-align:center;padding:5px 10px;border-bottom:1px solid var(--line)}
-header{position:sticky;top:0;z-index:40;background:rgba(241,243,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:12px;height:58px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
-.logo .lm{height:34px;width:auto}.logo .lw{height:13px;width:auto}
-.sp{flex:1}
-.lang{display:flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;font-size:12.5px;font-weight:600}
-.lang button{padding:5px 9px;color:var(--ink3)}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--fr);color:#F1F3EF;font-weight:600;border-radius:6px;padding:11px 18px;text-decoration:none;font-size:15px;border:1px solid var(--fr);transition:background .3s,transform .4s var(--ease)}
-.btn:hover{background:var(--fr2);transform:translateY(-1px)}
-.btn svg{width:17px;height:17px}
-.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.o:hover{background:var(--ink);color:var(--bg)}
-.btn.sm{padding:8px 13px;font-size:14px}
-.tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:0 0 8px}
-.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 8px;font-size:12px;font-weight:600;color:var(--ink3);border-radius:6px;transition:color .3s,background .3s}
-.tab svg{width:20px;height:20px}
-.tab::after{content:'';position:absolute;left:30%;right:30%;bottom:2px;height:2px;background:var(--em);transform:scaleX(0);transition:transform .45s var(--ease)}
-.tab[aria-selected=true]{color:var(--ink);background:var(--card)}
-.tab[aria-selected=true]::after{transform:scaleX(1)}
-@media (min-width:900px){
-  .hd{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px}
-  .top{height:68px}
-  .tabs{display:flex;justify-content:center;padding:0}
-  .tab{flex-direction:row;gap:7px;padding:9px 14px;font-size:14.5px}
-  .tab svg{width:17px;height:17px}
-  .tab::after{bottom:-1px;left:14px;right:14px}
-  .hd .r{display:flex;align-items:center;gap:10px}
-  .top .lang,.top .btn{display:none}
-}
-@media (max-width:899px){.hd .r{display:none}}
-@media (max-width:420px){.top .btn span{display:none}.top .btn{padding:9px 11px}}
-
-@media (max-width:350px){.tab{font-size:10.5px}}
-.view{display:none}
-.view.on{display:block;animation:vin .7s var(--ease) both}
-@keyframes vin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.sec{padding:52px 0;border-top:1px solid var(--line)}
-.sec.nt{border-top:0}
-.h2{font-size:clamp(38px,8.4vw,72px);margin:12px 0 12px;text-wrap:balance}
-.sub{color:var(--ink2);max-width:38em;font-size:17px}
-.sh{margin-bottom:28px}
-.hero{padding:34px 0 26px}
-.hero h1{font-size:clamp(54px,14vw,140px);margin-top:16px;text-wrap:balance}
-.hero h1 em{font-style:italic;color:var(--em)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:22px;align-items:end}
-@media (min-width:900px){.hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px}}
-.hgrid p{color:var(--ink2);font-size:18px;max-width:34em}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);margin-top:30px}
-.facts div{padding:14px 12px 0 0}
-.facts b{display:block;font-family:'DM';font-weight:600;font-size:clamp(26px,6vw,40px);letter-spacing:-.04em;line-height:1}
-.facts span{display:block;color:var(--ink3);font-size:13.5px;margin-top:6px}
-.hero .hs>*{animation:up .9s var(--ease) both}
-.hero .hs>*:nth-child(2){animation-delay:.08s}.hero .hs>*:nth-child(3){animation-delay:.16s}.hero .hs>*:nth-child(4){animation-delay:.24s}
-.eco{background:var(--dk);color:#E8ECE6;border-radius:18px;padding:18px;overflow:hidden;position:relative}
-.eco .eh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:8px}
-.eco .eh b{font-family:'DM',system-ui,sans-serif;font-weight:400;font-size:28px;letter-spacing:-.01em}
-.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#B8C2B5}
-.live i{width:8px;height:8px;border-radius:50%;background:#6FD3A4;box-shadow:0 0 0 4px rgba(111,211,164,.18);animation:bl 1.6s ease-in-out infinite}
-@keyframes bl{50%{box-shadow:0 0 0 8px rgba(111,211,164,0)}}
-.ecog{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:980px){.ecog{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}}
-#eco svg{width:100%;height:auto;overflow:visible}
-.spoke{fill:none;stroke:#2F392F;stroke-width:1.3;transition:stroke .4s}
-.spoke.on{stroke:var(--z);stroke-width:1.8;stroke-dasharray:4 7;animation:dash .9s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-22}}
-.en .bx{fill:#1B211B;stroke:#343E34;stroke-width:1.2;transition:fill .5s,stroke .5s}
-.en.hot .bx{fill:#20291F;stroke:currentColor}
-.en .tile{fill:currentColor;fill-opacity:.14}
-.en .ic path,.en .ic circle,.en .ic rect,.en .ic line,.en .ic polyline{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.en .tt{font-family:'DM',system-ui,sans-serif;font-size:13.5px;font-weight:600;fill:#EEF2EC}
-.en .tv{font-family:'DM',system-ui,sans-serif;font-size:11.5px;font-weight:400;fill:#A3AEA1;font-variant-numeric:tabular-nums}
-.en .dot{fill:currentColor;opacity:.35}
-.en.hot .dot{opacity:1;animation:dp 1s ease-in-out infinite}
-@keyframes dp{50%{opacity:.3}}
-.plus{font-family:'DM',sans-serif;font-size:12px;font-weight:700;fill:currentColor;animation:pl 1.4s var(--ease) forwards}
-@keyframes pl{from{opacity:0;transform:translateY(6px)}20%{opacity:1}to{opacity:0;transform:translateY(-16px)}}
-.hub{transition:transform .8s var(--ease)}
-.hub .core{fill:url(#cg);stroke:#2E8A64;stroke-width:1.2}
-.hub .trace{fill:none;stroke:#9BF0C6;stroke-width:2;stroke-dasharray:90 910;stroke-linecap:round;animation:trace 3.2s linear infinite;filter:drop-shadow(0 0 4px #6FD3A4)}
-@keyframes trace{to{stroke-dashoffset:-1000}}
-.hub .scan{fill:#9BF0C6;opacity:.07;animation:scan 3.6s ease-in-out infinite}
-@keyframes scan{0%{transform:translateY(0)}50%{transform:translateY(106px)}100%{transform:translateY(0)}}
-.hub .ht{font-family:'DM',system-ui,sans-serif;font-style:italic;font-size:36px;fill:#F4F6F2;text-anchor:middle;letter-spacing:-.01em}
-.hub .hs{font-family:'DM',system-ui,sans-serif;font-size:11.5px;fill:#BFDCCB;text-anchor:middle}
-.hub .hst{font-family:'DM',system-ui,sans-serif;font-size:12px;font-weight:400;fill:#8FA096;text-anchor:middle}
-.hub .hm{font-family:'Mono',system-ui,sans-serif;font-size:8.5px;fill:#8FC7AC;letter-spacing:.04em}
-.hub .cur{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hub .bar{fill:#6FD3A4;opacity:.8;transform-box:fill-box;transform-origin:50% 100%;animation:eq 1s ease-in-out infinite alternate}
-@keyframes eq{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
-.rL{fill:none;stroke:#6FD3A4;stroke-width:1;opacity:.28}
-.rA{fill:none;stroke:#3C6B55;stroke-width:1;stroke-dasharray:2 7;transform-box:fill-box;transform-origin:center;animation:spin 50s linear infinite}
-.rB{fill:none;stroke:#6FD3A4;stroke-width:2.5;stroke-dasharray:70 26 16 26 120 40;opacity:.55;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite reverse}
-.rC{fill:none;stroke:#2C5A44;stroke-width:7;stroke-dasharray:1 5;transform-box:fill-box;transform-origin:center;animation:spin 80s linear infinite}
-.sweep{transform-origin:0 0;animation:spin 5s linear infinite}
-.orb{animation:spin 9s linear infinite;transform-origin:0 0}.orb circle{fill:#E8FFF4;filter:drop-shadow(0 0 4px #6FD3A4)}
-.orb.o2{animation-duration:13s;animation-direction:reverse}.orb.o3{animation-duration:7s}
-.hub.hit .core{animation:hitc .6s var(--ease)}
-@keyframes hitc{30%{stroke:#9BF0C6;stroke-width:3}}
-.pl{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:rp 1.1s var(--ease) forwards}
-.pl.p2{animation-delay:.18s;opacity:0}
-@keyframes rp{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.en{cursor:pointer}.en:hover .bx{stroke:currentColor}
-#hub{cursor:pointer}
-#eco{position:relative}
-#orb{position:absolute;pointer-events:none}
-.hub .hitA{fill:transparent}
-.hub .pill{fill:rgba(16,40,29,.82);stroke:#2E8A64;stroke-width:1.2}
-.hub .hm2{font-family:'DM',system-ui,sans-serif;font-size:10.5px;fill:#8FA89A}
-.hub .hm{font-size:10px}
-.spoke.hv{stroke:var(--z);stroke-width:1.8}
-.lg .hint{margin-left:auto;color:#8F9A8D}
-#pk .glow{opacity:.28}
-#eco.sm .en .tt{font-size:13px}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:#B8C2B5}
-.lg span{display:inline-flex;align-items:center;gap:7px}
-.lg i{width:9px;height:9px;border-radius:3px}
-.feed{display:flex;flex-direction:column;gap:8px}
-@media (min-width:980px){.feed{min-height:240px}}
-.feed .it{border:1px solid #323B32;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#CBD3C8;animation:fin .5s var(--ease) both}
-.feed .it b{display:block;font-size:11.5px;font-weight:600;color:#6FD3A4;margin-bottom:2px}
-@keyframes fin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.cnt div{border:1px solid #323B32;border-radius:10px;padding:10px 12px}
-.cnt b{display:block;font-family:'DM';font-size:26px;letter-spacing:-.03em;color:#F1F3EF}
-.cnt span{font-size:12px;color:#9BA59A}
-.eco .note{font-size:12px;color:#8F9A8D;margin-top:10px}
-.demo{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center}
-@media (min-width:900px){.demo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}}
-.phone{position:relative;width:min(340px,100%);margin-inline:auto;background:#151915;border-radius:40px;padding:10px;box-shadow:0 30px 60px rgba(21,25,21,.22)}
-.phone::before{content:'';position:absolute;top:18px;left:50%;width:90px;height:22px;margin-left:-45px;border-radius:12px;background:#151915;z-index:3}
-.scr{border-radius:31px;overflow:hidden;background:#EEF1F3;display:flex;flex-direction:column;height:560px}
-.wh{background:#1F6B4E;color:#fff;padding:38px 14px 10px;display:flex;align-items:center;gap:10px}
-.wh .av{width:34px;height:34px;border-radius:50%;background:#F1F3EF;color:#1F6B4E;display:grid;place-items:center;font-family:'DM';font-weight:600;font-size:12px;flex:none}
-.wh b{display:block;font-size:14.5px}.wh span{font-size:12px}
-.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
-.msgs::-webkit-scrollbar{display:none}
-.m{max-width:84%;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.4;animation:fin .35s var(--ease) both;white-space:pre-line}
-.m.b{background:#fff;color:#151915;border-top-left-radius:2px;align-self:flex-start}
-.m.u{background:#D7F3D0;color:#151915;border-top-right-radius:2px;align-self:flex-end}
-.m.t{color:#4B534B;font-style:italic;background:#fff;align-self:flex-start}
-.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#EEF1F3;border-top:1px solid #DDE2E6}
-.qr:empty{display:none}
-.qr button{font-size:13px;font-weight:600;color:#17573F;background:#fff;border:1px solid #CFE3D6;border-radius:999px;padding:6px 11px}
-.inp{display:flex;gap:6px;padding:8px 10px 14px;background:#EEF1F3}
-.inp input{flex:1;min-width:0;border:0;border-radius:999px;padding:9px 14px;background:#fff;font-size:14px}
-.inp button{width:40px;height:40px;border-radius:50%;background:#1F6B4E;color:#fff;display:grid;place-items:center;flex:none}
-.inp button svg{width:18px;height:18px}
-.ticks{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
-.ticks li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--ink2)}
-.ticks li::before{content:'✓';color:var(--em);font-weight:700}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;margin-bottom:16px}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--line2);border-radius:6px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink2);transition:all .3s}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media (min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){#feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;animation:up .6s var(--ease) both;transition:border-color .4s,box-shadow .5s var(--ease),transform .5s var(--ease)}
-.card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 24px 50px rgba(21,25,21,.08)}
-.stage{position:relative;background:var(--sand2);overflow:hidden;aspect-ratio:16/11}
-.brw{position:absolute;left:5%;right:22%;top:12%;border-radius:10px;background:#fff;box-shadow:0 10px 30px rgba(21,25,21,.12);overflow:hidden;transition:transform 1s var(--ease)}
-.brw::before{content:'';display:block;height:18px;background:#E9ECE6;border-bottom:1px solid #DDE1D9}
-.brw img{width:100%;height:auto}
-.mob{position:absolute;right:5%;top:12%;width:27%;background:#151915;border-radius:20px;padding:5px;box-shadow:0 16px 34px rgba(21,25,21,.3);transition:transform 1s var(--ease)}
-.mob img{width:100%;height:auto;border-radius:15px;aspect-ratio:390/780;object-fit:cover;object-position:top}
-.mob::before{content:'';position:absolute;top:9px;left:50%;width:28%;height:6px;margin-left:-14%;border-radius:6px;background:#151915;z-index:2}
-.card:hover .brw{transform:translateY(-6px)}
-.card:hover .mob{transform:translateY(-10px) rotate(-1deg)}
-.poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:var(--ink);background-image:linear-gradient(rgba(21,25,21,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,25,21,.07) 1px,transparent 1px);background-size:28px 28px;background-color:var(--pc,#EEF1F3)}
-.poster svg{width:44px;height:44px;color:var(--em);align-self:flex-end}
-.poster b{font-family:'DM';font-weight:600;font-size:clamp(32px,6vw,50px);letter-spacing:-.045em;line-height:.95}
-.st{position:absolute;left:12px;top:12px;z-index:3;font-size:12px;font-weight:600;border-radius:5px;padding:3px 8px;background:var(--card);border:1px solid var(--line2);display:flex;align-items:center;gap:6px}
-.st i{width:7px;height:7px;border-radius:50%;background:var(--em)}
-.st.dev i{background:#B07A1E}.st.per i{background:var(--sage)}
-.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.cb h2,.cb h3{font-family:'DM';font-weight:600;font-size:24px;letter-spacing:-.03em;line-height:1.1}
-.cb .wh2{color:var(--ink3);font-size:14px;margin-top:-6px}
-.cb ul{list-style:none;padding:0;display:grid;gap:5px;color:var(--ink2);font-size:15px}
-.cb li{display:grid;grid-template-columns:14px 1fr;gap:8px}
-.cb li::before{content:'';width:6px;height:6px;margin-top:9px;background:var(--em)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags span{font-size:12.5px;color:var(--ink2);border:1px solid var(--line2);border-radius:5px;padding:2px 8px}
-.go{display:inline-flex;align-items:center;gap:6px;color:var(--em);font-weight:600;text-decoration:none;align-self:flex-start}
-.go svg{width:16px;height:16px;transition:transform .3s var(--ease)}
-.go:hover svg{transform:translate(3px,-3px)}
-.cats{display:grid;border-top:1px solid var(--line2)}
-.cat{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
-@media (min-width:900px){.cat{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px}}
-.cat h2{font-family:'DM';font-weight:600;font-size:clamp(26px,4vw,36px);letter-spacing:-.035em;line-height:1.05;display:flex;gap:12px;align-items:flex-start}
-.cat h2 svg{width:30px;height:30px;color:var(--em);flex:none;margin-top:2px}
-.cat>div>p{color:var(--ink2);margin-top:10px;font-size:15.5px}
-.items{display:grid;gap:10px}
-@media (min-width:640px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.item b{font-weight:600;font-size:16px}
-.item span{color:var(--ink2);font-size:14.5px}
-.item em{margin-top:auto;padding-top:6px;font-style:normal;font-weight:600;color:var(--em);font-size:14.5px}
-.flow5{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px;counter-reset:f}
-@media (min-width:900px){.flow5{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.flow5 li{border-top:1px solid var(--line2);padding:12px 4px 0}
-.flow5 li::before{counter-increment:f;content:counter(f);font-family:'DM';font-weight:600;font-size:15px;color:var(--em)}
-.flow5 b{display:block;font-weight:600;margin-top:4px}
-.flow5 span{color:var(--ink2);font-size:14.5px}
-.packs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-@media (min-width:900px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pack{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;animation:up .6s var(--ease) both}
-.pack.best{background:var(--dk);color:#E8ECE6;border-color:var(--dk)}
-.pack.best .pd,.pack.best li{color:#C5CEC2}
-.pack .tg{align-self:flex-start;font-size:12px;font-weight:600;background:var(--fr);color:#F1F3EF;border-radius:5px;padding:3px 9px}
-.pack.best .tg{background:#6FD3A4;color:#0F2A1F}
-.pack h2{font-family:'DM';font-weight:600;font-size:26px;letter-spacing:-.03em}
-.pack .pd{color:var(--ink2);font-size:14.5px}
-.pack .pr{font-family:'DM';font-weight:600;font-size:46px;letter-spacing:-.05em;line-height:1}
-.pack .pr small{font-family:'DM';font-size:14px;font-weight:400;letter-spacing:0}
-.pack .pr span{display:block;font-family:'DM';font-size:13px;font-weight:400;letter-spacing:0;margin-bottom:4px}
-.pack ul{list-style:none;padding:0;display:grid;gap:7px;font-size:15px;color:var(--ink2)}
-.pack li{display:grid;grid-template-columns:18px 1fr;gap:8px}
-.pack li::before{content:'✓';color:var(--em);font-weight:700}
-.pack.best li::before{color:#6FD3A4}
-.pack .btn{margin-top:auto}
-.pack.best .btn{background:#F1F3EF;color:var(--dk);border-color:#F1F3EF}
-.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
-.tbl th{text-align:left;font-size:12.5px;font-weight:600;color:var(--ink3);padding:10px 8px;border-bottom:1px solid var(--line2)}
-.tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap;color:var(--em)}
-.tbl tr.g td{font-family:'DM';font-weight:600;font-size:18px;color:var(--ink);padding-top:22px;letter-spacing:-.02em;text-align:left}
-.tbl small{display:block;color:var(--ink3);font-size:13px}
-.calc{margin-top:30px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px}
-.opts{display:grid;gap:8px;margin-top:16px}
-@media (min-width:760px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 12px;cursor:pointer;transition:border-color .3s,background .3s}
-.opt:has(input:checked){border-color:var(--em);background:var(--frl)}
-.opt input{width:18px;height:18px;accent-color:#1F6B4E;margin-top:3px;flex:none}
-.opt b{display:block;font-weight:600;font-size:15px}
-.opt span{display:block;color:var(--ink3);font-size:13.5px}
-.tot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
-.tot>div>span{display:block;font-size:13px;color:var(--ink3)}
-.tot b{font-family:'DM';font-weight:600;font-size:36px;letter-spacing:-.04em;line-height:1}
-.tot .btn{margin-left:auto}
-.pay{display:grid;gap:10px;margin-top:26px}
-@media (min-width:760px){.pay{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pay div{border-top:1px solid var(--line2);padding-top:12px}
-.pay b{display:block;font-weight:600}
-.pay span{color:var(--ink2);font-size:14.5px}
-.cg{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
-@media (min-width:900px){.cg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px}}
-.book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.book h2{font-family:'DM';font-weight:600;font-size:26px;letter-spacing:-.03em}
-.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px 0 4px;padding-bottom:4px}
-.days::-webkit-scrollbar{display:none}
-.days button,.slots button{flex:none;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:600;line-height:1.2;text-align:center;transition:all .25s}
-.days button small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
-.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--fr);border-color:var(--em);color:#F1F3EF}
-.days button[aria-pressed=true] small{color:#E2ECE5}
-.slots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
-.fl{display:grid;gap:10px}
-@media (min-width:640px){.fl{grid-template-columns:1fr 1fr}}
-.fl label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--ink2)}
-.fl input,.fl select{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:#fff;font-size:15px;font-weight:400;color:var(--ink)}
-.fl .w{grid-column:1/-1}
-.ok{margin-top:12px;padding:12px;border-radius:8px;background:var(--frl);color:var(--fr2);font-weight:600}
-.err{color:#A3341F;font-size:13.5px;margin-top:8px}
-.rows{border-top:1px solid var(--line2);margin-top:20px}
-.rows div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.rows span:last-child,.rows a{color:var(--ink2)}.rows a{text-decoration:underline;text-underline-offset:3px}
-.about{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-@media (min-width:900px){.about{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px}}
-.about p{color:var(--ink2);font-size:17px;margin-top:12px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.stack span{font-size:13.5px;border:1px solid var(--line2);border-radius:5px;padding:4px 10px;background:var(--card)}
-.kv{border-top:1px solid var(--line2)}
-.kv div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.kv b{font-weight:600}
-.kv span{color:var(--ink2)}
-footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);font-size:13.5px}
-.fr{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
-.par{display:flex;align-items:center;gap:14px;text-decoration:none}.par .cxl{height:40px;width:auto;color:var(--ink);flex:none}
-footer button{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
-.wa{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#1F6B4E;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 10px 26px rgba(21,25,21,.28);transition:transform .4s var(--ease)}
-.wa:hover{transform:scale(1.06)}
-.wa svg{width:27px;height:27px}
-body.still *,body.still *::before,body.still *::after,body.away *,body.away *::before,body.away *::after{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-
-/* ===== v17 · Quiet Luxury · Estilo 20 ===== */
-body{font-family:'DM',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-::selection{background:#D9E6DE}
-.fg{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.04}
-.hero h1{font-size:clamp(48px,11vw,112px)}
-.hero h1 em{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--fr)}
-.h2{font-size:clamp(34px,6.8vw,62px)}
-.mono,.facts b,.cnt b,.tags span,.st,.stack span,.live,.feed .it b,.tbl td:last-child,.item em,.pnote,.pack .tg{font-family:'Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.k{font-family:'DM';font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--ink2)}
-.k::before{display:none}
-/* fondo animado borroso */
-.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(var(--bl,5px));opacity:var(--op,.55);transition:opacity .6s}
-body[data-fx="1"] .bgfx{--op:.85;--bl:3px}
-body[data-fx="2"] .bgfx{display:none}
-header,main,footer{position:relative;z-index:1}
-header{z-index:40}
-.lnk{position:absolute;inset:0;width:100%;height:100%}
-.lnk path{fill:none;stroke:#1B4D3E;stroke-width:2;stroke-dasharray:3 10;vector-effect:non-scaling-stroke;animation:dsh 6s linear infinite;opacity:.6}
-@keyframes dsh{to{stroke-dashoffset:-130}}
-.sc{position:absolute;width:190px;height:150px}
-.s1{left:3%;top:15%}.s2{right:4%;top:24%}.s3{left:5%;top:66%}.s4{right:7%;top:72%}
-.s1 .b{position:absolute;height:22px;border-radius:12px;opacity:0;animation:bub 8s var(--ease) infinite}
-.s1 .in{left:0;background:#FFFFFF;border:2px solid #CDD4DA}.s1 .out{right:0;background:#BFD8CC}
-.b1{top:6px;width:120px}.b2{top:38px;width:96px;animation-delay:1.2s!important}.b3{top:70px;width:136px;animation-delay:2.6s!important}.b4{top:102px;width:80px;animation-delay:3.8s!important}
-@keyframes bub{0%{opacity:0;transform:translateY(8px)}8%,70%{opacity:1;transform:none}85%,100%{opacity:0}}
-.sc em{position:absolute;font-style:normal;font-family:'Mono';font-weight:600;color:#1B4D3E;font-size:20px}
-.s1 em{right:4px;bottom:-6px}
-.rf{position:absolute;left:40px;top:0;width:84px;height:150px;border-radius:14px;background:#D9CFBD;border:2px solid #CDD4DA;overflow:hidden}
-.rf .pl{position:absolute;left:31px;top:58px;border-left:22px solid #1B4D3E;border-top:13px solid transparent;border-bottom:13px solid transparent}
-.rf .pg{position:absolute;left:10px;right:10px;bottom:14px;height:6px;border-radius:6px;background:#F3F6F5}
-.rf .pg i{display:block;height:100%;border-radius:6px;background:#1B4D3E;animation:prog 6s linear infinite}
-@keyframes prog{0%{width:0}75%,100%{width:100%}}
-.pub{position:absolute;left:132px;top:20px;width:34px;height:34px;border-radius:50%;background:#1B4D3E;color:#FFFFFF;display:grid;place-items:center;font-weight:700;animation:pop 6s var(--ease) infinite}
-@keyframes pop{0%,74%{transform:scale(0);opacity:0}80%,96%{transform:scale(1);opacity:1}100%{opacity:0}}
-.cal{position:absolute;left:0;top:0;display:grid;grid-template-columns:repeat(4,34px);gap:6px}
-.cal i{height:28px;border-radius:6px;background:#FFFFFF;border:2px solid #D3D9DF}
-.cal i.on{animation:mark 7s var(--ease) infinite}
-@keyframes mark{0%,25%{background:#FFFFFF;border-color:#D3D9DF}35%,90%{background:#1B4D3E;border-color:#1B4D3E}100%{background:#FFFFFF}}
-.cf{position:absolute;left:20px;top:112px;font-family:'Mono';font-weight:600;font-size:14px;color:#FFFFFF;background:#1B4D3E;border-radius:999px;padding:4px 12px;animation:conf 7s var(--ease) infinite}
-@keyframes conf{0%,40%{opacity:0;transform:translateX(-14px)}50%,88%{opacity:1;transform:none}100%{opacity:0}}
-.bars{position:absolute;left:0;bottom:0;width:150px;height:110px;display:flex;align-items:flex-end;gap:10px}
-.bars i{flex:1;height:var(--h);background:#1B4D3E;border-radius:5px 5px 0 0;transform-origin:bottom;animation:grow 7s var(--ease) infinite}
-.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.6s}.bars i:nth-child(5){animation-delay:.8s}
-@keyframes grow{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
-.s4 em{left:96px;top:-4px}
-@media (max-width:899px){.sc{transform:scale(.7);transform-origin:top left}.s2,.s4{transform-origin:top right}.bgfx{--op:.38}}
-@media (max-width:520px){.bgfx{--op:.28}.s1{left:-30px}.s2{top:46%;right:-70px}.s3{top:80%;left:-20px}.s4{display:none}}
-body.still .bgfx *,body.away .bgfx *{animation-play-state:paused!important}
-/* header estilo 20 */
-header{position:sticky;top:0;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
-.logo .lm{height:30px;width:auto}.logo .lw{height:12px;width:auto}
-.tabs{display:flex;gap:4px;margin:0 auto;padding:0}
-.tab{position:relative;display:inline-flex;flex-direction:row;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-family:'DM',system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--ink);background:none;letter-spacing:0;line-height:1.2}
-.tab::after{content:'';position:static;width:5px;height:5px;border-radius:50%;background:var(--fr);transform:scale(0);transition:transform .35s var(--ease)}
-.tab:hover{color:var(--ink)}
-.tab:hover::after{transform:scale(.7)}
-.tab[aria-selected=true]{color:var(--fr);background:none}
-.tab[aria-selected=true]::after{transform:scale(1)}
-.tab svg{display:none}
-.lang{border:0;background:none;font-family:'DM';font-size:13px;font-weight:500;gap:0}
-.lang button{padding:4px 6px;color:var(--ink2);position:relative}
-.lang button+button::before{content:'|';position:absolute;left:-2px;color:var(--line2)}
-.lang button[aria-pressed=true]{background:none;color:var(--ink);font-weight:600}
-.hd .lang{margin-left:0}
-.btn{border-radius:999px;background:var(--fr);border:1px solid var(--fr);color:#FFFFFF;font-family:'DM';font-weight:500;white-space:nowrap}
-.btn:hover{background:var(--fr2);border-color:var(--fr2)}
-.btn.o{background:var(--glass);color:var(--ink);border-color:var(--line2)}
-.btn.o:hover{background:var(--card);color:var(--ink);border-color:var(--ink2)}
-.cta{padding:9px 18px;font-size:14.5px;flex:none}
-.cta .arw{margin-left:2px}
-@media (max-width:899px){
-  .hd{gap:8px 10px;padding:8px 0 10px}
-  .logo{margin-right:auto}
-  .logo .lm{height:26px}.logo .lw{height:10px}
-  .lang{font-size:12px}.lang button{padding:4px 5px}
-  .cta{padding:7px 13px;font-size:13.5px}.cta .arw{display:none}
-  .tabs{order:5;flex-basis:100%;margin:0;justify-content:space-between;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:3px;overflow-x:auto;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{font-size:clamp(12px,3.4vw,14.5px);padding:7px clamp(5px,1.6vw,10px) 8px;gap:0;flex:none}
-  .tab::after{position:absolute;width:4px;height:4px;left:50%;bottom:2px;margin-left:-2px}
-  .tab[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgba(21,25,28,.08)}
-}
-
-@media (max-width:340px){.tab{font-size:11.5px!important;padding:7px 4px 8px!important}}
-/* superficies */
-.card,.item,.calc,.book,.pack,.cnt div,.feed .it,.opt,.chips button,.days button,.slots button,.stack span,.tags span{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
-.card,.pack,.calc,.book{box-shadow:0 8px 28px rgba(21,25,28,.05);border-radius:18px}
-.card:hover{box-shadow:0 16px 40px rgba(21,25,28,.08);border-color:var(--line2)}
-.sec{border-top-color:var(--line)}
-.facts{display:inline-grid;border:0;background:var(--sand);border-radius:14px;padding:14px 6px;margin-top:30px;grid-template-columns:repeat(3,minmax(0,auto))}
-.facts div{padding:2px 22px;border-left:1px solid var(--line2)}.facts div:first-child{border-left:0}
-.facts b{font-weight:600;font-size:clamp(24px,5vw,34px);letter-spacing:-.02em}
-.facts span{font-size:13px}
-@media (max-width:520px){.facts{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0}.facts div{padding:2px 10px;text-align:center}}
-.stage{background:var(--sand)}
-.brw{background:#fff;border:1px solid var(--line)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cb h2,.cb h3,.pack h2,.book h2{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.02em}
-.cat h2{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.025em}
-.cat h2 .cap{display:none}
-.item em,.tbl td:last-child,.go{color:var(--fr)}
-.pack.best{background:#22272B;color:#FFFFFF;border-color:#22272B}
-.pack.best .pd,.pack.best li{color:#CFC6B6}
-.pack .tg{background:var(--sand);color:var(--fr);border:1px solid var(--line)}
-.pack.best .tg{background:#8FC1A9;color:#15191C;border-color:#8FC1A9}
-.pack .pr{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.03em}
-.pack li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--fr);margin-top:9px}
-.pack li{grid-template-columns:14px 1fr}
-.pack.best li::before{background:#8FC1A9}
-.pack.best .btn{background:#FFFFFF;color:#15191C;border-color:#FFFFFF}
-.tot b{font-family:'Fraunces',Georgia,serif;font-weight:500}
-.tbl tr.g td{font-family:'Fraunces',Georgia,serif;font-weight:500}
-.opt:has(input:checked){border-color:var(--fr);background:#EEF3EE}
-.opt input{accent-color:#1B4D3E}
-.fl input,.fl select{background:var(--card);border-color:var(--line2)}
-.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--fr);border-color:var(--fr);color:#FFFFFF}
-.days button[aria-pressed=true] small{color:#D9E6DE}
-.ok{background:#E4EEE8;color:var(--fr)}
-.ticks li{display:grid;grid-template-columns:14px 1fr;gap:10px}
-.ticks li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--fr);margin-top:9px}
-.ticks li .ico{display:none}
-.pnote{display:inline-flex;margin-top:14px;font-size:12px;color:var(--ink2);background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-.kv div{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:8px 24px;padding:12px 20px 12px 0}
-@media (max-width:460px){.kv div{grid-template-columns:minmax(0,1fr);gap:2px}}
-/* hub */
-.eco{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:0 8px 28px rgba(21,25,28,.05)}
-.eco .eh{background:#22272B;color:#FFFFFF;margin:0;padding:16px 20px;border-radius:21px 21px 0 0}
-.eco .eh b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px;letter-spacing:-.02em}
-.eco .live{color:#8FC1A9}.eco .live i{background:#8FC1A9;box-shadow:0 0 0 4px rgba(143,193,169,.2)}
-.ecog{padding:16px 18px 0}
-.eco .lg,.eco .note{padding:0 18px}.eco .note{padding-bottom:16px;color:var(--ink2)}
-.lg{color:var(--ink2)}.lg .hint{color:var(--ink2)}
-.spoke{stroke:#D3D9DF}
-.en .bx{fill:#FFFFFF;stroke:#E5E9EC}
-.en.hot .bx{fill:#FFFFFF;stroke:#1B4D3E}
-.en .tt{font-family:'DM';font-weight:600;font-size:14px;fill:#15191C}
-.en .tv{font-family:'Mono';font-size:9.6px;fill:#5B636B}
-.en .dot{fill:#1B4D3E;opacity:.55}
-.en.hot .dot{opacity:1;animation:dp 1s ease-in-out infinite}
-.hub .ht{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:34px;fill:#1B4D3E;letter-spacing:-.02em}
-.hub .hst{fill:#5B636B;font-family:'DM'}
-.rA{stroke:#CDD4DA}.rL{stroke:#1B4D3E;opacity:.2}
-.orb circle{fill:#1B4D3E;filter:none}
-.feed .it{color:var(--ink2)}
-.cnt b{color:var(--ink);font-weight:600}.cnt span{color:var(--ink2)}
-/* pie */
-footer{color:var(--ink2)}
-.par .cxl{color:#15191C}
-.fxc{display:inline-flex;gap:16px;flex-wrap:wrap}
-
-/* ===== v18 · claridad y confianza ===== */
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center;padding:36px 0 30px}
-@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;padding-top:56px}}
-.hero h1{font-size:clamp(36px,6.2vw,70px);line-height:1.06;margin:14px 0 16px;text-wrap:balance}
-.hero h1 em{white-space:normal}
-.lead{color:var(--ink2);font-size:18px;max-width:34em;line-height:1.55}
-.hero .btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:24px}
-.hero .btn{min-height:48px}
-.tl{font-weight:500;color:var(--fr);text-decoration:underline;text-underline-offset:4px;padding:12px 4px}
-.facts span{max-width:16em}
-.hv{margin:0}
-.hv .stage{display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(21,25,28,.06);aspect-ratio:16/12}
-.hv .stage .brw{top:9%}
-
-.hv figcaption{font-size:14px;color:var(--ink2);margin-top:10px}
-.cta .sht{display:none}
-@media (max-width:599px){.cta .lgl{display:none}.cta .sht{display:inline}}
-.kind{align-self:flex-start;font-family:'Mono',monospace;font-size:11.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--line2);color:var(--ink2);background:var(--sand)}
-.kind.client{color:var(--fr);border-color:#B9CFC4;background:#E9F0EB}
-.pinfo{display:grid;gap:4px;margin:4px 0 0}
-.pinfo dt{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-top:8px}
-.pinfo dd{margin:0;font-size:15px;color:var(--ink)}
-.pinfo ul{list-style:none;padding:0;display:grid;gap:4px}
-.pinfo li{display:grid;grid-template-columns:14px 1fr;gap:6px;color:var(--ink2)}
-.pinfo li::before{content:'';width:5px;height:5px;margin-top:9px;border-radius:50%;background:var(--fr)}
-.mockl{position:absolute;left:12px;bottom:12px;z-index:3;font-size:11.5px;color:var(--ink2);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
-.s1{top:62%}.s3{top:84%}
-@media (max-width:599px){.cb{padding:16px}.pinfo dd{font-size:14.5px}.hero .btn{flex:1 1 auto}.tl{flex-basis:100%;padding:6px 2px}}
-.hero h1{font-size:clamp(34px,5.2vw,58px)}
-@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
-.fnote{font-size:13px;color:var(--ink2);margin-top:10px;max-width:40em}
-.s2,.s4{display:none}
-@media (max-width:899px){.tab{padding-top:10px!important;padding-bottom:10px!important}.lang button{padding:10px 6px}}
-
-
-/* v18 · agenda por solicitud */
-.nxT{font-family:'DM',system-ui,sans-serif;font-size:15px;font-weight:600;margin-top:26px}
-.nx{margin:10px 0 0;padding:0;list-style:none;counter-reset:nx;display:grid;gap:10px}
-.nx li{counter-increment:nx;display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--ink2);font-size:15px;line-height:1.5}
-.nx li::before{content:counter(nx);width:26px;height:26px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--fr)}
-.alt{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14.5px}
-.alt a{color:var(--fr);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.alt small{display:block;color:var(--ink3);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
-.bkN{color:var(--ink2);font-size:14.5px;margin-top:6px}
-.fs{border:0;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);min-width:0}
-.fs legend{float:left;width:100%;padding:0;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}
-.fs legend+*{clear:both}
-.hint{color:var(--ink3);font-size:13px;line-height:1.45;margin-top:8px}
-.wk{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.wkL{font-size:14px;font-weight:600;text-align:center;flex:1}
-.wkb{width:40px;height:40px;flex:none;border:1px solid var(--line2);border-radius:999px;background:var(--card);display:grid;place-items:center;color:var(--ink)}
-.wkb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wkb:disabled{opacity:.35;cursor:not-allowed}
-.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-@media (min-width:520px){.dgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.ch{position:relative;display:block}
-.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.ch span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border:1px solid var(--line2);border-radius:12px;background:var(--card);font-size:12.5px;color:var(--ink2);line-height:1.25;text-align:center;transition:background .2s,border-color .2s}
-.ch b{font-size:18px;font-weight:600;color:var(--ink)}
-.ch input:checked+span{background:var(--fr);border-color:var(--fr);color:#D9E6DE}
-.ch input:checked+span b{color:#FFFFFF}
-.ch input:focus-visible+span{outline:2px solid var(--fr);outline-offset:2px}
-.ch input:disabled{cursor:not-allowed}
-.ch input:disabled+span{opacity:.4;text-decoration:line-through}
-.ch:not(.off):hover span{border-color:var(--fr)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg .ch span{flex-direction:row;justify-content:center;padding:12px 8px;font-size:15px;font-weight:600;color:var(--ink)}
-.seg .ch input:checked+span{color:#FFFFFF}
-.tz{display:grid;gap:4px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--ink2)}
-.tz select,.fl textarea{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:var(--card);font:inherit;font-size:15px;font-weight:400;color:var(--ink)}
-.fl textarea{resize:vertical;min-height:84px}
-.fl label small.hint{font-weight:400;margin-top:0}
-.fl label{align-content:start}
-.send{text-align:center}
-.ok{font-weight:400}
-.ok h3{font-size:15.5px;font-weight:600;color:var(--fr)}
-.ok p{margin-top:6px;font-size:14px;color:var(--ink)}
-.ok dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:14px}
-.ok dt{color:var(--ink2)}.ok dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
-.ok a{color:var(--fr);text-decoration:underline}
-
-/* proyectos: filtros visibles y leyenda */
-.chips{flex-wrap:wrap;overflow:visible}
-.chips button .cn{font-weight:400;margin-left:2px}
-.pcount{color:var(--ink3);font-size:13.5px;margin:-6px 0 14px}
-.leg{margin:4px 0 16px;font-size:14px;color:var(--ink2)}
-.leg summary{cursor:pointer;font-weight:600;color:var(--fr);width:max-content;max-width:100%}
-.leg p{margin-top:8px;max-width:60em;line-height:1.55}
-.kind.demo{background:#F4F7F6;color:#6B5A2E;border-color:#DDE6E1}
-
-.about p[data-i="a2"]:empty{display:none}
-
-/* nombre: J. legible (la J de la serif tiene un trazo poco claro a este tamaño) */
-.aName{margin-bottom:4px}
-.aName .jn{font-family:'DM',system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
-.aD{font-size:15px;font-weight:600;color:var(--fr);margin:0 0 14px}
-
-/* primera vista de cada sección: bandas visuales */
-.vhd{background:var(--fr);color:#FFFFFF;border-radius:24px;padding:28px 24px 24px;position:relative;overflow:hidden}
-.vhd::before{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#2F6B57 0,transparent 70%);pointer-events:none}
-.vhd .k{color:#BFD8CB}.vhd .h2{color:#FFFFFF}.vhd .sub{color:#D9E6DE}
-.vstrip{position:relative;overflow:hidden;margin:20px -24px 0;padding:6px 0 4px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.vtrack{display:flex;gap:14px;width:max-content;animation:vmove 46s linear infinite}
-.vtrack:hover{animation-play-state:paused}
-body.still .vtrack{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.vtrack{animation:none}}
-@keyframes vmove{to{transform:translateX(-50%)}}
-.vph{flex:none;width:104px;text-align:center;color:inherit;text-decoration:none}
-.vph span{display:block;aspect-ratio:390/780;border-radius:16px;border:3px solid #10251E;background:#0F1F19 center/cover no-repeat;box-shadow:0 10px 24px rgba(0,0,0,.25);overflow:hidden}
-.vph b{display:block;font-size:11.5px;font-weight:600;margin-top:7px;line-height:1.25;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vs-hero{display:none;margin:4px 0 18px;-webkit-mask:none;mask:none}
-.vs-hero .vph b{color:var(--ink);opacity:1}
-.vs-hero .vph span{border-color:var(--ink)}
-@media (max-width:899px){.vstrip.vs-hero{display:block;margin-left:-16px;margin-right:-16px}.hero h1{font-size:clamp(31px,8.6vw,44px)}}
-.vtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px;position:relative}
-@media (min-width:760px){.vtiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.vhd{max-width:none!important;width:100%;box-sizing:border-box;grid-column:1/-1}
-.vtiles a{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.25;min-height:58px;transition:background .2s}
-.vtiles a:hover,.vtiles a:focus-visible{background:rgba(255,255,255,.2)}
-.vtiles svg{width:26px;height:26px;flex:none;fill:none;stroke:#BFD8CB;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.vflow{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;counter-reset:vf}
-.vflow li{counter-increment:vf;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 10px 12px;text-align:center;font-size:13px;font-weight:600;line-height:1.3;color:#FFFFFF}
-.vflow li svg{display:block;width:30px;height:30px;margin:0 auto 8px;fill:none;stroke:#BFD8CB;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.vflow li::before{content:counter(vf);display:block;font-size:11px;opacity:.75;margin-bottom:4px}
-#vhC{background:var(--fr);border-radius:20px;padding:14px;margin-top:22px}
-.cat{scroll-margin-top:140px}
-@media (max-width:520px){.vhd{padding:22px 18px 20px;border-radius:20px}.vhd .h2{font-size:clamp(30px,8.4vw,40px)}.vstrip{margin-left:-18px;margin-right:-18px}}
-
-/* cintas deslizables */
-.vstrip{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
-.vstrip::-webkit-scrollbar{display:none}
-.vtrack{animation:none!important}
-.vph{cursor:pointer}
-.vph:focus-visible span{outline:3px solid #BFD8CB;outline-offset:2px}
-.vs-hero .vph:focus-visible span{outline-color:var(--fr)}
-.card{scroll-margin-top:140px}
-.card.hl{box-shadow:0 0 0 3px var(--fr),0 12px 30px rgba(27,77,62,.18);transition:box-shadow .3s}
-/* manchas de color borrosas en movimiento */
-.bgfx{--bl:9px;--op:.6}
-body[data-fx="1"] .bgfx{--bl:6px;--op:1}
-@media (max-width:899px){.bgfx{--op:.55}body[data-fx="1"] .bgfx{--op:.95}}
-.bgfx .bl{position:absolute;display:block;border-radius:50%;filter:blur(60px);opacity:.7;will-change:transform}
-.bl1{width:44vmax;height:44vmax;left:-14vmax;top:-12vmax;background:#A9CBB8;animation:bf1 24s ease-in-out infinite alternate}
-.bl2{width:36vmax;height:36vmax;right:-12vmax;top:28vh;background:#D8E6F0;animation:bf2 30s ease-in-out infinite alternate}
-.bl3{width:32vmax;height:32vmax;left:14vw;bottom:-14vmax;background:#8FB9A4;opacity:.55;animation:bf3 36s ease-in-out infinite alternate}
-.bl4{width:22vmax;height:22vmax;right:22vw;top:-8vmax;background:#DCEDE4;opacity:.5;animation:bf2 42s ease-in-out infinite alternate-reverse}
-@keyframes bf1{to{transform:translate(26vw,30vh) scale(1.15)}}
-@keyframes bf2{to{transform:translate(-28vw,-16vh) scale(.9)}}
-@keyframes bf3{to{transform:translate(22vw,-36vh) scale(1.2)}}
-@media (max-width:899px){.bgfx .bl{opacity:1}}
-@media (prefers-reduced-motion:reduce){.bgfx .bl{animation:none}}
-
-/* foto de Roberto */
-.aside{display:grid;gap:20px;align-content:start}
-.aph{margin:0;border-radius:22px;overflow:hidden;background:var(--sand);box-shadow:0 18px 40px rgba(21,25,28,.12);aspect-ratio:3/4;max-width:420px}
-.aph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-@media (max-width:899px){.aph{max-width:none;aspect-ratio:4/5}}
-
-/* más animaciones borrosas */
-.bgfx{--op:.75}
-@media (max-width:899px){.bgfx{--op:.7}}
-.bl5{width:26vmax;height:26vmax;left:40vw;top:40vh;background:#BFD9F2;opacity:.6;animation:bf4 20s ease-in-out infinite alternate}
-.bl6{width:30vmax;height:30vmax;left:-8vmax;top:55vh;background:#B5DCC8;opacity:.6;animation:bf5 27s ease-in-out infinite alternate}
-.bl7{width:18vmax;height:18vmax;right:6vw;bottom:6vh;background:#F3D3E0;opacity:.45;animation:bf4 33s ease-in-out infinite alternate-reverse}
-@keyframes bf4{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-22vw,18vh) scale(1.25)}100%{transform:translate(18vw,-24vh) scale(.85)}}
-@keyframes bf5{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(34vw,-20vh) rotate(40deg) scale(1.1)}}
-.bgfx .fs{position:absolute;display:block;filter:blur(14px);opacity:.5;will-change:transform}
-.fs1{width:120px;height:120px;border-radius:32px;left:12vw;top:30vh;background:#9CC7B1;animation:fl1 18s ease-in-out infinite alternate}
-.fs2{width:90px;height:90px;border-radius:50%;border:16px solid #A7C8E6;right:14vw;top:16vh;animation:fl2 22s ease-in-out infinite alternate}
-.fs3{width:150px;height:46px;border-radius:30px;left:58vw;top:72vh;background:#CFE5D8;animation:fl1 26s ease-in-out infinite alternate-reverse}
-.fs4{width:70px;height:70px;border-radius:20px;left:30vw;top:8vh;background:#E9D9F2;animation:fl2 30s ease-in-out infinite alternate-reverse}
-@keyframes fl1{to{transform:translate(18vw,-22vh) rotate(160deg)}}
-@keyframes fl2{to{transform:translate(-20vw,26vh) rotate(-120deg) scale(1.3)}}
-@media (prefers-reduced-motion:reduce){.bgfx .bl,.bgfx .fs{animation:none}}
-/* menos espacio arriba en las secciones */
-.view>.sec.nt:first-child{padding-top:18px}
-@media (min-width:900px){.view>.sec.nt:first-child{padding-top:32px}}
-/* «RJ» con la letra de la marca en los títulos */
-.rjn{font-family:'DM',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;font-style:normal;font-size:.92em}
-
-
-/* celular: RJ STUDIO grande con idiomas arriba */
-@media (max-width:899px){
-  .logo .lm{height:28px!important}.logo .lw{display:block!important;height:14px!important}.logo{gap:8px}
-  .hd{gap:8px}
-  .hd .lang button{padding-left:4px!important;padding-right:4px!important}
-}
-@media (max-width:339px){.logo .lm{height:24px!important}.logo .lw{height:11px!important}.logo{gap:6px}.hd .lang button{padding-left:3px!important;padding-right:3px!important}}
-</style><style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
+<link rel="stylesheet" href="site.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true">
-  <i class="bl bl1"></i><i class="bl bl2"></i><i class="bl bl3"></i><i class="bl bl4"></i><i class="bl bl5"></i><i class="bl bl6"></i><i class="bl bl7"></i><i class="fs fs1"></i><i class="fs fs2"></i><i class="fs fs3"></i><i class="fs fs4"></i>
-  <svg class="lnk" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M120 700C60 760 60 820 130 880"/></svg>
-  <div class="sc s1"><span class="b in b1"></span><span class="b out b2"></span><span class="b in b3"></span><span class="b out b4"></span><em>24/7</em></div>
-  <div class="sc s2"><div class="rf"><i class="pl"></i><span class="pg"><i></i></span></div><span class="pub">✓</span></div>
-  <div class="sc s3"><div class="cal"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="cf">✓ 10:00</span></div>
-  <div class="sc s4"><div class="bars"><i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:88%"></i></div><em>+38 %</em></div>
-</div>
-<header>
-  <div class="wrap hd">
-    <a class="logo" href="#inicio" data-go="inicio" aria-label="RJ Studio, inicio" data-al="homeL"><svg class="lm" viewBox="0 0 515 619" aria-hidden="true"><path fill="#15191C" fill-rule="evenodd" d="M284.5 607.1C277.3 602.9 258.5 592.1 242.7 583.0L214.0 566.6L214.0 511.5L214.0 456.4L229.8 447.5C238.4 442.7 250.7 435.7 257.0 432.1C281.2 418.4 296.5 410.0 297.2 410.0C297.7 410.0 298.0 434.1 298.0 463.6C298.0 514.7 298.1 517.2 299.8 516.8C300.8 516.5 321.8 504.7 346.5 490.5C371.3 476.3 399.5 460.1 409.2 454.6L426.9 444.5L427.0 331.3L427.0 218.2L453.2 203.2C483.5 186.0 503.1 175.0 507.8 172.6L511.0 170.9L511.0 331.7L511.0 492.5L479.7 510.7C462.6 520.6 420.6 544.9 386.5 564.6C352.4 584.2 318.8 603.6 311.8 607.7C304.9 611.7 298.8 614.9 298.3 614.9C297.9 614.8 291.6 611.3 284.5 607.1ZM4.2 285.9L4.5 123.6L22.5 113.2C45.7 99.8 100.5 68.3 163.2 32.3C190.6 16.7 213.6 4.0 214.3 4.2C216.1 4.6 292.7 48.5 295.7 50.8L298.0 52.5L298.0 113.5L298.1 174.5L286.8 181.1C280.6 184.7 261.8 195.6 245.0 205.3L214.5 223.0L214.2 162.5C214.1 126.7 213.6 102.0 213.1 102.0C212.2 102.0 126.3 151.1 101.8 165.6L90.2 172.5L89.6 232.5C89.3 265.5 89.1 316.2 89.0 345.2L89.0 397.9L47.9 422.5C25.3 436.1 6.2 447.4 5.4 447.7C4.2 448.1 4.0 424.8 4.2 285.9ZM230.0 384.1C230.0 383.6 234.6 378.1 240.2 371.8C256.1 354.1 268.8 340.0 274.4 334.0C277.2 331.0 281.4 326.2 283.7 323.4L287.9 318.3L300.8 331.4C307.8 338.6 322.3 353.6 332.9 364.8L352.2 385.0L291.1 385.0C256.1 385.0 230.0 384.6 230.0 384.1ZM188.4 331.8C186.4 329.4 173.0 315.4 158.8 300.7C144.6 285.9 133.0 273.5 133.0 273.2C133.0 272.8 145.7 265.3 161.1 256.5C176.6 247.7 193.2 238.2 198.0 235.4L206.8 230.2L228.0 252.2L249.2 274.1L247.4 276.3C243.5 280.7 214.5 312.7 208.6 319.0C205.2 322.6 200.4 327.9 198.0 330.8C195.7 333.6 193.4 336.0 193.0 336.0C192.6 336.0 190.5 334.1 188.4 331.8Z"/><path fill="#1B4D3E" fill-rule="evenodd" d="M6.0 544.9C6.0 544.3 10.1 539.3 15.2 533.7C20.2 528.1 31.5 515.4 40.4 505.5C49.2 495.6 59.2 484.6 62.6 481.0C65.9 477.4 72.2 470.4 76.5 465.5C84.4 456.5 106.5 431.9 115.1 422.5C117.6 419.8 121.7 415.2 124.1 412.5C126.5 409.8 129.2 406.8 130.0 406.0C130.9 405.2 137.4 398.0 144.5 390.0C151.6 382.0 161.3 371.2 166.0 366.0C180.4 350.3 197.3 331.6 201.0 327.4C202.9 325.3 209.6 317.9 216.0 311.0C222.3 304.1 237.8 287.0 250.4 273.0C263.0 259.0 277.0 243.4 281.5 238.5C286.0 233.6 291.7 227.3 294.1 224.5C296.5 221.8 300.3 217.5 302.6 215.0C304.8 212.5 311.3 205.3 317.0 199.0C322.6 192.7 330.9 183.5 335.4 178.5C347.3 165.4 352.0 160.1 356.5 155.1C358.7 152.6 363.0 147.8 366.0 144.5C369.1 141.2 375.4 134.2 380.0 129.0C384.7 123.8 390.6 117.2 393.1 114.5C395.7 111.8 401.9 104.8 407.0 99.0C412.1 93.2 419.6 85.0 423.7 80.7L431.1 73.0L469.0 72.8C489.9 72.7 507.2 72.9 507.6 73.3C508.3 74.0 505.2 78.4 499.5 84.5C495.9 88.3 471.3 115.5 457.1 131.4C453.6 135.3 446.3 143.2 441.0 149.0C435.7 154.8 426.9 164.4 421.5 170.5C416.1 176.6 410.1 183.3 408.1 185.5C406.1 187.7 400.7 193.8 396.0 199.0C391.3 204.2 386.8 209.2 386.0 210.0C385.2 210.8 383.0 213.3 381.1 215.5C379.2 217.7 374.0 223.5 369.6 228.4C365.1 233.3 356.6 242.8 350.6 249.4C344.6 256.1 337.6 263.8 335.1 266.5C332.6 269.2 326.7 275.8 322.0 281.0C317.3 286.2 311.4 292.8 308.9 295.5C306.4 298.2 302.3 302.7 299.9 305.5C297.5 308.2 294.4 311.6 293.0 313.0C291.6 314.4 288.0 318.4 285.0 322.0C282.0 325.6 277.2 331.0 274.4 334.0C271.6 337.0 267.3 341.8 264.9 344.5C260.7 349.2 251.6 359.3 231.0 381.9C226.3 387.1 222.1 391.8 221.5 392.4C220.9 393.0 216.6 397.8 211.9 403.0C207.2 408.2 201.1 415.0 198.4 418.1C192.4 424.9 176.5 442.5 169.6 450.0C166.8 453.0 161.4 459.1 157.5 463.5C153.7 467.9 147.1 475.1 143.0 479.5C138.9 483.9 132.3 491.1 128.5 495.5C124.6 499.8 119.5 505.7 117.0 508.5C114.5 511.2 109.5 516.9 106.0 521.0C102.4 525.1 96.0 532.4 91.7 537.2L83.8 546.0L44.9 546.0C18.0 546.0 6.0 545.7 6.0 544.9Z"/></svg><svg class="lw" viewBox="0 0 1191 172" aria-hidden="true"><path fill="#15191C" fill-rule="evenodd" d="M185.6 167.0C170.6 164.3 158.3 157.1 149.5 145.8L145.0 140.2L150.7 134.8C153.9 131.8 159.0 127.0 162.1 124.1L167.8 118.9L169.9 122.4C172.5 126.5 178.7 132.3 183.1 134.6C187.4 136.8 197.7 137.6 202.4 136.0C207.3 134.4 211.6 130.6 214.3 125.6C216.5 121.5 216.5 120.9 217.0 64.1L217.5 6.6L234.2 6.4L251.0 6.2L251.0 63.4C251.0 109.9 250.7 121.8 249.5 127.5C245.5 146.3 233.6 159.3 215.3 165.0C207.9 167.3 192.8 168.3 185.6 167.0ZM385.3 165.0C370.7 161.7 356.3 154.7 347.2 146.5L342.1 141.9L347.1 135.4C349.9 131.9 352.6 128.7 353.1 128.4C353.6 128.1 355.9 129.5 358.1 131.5C376.7 148.2 405.3 154.4 425.1 145.9C441.5 138.8 445.2 118.0 432.0 106.7C426.8 102.3 420.5 99.8 404.5 95.9C388.9 92.0 377.9 88.4 370.6 84.8C363.1 81.0 354.6 73.0 351.1 66.5C348.7 61.9 348.5 60.5 348.5 49.5C348.5 38.6 348.7 37.0 351.2 31.8C360.3 12.2 384.0 1.6 410.9 5.0C426.0 6.9 438.6 12.1 449.9 21.0L455.1 25.1L450.4 31.8C447.8 35.5 445.4 38.9 445.0 39.3C444.5 39.8 441.7 38.2 438.7 35.7C420.4 20.8 392.7 17.6 376.9 28.6C368.8 34.2 365.1 45.6 368.4 54.3C372.2 64.3 381.8 69.7 407.8 76.5C428.1 81.7 434.0 83.9 441.7 88.9C452.5 95.9 458.1 104.8 459.5 117.6C461.5 134.8 451.7 152.6 435.9 160.6C423.5 166.9 401.9 168.7 385.3 165.0ZM677.5 165.5C658.5 161.3 645.2 151.2 637.2 134.7C629.5 119.1 629.7 120.9 629.3 60.7L628.9 7.0L638.9 7.0L649.0 7.0L649.0 57.2C649.0 112.9 649.3 116.2 655.2 127.1C663.4 142.5 675.2 149.0 695.3 149.0C710.2 149.0 720.8 144.7 729.0 135.4C734.1 129.5 738.9 118.6 740.0 110.0C740.5 105.9 741.0 80.8 741.0 54.2L741.0 5.9L750.2 6.2L759.5 6.5L759.5 60.5C759.5 109.7 759.3 115.1 757.7 120.9C750.8 145.2 734.0 161.0 710.3 165.6C701.2 167.3 685.6 167.3 677.5 165.5ZM1089.0 165.5C1071.5 161.6 1057.1 153.0 1045.9 139.7C1038.7 131.1 1033.9 122.1 1030.4 110.5C1027.9 102.3 1027.6 100.0 1027.6 86.0C1027.6 72.0 1027.9 69.7 1030.4 61.5C1033.8 50.2 1037.5 43.4 1045.4 33.3C1052.8 24.0 1061.4 17.2 1072.5 11.9C1085.3 5.7 1091.4 4.5 1108.0 4.6C1121.2 4.6 1123.2 4.9 1130.5 7.4C1145.1 12.4 1151.6 16.5 1162.5 27.5C1173.4 38.4 1178.9 47.1 1182.8 60.1C1189.3 81.2 1186.9 107.3 1176.8 126.3C1172.6 134.2 1162.1 146.2 1154.7 151.7C1147.4 157.1 1136.9 162.3 1128.5 164.6C1120.2 166.9 1097.6 167.4 1089.0 165.5ZM4.0 85.4L4.0 5.9L45.2 6.3C80.2 6.6 87.4 6.9 92.5 8.4C111.7 13.8 124.9 25.6 130.2 42.3C133.1 51.3 133.1 65.2 130.1 74.4C125.9 87.3 116.9 98.0 105.1 103.9C101.8 105.6 99.0 107.2 99.0 107.4C99.0 107.6 100.7 110.4 102.9 113.6C107.5 120.7 134.3 162.0 135.4 163.8C136.0 164.7 132.0 165.0 116.8 165.0L97.5 165.0L89.1 151.7C84.5 144.5 76.8 132.5 72.1 125.3L63.5 112.0L50.8 112.0L38.0 112.0L38.0 138.5L38.0 165.0L21.0 165.0L4.0 165.0L4.0 85.4ZM530.0 94.8L530.0 24.5L504.3 24.5L478.5 24.5L478.2 15.8L477.9 7.1L482.2 6.6C485.7 6.1 589.7 6.4 599.2 6.9L602.0 7.0L602.0 15.5L602.0 24.0L576.2 24.2L550.5 24.5L550.2 94.8L550.0 165.0L540.0 165.0L530.0 165.0L530.0 94.8ZM800.0 86.0L800.0 7.0L824.8 6.9C861.8 6.7 866.8 6.9 875.5 9.0C887.2 11.7 894.0 14.5 902.6 20.1C919.3 31.0 930.1 46.1 935.6 66.0C938.1 74.9 938.1 96.9 935.7 106.0C929.5 129.8 910.5 150.5 887.4 158.9C873.6 163.9 863.5 165.0 829.8 165.0L800.0 165.0L800.0 86.0ZM973.0 86.0L973.0 7.0L982.5 7.0L992.0 7.0L992.0 86.0L992.0 165.0L982.5 165.0L973.0 165.0L973.0 86.0ZM1121.5 147.8C1130.9 145.8 1138.9 141.1 1147.6 132.5C1160.5 119.8 1166.4 105.0 1166.3 86.0C1166.1 66.5 1160.4 52.4 1147.5 39.5C1138.5 30.5 1131.0 26.2 1119.7 23.6C1100.7 19.2 1081.0 24.6 1066.5 38.1C1051.3 52.4 1044.1 76.4 1048.4 98.9C1055.1 134.6 1086.2 155.3 1121.5 147.8ZM874.3 144.7C904.0 136.1 921.1 109.3 917.1 77.8C915.6 66.6 913.1 59.8 906.8 50.4C901.0 41.7 894.4 36.1 884.5 31.3C873.2 26.0 865.5 24.8 841.0 24.6L819.5 24.5L819.2 85.8L818.9 147.2L843.7 146.8C863.1 146.4 869.8 146.0 874.3 144.7ZM85.0 79.4C94.8 74.9 99.9 65.1 98.0 54.7C96.8 48.6 95.9 47.1 91.1 42.7C85.2 37.4 81.9 36.7 58.8 36.3L38.0 35.9L38.0 59.0L38.0 82.2L59.2 81.8C78.2 81.5 81.0 81.3 85.0 79.4Z"/></svg></a>
-    <nav class="tabs" role="tablist" aria-label="Secciones" data-al="navL"><button class="tab" role="tab" type="button" data-go="inicio" aria-selected="true" aria-controls="v-inicio"><span data-i="t1">Inicio</span></button><button class="tab" role="tab" type="button" data-go="proyectos" aria-selected="false" aria-controls="v-proyectos"><span data-i="t2">Proyectos</span></button><button class="tab" role="tab" type="button" data-go="servicios" aria-selected="false" aria-controls="v-servicios"><span data-i="t3">Servicios</span></button><button class="tab" role="tab" type="button" data-go="precios" aria-selected="false" aria-controls="v-precios"><span data-i="t4">Precios</span></button><button class="tab" role="tab" type="button" data-go="contacto" aria-selected="false" aria-controls="v-contacto"><span data-i="t5">Agenda</span></button></nav>
-    <div class="lang" role="group" aria-label="Idioma / Sprache / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-    <a class="btn cta" href="#contacto" data-go="contacto" data-al="hdB" aria-label="Reservar una llamada"><span class="lgl" data-i="hdB">Reservar una llamada</span><span class="sht" data-i="hdS">Reservar</span><span class="arw" aria-hidden="true">→</span></a>
+<a class="skip" href="#main" data-i="skip">Saltar al contenido</a>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#inicio" aria-label="Roberto J., RJ Studio, inicio"><svg class="lm" width="26" height="31" viewBox="0 0 515 619" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M284.5 607.1C277.3 602.9 258.5 592.1 242.7 583.0L214.0 566.6L214.0 511.5L214.0 456.4L229.8 447.5C238.4 442.7 250.7 435.7 257.0 432.1C281.2 418.4 296.5 410.0 297.2 410.0C297.7 410.0 298.0 434.1 298.0 463.6C298.0 514.7 298.1 517.2 299.8 516.8C300.8 516.5 321.8 504.7 346.5 490.5C371.3 476.3 399.5 460.1 409.2 454.6L426.9 444.5L427.0 331.3L427.0 218.2L453.2 203.2C483.5 186.0 503.1 175.0 507.8 172.6L511.0 170.9L511.0 331.7L511.0 492.5L479.7 510.7C462.6 520.6 420.6 544.9 386.5 564.6C352.4 584.2 318.8 603.6 311.8 607.7C304.9 611.7 298.8 614.9 298.3 614.9C297.9 614.8 291.6 611.3 284.5 607.1ZM4.2 285.9L4.5 123.6L22.5 113.2C45.7 99.8 100.5 68.3 163.2 32.3C190.6 16.7 213.6 4.0 214.3 4.2C216.1 4.6 292.7 48.5 295.7 50.8L298.0 52.5L298.0 113.5L298.1 174.5L286.8 181.1C280.6 184.7 261.8 195.6 245.0 205.3L214.5 223.0L214.2 162.5C214.1 126.7 213.6 102.0 213.1 102.0C212.2 102.0 126.3 151.1 101.8 165.6L90.2 172.5L89.6 232.5C89.3 265.5 89.1 316.2 89.0 345.2L89.0 397.9L47.9 422.5C25.3 436.1 6.2 447.4 5.4 447.7C4.2 448.1 4.0 424.8 4.2 285.9ZM230.0 384.1C230.0 383.6 234.6 378.1 240.2 371.8C256.1 354.1 268.8 340.0 274.4 334.0C277.2 331.0 281.4 326.2 283.7 323.4L287.9 318.3L300.8 331.4C307.8 338.6 322.3 353.6 332.9 364.8L352.2 385.0L291.1 385.0C256.1 385.0 230.0 384.6 230.0 384.1ZM188.4 331.8C186.4 329.4 173.0 315.4 158.8 300.7C144.6 285.9 133.0 273.5 133.0 273.2C133.0 272.8 145.7 265.3 161.1 256.5C176.6 247.7 193.2 238.2 198.0 235.4L206.8 230.2L228.0 252.2L249.2 274.1L247.4 276.3C243.5 280.7 214.5 312.7 208.6 319.0C205.2 322.6 200.4 327.9 198.0 330.8C195.7 333.6 193.4 336.0 193.0 336.0C192.6 336.0 190.5 334.1 188.4 331.8Z"/><path fill="#1B4D3E" fill-rule="evenodd" d="M6.0 544.9C6.0 544.3 10.1 539.3 15.2 533.7C20.2 528.1 31.5 515.4 40.4 505.5C49.2 495.6 59.2 484.6 62.6 481.0C65.9 477.4 72.2 470.4 76.5 465.5C84.4 456.5 106.5 431.9 115.1 422.5C117.6 419.8 121.7 415.2 124.1 412.5C126.5 409.8 129.2 406.8 130.0 406.0C130.9 405.2 137.4 398.0 144.5 390.0C151.6 382.0 161.3 371.2 166.0 366.0C180.4 350.3 197.3 331.6 201.0 327.4C202.9 325.3 209.6 317.9 216.0 311.0C222.3 304.1 237.8 287.0 250.4 273.0C263.0 259.0 277.0 243.4 281.5 238.5C286.0 233.6 291.7 227.3 294.1 224.5C296.5 221.8 300.3 217.5 302.6 215.0C304.8 212.5 311.3 205.3 317.0 199.0C322.6 192.7 330.9 183.5 335.4 178.5C347.3 165.4 352.0 160.1 356.5 155.1C358.7 152.6 363.0 147.8 366.0 144.5C369.1 141.2 375.4 134.2 380.0 129.0C384.7 123.8 390.6 117.2 393.1 114.5C395.7 111.8 401.9 104.8 407.0 99.0C412.1 93.2 419.6 85.0 423.7 80.7L431.1 73.0L469.0 72.8C489.9 72.7 507.2 72.9 507.6 73.3C508.3 74.0 505.2 78.4 499.5 84.5C495.9 88.3 471.3 115.5 457.1 131.4C453.6 135.3 446.3 143.2 441.0 149.0C435.7 154.8 426.9 164.4 421.5 170.5C416.1 176.6 410.1 183.3 408.1 185.5C406.1 187.7 400.7 193.8 396.0 199.0C391.3 204.2 386.8 209.2 386.0 210.0C385.2 210.8 383.0 213.3 381.1 215.5C379.2 217.7 374.0 223.5 369.6 228.4C365.1 233.3 356.6 242.8 350.6 249.4C344.6 256.1 337.6 263.8 335.1 266.5C332.6 269.2 326.7 275.8 322.0 281.0C317.3 286.2 311.4 292.8 308.9 295.5C306.4 298.2 302.3 302.7 299.9 305.5C297.5 308.2 294.4 311.6 293.0 313.0C291.6 314.4 288.0 318.4 285.0 322.0C282.0 325.6 277.2 331.0 274.4 334.0C271.6 337.0 267.3 341.8 264.9 344.5C260.7 349.2 251.6 359.3 231.0 381.9C226.3 387.1 222.1 391.8 221.5 392.4C220.9 393.0 216.6 397.8 211.9 403.0C207.2 408.2 201.1 415.0 198.4 418.1C192.4 424.9 176.5 442.5 169.6 450.0C166.8 453.0 161.4 459.1 157.5 463.5C153.7 467.9 147.1 475.1 143.0 479.5C138.9 483.9 132.3 491.1 128.5 495.5C124.6 499.8 119.5 505.7 117.0 508.5C114.5 511.2 109.5 516.9 106.0 521.0C102.4 525.1 96.0 532.4 91.7 537.2L83.8 546.0L44.9 546.0C18.0 546.0 6.0 545.7 6.0 544.9Z"/></svg><span><b>Roberto J.</b><span>RJ Studio</span></span></a>
+    <nav class="nav" aria-label="Secciones" data-al="navL">
+      <a href="#proyectos" data-i="n1">Proyectos</a>
+      <a href="#que-hago" data-i="n2">Qué hago</a>
+      <a href="#proceso" data-i="n3">Cómo trabajo</a>
+      <a href="#sobre-mi" data-i="n4">Sobre mí</a>
+      <a href="#contacto" data-i="n5">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma del sitio" data-al="langL">
+      <button type="button" data-l="es" aria-pressed="true" lang="es">ES</button>
+      <button type="button" data-l="de" aria-pressed="false" lang="de">DE</button>
+      <button type="button" data-l="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <a class="btn btn-p cta" href="#contacto" data-cot data-i="cta">Solicitar cotización</a>
+    <button type="button" class="menu-b" id="menuB" aria-expanded="false" aria-controls="mnav" data-al="menuL" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menú" data-al="menuL" hidden>
+    <ul>
+      <li><a href="#proyectos" data-i="n1">Proyectos</a></li>
+      <li><a href="#que-hago" data-i="n2">Qué hago</a></li>
+      <li><a href="#proceso" data-i="n3">Cómo trabajo</a></li>
+      <li><a href="#sobre-mi" data-i="n4">Sobre mí</a></li>
+      <li><a href="#contacto" data-i="n5">Contacto</a></li>
+    </ul>
+    <div class="wrap mnav-cta"><a class="btn btn-p" href="#contacto" data-cot data-i="cta">Solicitar cotización</a></div>
+  </nav>
 </header>
 
-<main>
-<section class="view on" id="v-inicio" aria-label="Inicio" data-al="t1">
-  <div class="wrap hero">
-    <div class="hs">
-      <h1 class="fg" data-ih="h1">Webs, redes con IA, automatizaciones y apps para <em>negocios, emprendedores y profesionales</em> en Alemania y Venezuela.</h1>
-      <div class="vstrip vs-hero" id="vhHero" aria-hidden="true"></div>
-      <p class="lead" data-i="lead">RJ Studio crea webs y tiendas en línea, contenido y reels con IA para redes sociales, y automatizaciones con WhatsApp, agenda y recordatorios. También desarrolla apps a medida, como sistemas de entradas con QR, y ofrece marca, perfil de Google, anuncios y mantenimiento.</p>
-      <div class="btns"><a class="btn" href="#proyectos" data-go="proyectos"><span data-i="seeP">Ver proyectos</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#contacto" data-go="contacto" data-i="quoteB">Pedir presupuesto</a><a class="tl" href="#bot" id="toBot" data-i="tryB">Probar la demo</a></div>
-      <div class="facts" id="facts"></div>
-      <p class="fnote" data-i="fnote">24/7 se refiere a la respuesta automática por WhatsApp, una función que RJ Studio configura si el cliente la pide. Puedes probarla aquí, en la demo. Las consultas a RJ Studio las responde una persona.</p>
-    </div>
-    <figure class="hv">
-      <div class="stage">
-        <div class="brw"><img src="img/caex.webp" width="960" height="600" alt="Vista previa de la tienda de CAEX Groups en computadora, con datos de ejemplo" data-alt="hvAltPC" fetchpriority="high"></div>
-        <div class="mob"><img src="img/caex-m.webp" width="390" height="780" alt="Vista previa de la tienda de CAEX Groups en celular" data-alt="hvAltM"></div>
-        <span class="st dev"><i></i><span data-i="hvSt">Vista previa</span></span>
+<main id="main">
+  <section class="hero dark" id="inicio" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i><span data-i="eye">Estudio digital de Roberto J. en Leipzig</span></p>
+        <h1 id="h1" data-i="h1">Diseño web y automatización para ventas y atención</h1>
+        <p class="lead lead-l" data-i="lead">Creo webs y sistemas que ayudan a vender y a atender mejor: catálogos con pedidos, cotizaciones en línea y avisos automáticos para tus clientes y tu equipo.</p>
+        <p class="lead lead-s" data-i="leadS">Webs con pedidos y cotizaciones, y avisos automáticos para tus clientes y tu equipo.</p>
+        <div class="acts">
+          <a class="btn btn-p" href="#proyectos" data-i="a1">Ver proyectos</a>
+          <a class="btn btn-o" href="#contacto" data-cot data-i="a2">Solicitar cotización</a>
+        </div>
+        <p class="hero-note" data-i="note">Trabajo a distancia con clientes de cualquier país. Atención en español y alemán.</p>
       </div>
-      <figcaption id="hvc" data-i="heroCap">CAEX Groups · vista previa de la tienda (proyecto propio, con datos de ejemplo)</figcaption>
-    </figure>
-  </div>
-  <div class="wrap" style="padding-bottom:52px">
-    <div class="eco">
-      <div class="eh"><b data-i="ecoT">Cómo se conectan las herramientas de un negocio</b><span class="live"><i></i><span data-i="ecoL">simulación · datos de ejemplo</span></span></div>
-      <div class="ecog">
-        <div id="eco"></div>
+      <figure class="proof">
+        <div class="shot">
+        <a href="mayorista/" class="browser" aria-describedby="proofCap">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Mayorista | Pedidos y despachos</span></span>
+          <img src="img/may-escritorio-960.webp" srcset="img/may-escritorio-960.webp 960w, img/may-escritorio-1600.webp 1600w" sizes="(min-width: 960px) 540px, 92vw" width="1600" height="1000" alt="Demo Mayorista: portada con la oferta, la consulta de despacho y el catálogo" data-ia="altHero" fetchpriority="high">
+        </a>
+        <img class="phone" src="img/may-movil-ig-390.webp" srcset="img/may-movil-ig-390.webp 390w, img/may-movil-ig-780.webp 780w" sizes="190px" width="780" height="1688" alt="La misma demo en el celular: una promoción simulada de Instagram con el precio por caja" data-ia="altPhone">
+        </div>
+        <figcaption id="proofCap"><span class="tag demo" data-i="tDemo">Demo</span> <span><b>Mayorista | Pedidos y despachos</b> · <span data-i="capH">de una promoción en Instagram a la bandeja de ventas.</span></span> <a href="mayorista/" data-i="tryIt">Probar la demo</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="proyectos" aria-labelledby="t-proy">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-proy" data-i="pT">Trabajos que puedes revisar</h2>
+        <p data-i="pS">Cada caso dice qué es: una demo, un proyecto para un cliente o uno propio, y en qué estado está. No muestro métricas ni clientes que no pueda respaldar.</p>
+      </div>
+
+      <article class="case" aria-labelledby="c1">
+        <div class="case-v">
+          <a href="mayorista/" class="browser" tabindex="-1" aria-hidden="true">
+            <span class="bar"><i></i><i></i><i></i><span>Bandeja de ventas · demo</span></span>
+            <img src="img/may-bandeja-960.webp" srcset="img/may-bandeja-960.webp 960w, img/may-bandeja-1600.webp 1600w" sizes="(min-width: 960px) 560px, 92vw" width="1600" height="1000" alt="" loading="lazy">
+          </a>
+          <img class="phone" src="img/may-movil-guardada-390.webp" srcset="img/may-movil-guardada-390.webp 390w, img/may-movil-guardada-780.webp 780w" sizes="170px" width="780" height="1688" alt="Solicitud guardada con número de referencia y total estimado" data-ia="altSaved" loading="lazy">
+        </div>
+        <div class="case-t">
+          <div class="tags"><span class="tag demo" data-i="tDemo">Demo</span><span class="tag" data-i="tInter">Interactiva</span></div>
+          <h3 id="c1">Mayorista<span class="vh"> | </span><span class="sub">Pedidos y despachos</span></h3>
+          <div class="what">
+            <div><h4 data-i="hProb">El problema</h4><p data-i="m1p">Un distribuidor mayorista recibe pedidos por WhatsApp y por teléfono. Los clientes preguntan precios uno por uno, el equipo copia los pedidos a mano y nadie sabe con certeza cuándo pasa el camión.</p></div>
+            <div><h4 data-i="hBuilt">Qué construí</h4><ul data-i="m1b">
+              <li>Catálogo por caja y por bulto, con precio en dólares y bolívares, ofertas y buscador.</li>
+              <li>Consulta de despacho por zona: próximo día de ruta, hora límite y mapa.</li>
+              <li>Solicitud sin crear cuenta, con resumen y número de referencia.</li>
+              <li>Bandeja de ventas con estados («Nueva», «En revisión», «Confirmada») y avisos al cliente por WhatsApp, correo o Instagram, simulados en la demo.</li>
+              <li>Recorrido desde una promoción en Instagram hasta la ficha exacta del producto.</li>
+            </ul></div>
+            <div><h4 data-i="hSee">Qué puedes ver</h4><p data-i="m1s">La demo completa, con una empresa ficticia. Haz una solicitud y mírala llegar a la bandeja de ventas. Los datos son de muestra y no se envía nada.</p></div>
+          </div>
+          <div class="acts"><a class="btn btn-p" href="mayorista/" data-i="tryIt">Probar la demo</a></div>
+        </div>
+        <div class="case-wide">
+          <div class="strip">
+            <figure><img src="img/may-movil-ig-390.webp" srcset="img/may-movil-ig-390.webp 390w, img/may-movil-ig-780.webp 780w" sizes="(min-width: 760px) 200px, 45vw" width="780" height="1688" alt="" loading="lazy"><figcaption data-i="s1"><b>1. Promoción</b>Instagram, simulado</figcaption></figure>
+            <figure><img src="img/may-movil-ficha-390.webp" srcset="img/may-movil-ficha-390.webp 390w, img/may-movil-ficha-780.webp 780w" sizes="(min-width: 760px) 200px, 45vw" width="780" height="1688" alt="" loading="lazy"><figcaption data-i="s2"><b>2. Ficha y oferta</b>Precio por caja y subtotal</figcaption></figure>
+            <figure><img src="img/may-movil-despacho-390.webp" srcset="img/may-movil-despacho-390.webp 390w, img/may-movil-despacho-780.webp 780w" sizes="(min-width: 760px) 200px, 45vw" width="780" height="1688" alt="" loading="lazy"><figcaption data-i="s3"><b>3. Despacho</b>Próximo día y hora límite</figcaption></figure>
+            <figure><img src="img/may-movil-guardada-390.webp" srcset="img/may-movil-guardada-390.webp 390w, img/may-movil-guardada-780.webp 780w" sizes="(min-width: 760px) 200px, 45vw" width="780" height="1688" alt="" loading="lazy"><figcaption data-i="s4"><b>4. Solicitud</b>Con referencia, sin cuenta</figcaption></figure>
+            <figure><img src="img/may-movil-bandeja-390.webp" srcset="img/may-movil-bandeja-390.webp 390w, img/may-movil-bandeja-780.webp 780w" sizes="(min-width: 760px) 200px, 45vw" width="780" height="1688" alt="" loading="lazy"><figcaption data-i="s5"><b>5. Ventas</b>Bandeja y aviso simulado</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="case rev" aria-labelledby="c2">
+        <div class="case-v">
+          <a href="https://robertojtm2015-sys.github.io/rs-bienestar/" class="browser" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener">
+            <span class="bar"><i></i><i></i><i></i><span>R,S Bienestar</span></span>
+            <img src="img/rs-escritorio-960.webp" srcset="img/rs-escritorio-960.webp 960w, img/rs-escritorio-1600.webp 1600w" sizes="(min-width: 960px) 560px, 92vw" width="1600" height="1000" alt="" loading="lazy">
+          </a>
+          <img class="phone" src="img/rs-movil-390.webp" srcset="img/rs-movil-390.webp 390w, img/rs-movil-780.webp 780w" sizes="170px" width="780" height="1688" alt="Web de R,S Bienestar en el celular, con el botón para agendar cita" data-ia="altRs" loading="lazy">
+        </div>
+        <div class="case-t">
+          <div class="tags"><span class="tag cli" data-i="tCli">Para cliente</span><span class="tag live" data-i="tLive">Publicado</span><span class="tag dev" data-i="tTest">Versión de prueba</span></div>
+          <h3 id="c2">R,S Bienestar<span class="vh"> | </span><span class="sub" data-i="c2t">Web y agenda de citas</span></h3>
+          <div class="what">
+            <div><h4 data-i="hProb">El problema</h4><p data-i="m2p">Un centro de bienestar emocional y salud bucal en Carúpano (Venezuela) necesitaba presentar a su equipo y sus servicios, y recibir solicitudes de cita sin depender solo de llamadas.</p></div>
+            <div><h4 data-i="hBuilt">Qué construí</h4><ul data-i="m2b">
+              <li>Web adaptada al celular y a conexiones lentas.</li>
+              <li>Agenda en línea para solicitar cita y registro de las solicitudes.</li>
+              <li>Cotizador de tratamientos, formulario de contacto y botón de WhatsApp.</li>
+            </ul></div>
+            <div><h4 data-i="hSee">Qué puedes ver</h4><p data-i="m2s">La web publicada. Algunas fotos, precios y el WhatsApp siguen marcados como de prueba hasta que el centro los confirme.</p></div>
+          </div>
+          <div class="acts"><a class="btn btn-o" href="https://robertojtm2015-sys.github.io/rs-bienestar/" target="_blank" rel="noopener"><span data-i="seeWeb">Ver la web</span><span class="vh" data-i="newTab"> (se abre en otra pestaña)</span></a></div>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c3">
+        <div class="case-v">
+          <div class="browser">
+            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="c3bar">Proveedor de suministros industriales</span></span>
+            <img src="img/sum-escritorio-960.webp" srcset="img/sum-escritorio-960.webp 960w, img/sum-escritorio-1600.webp 1600w" sizes="(min-width: 960px) 560px, 92vw" width="1600" height="833" alt="Portada del sitio en inglés: titular, mapa de envíos y campo para pedir una cotización" data-ia="altSum" loading="lazy">
+          </div>
+          <img class="phone" src="img/sum-movil-390.webp" srcset="img/sum-movil-390.webp 390w, img/sum-movil-780.webp 780w" sizes="170px" width="780" height="1548" alt="" loading="lazy">
+        </div>
+        <div class="case-t">
+          <div class="tags"><span class="tag cli" data-i="tCli">Para cliente</span><span class="tag dev" data-i="tDev">En desarrollo</span></div>
+          <h3 id="c3"><span data-i="c3a">Suministros industriales</span><span class="vh"> | </span><span class="sub" data-i="c3b">Web y solicitudes de cotización</span></h3>
+          <div class="what">
+            <div><h4 data-i="hProb">El problema</h4><p data-i="m3p">Un proveedor de equipos y suministros para petróleo y gas, petroquímica y energía necesitaba presentarse con seriedad ante equipos de compras de varios países y recibir solicitudes de cotización (RFQ) completas.</p></div>
+            <div><h4 data-i="hBuilt">Qué construí</h4><ul data-i="m3b">
+              <li>Web en inglés, con versiones en español, portugués y francés.</li>
+              <li>Catálogo de productos por categoría y por sector.</li>
+              <li>Formulario de solicitud de cotización y seguimiento de pedidos, por ahora con datos de ejemplo.</li>
+              <li>Documento de presentación de la empresa y kit de marca.</li>
+              <li>Pantallas de automatización (portal de clientes, aceptación de cotizaciones y panel interno) diseñadas con datos de ejemplo y aún sin conectar.</li>
+            </ul></div>
+            <div><h4 data-i="hSee">Qué puedes ver</h4><p data-i="m3s">Estas capturas. El sitio completo lo muestro en una llamada; el nombre del cliente y el enlace se publicarán cuando el cliente lo autorice.</p></div>
+          </div>
+          <div class="acts"><a class="btn btn-o" href="#contacto" data-llamada data-i="askDemo">Pedir una demostración en llamada</a></div>
+        </div>
+      </article>
+
+      <div class="more">
+        <img src="img/mav-escritorio-640.webp" srcset="img/mav-escritorio-640.webp 640w, img/mav-escritorio-1200.webp 1200w" sizes="240px" width="1200" height="750" alt="" loading="lazy">
         <div>
-          <div class="feed" id="feed" aria-live="off"></div>
-          <div class="cnt"><div><b id="cA">0</b><span data-i="cA">tareas de ejemplo</span></div><div><b id="cB">0</b><span data-i="cB">horas de ejemplo</span></div></div>
+          <div class="tags"><span class="tag cli" data-i="tCli">Para cliente</span><span class="tag dev" data-i="tPrev">Vista previa</span></div>
+          <h3>Maverly Tenías<span class="vh"> | </span><span class="sub" data-i="c4t">Clases y asesorías de radiología</span></h3>
+          <p data-i="m4">Web en español y alemán con portada animada y reserva de módulos y asesorías. Conserva avisos de borrador hasta la versión final.</p>
         </div>
-      </div>
-      <p class="note" data-i="ecoN">Simulación con datos de ejemplo: los números y eventos son ficticios y no son resultados de clientes. Muestra cómo se conectan los módulos que construye RJ Studio: web, WhatsApp, agenda, registro y redes.</p>
-    </div>
-  </div>
-  <div class="sec" id="bot"><div class="wrap demo">
-    <div>
-      <span class="k" data-i="bK">Pruébalo tú</span>
-      <h2 class="fg h2" data-i="bT">Escríbele al bot como si fueras un cliente</h2>
-      <p class="sub" data-i="bS">Esta es una simulación de la respuesta automática que RJ Studio puede configurar para tu negocio: responde precios, agenda citas y manda ejemplos. Toca una opción o escribe lo que quieras.</p>
-      <ul class="ticks" id="bTicks"></ul>
-    </div>
-    <div class="phone">
-      <div class="scr">
-        <div class="wh"><span class="av"><svg viewBox="0 0 515 619" aria-hidden="true"><path fill="#15191C" fill-rule="evenodd" d="M284.5 607.1C277.3 602.9 258.5 592.1 242.7 583.0L214.0 566.6L214.0 511.5L214.0 456.4L229.8 447.5C238.4 442.7 250.7 435.7 257.0 432.1C281.2 418.4 296.5 410.0 297.2 410.0C297.7 410.0 298.0 434.1 298.0 463.6C298.0 514.7 298.1 517.2 299.8 516.8C300.8 516.5 321.8 504.7 346.5 490.5C371.3 476.3 399.5 460.1 409.2 454.6L426.9 444.5L427.0 331.3L427.0 218.2L453.2 203.2C483.5 186.0 503.1 175.0 507.8 172.6L511.0 170.9L511.0 331.7L511.0 492.5L479.7 510.7C462.6 520.6 420.6 544.9 386.5 564.6C352.4 584.2 318.8 603.6 311.8 607.7C304.9 611.7 298.8 614.9 298.3 614.9C297.9 614.8 291.6 611.3 284.5 607.1ZM4.2 285.9L4.5 123.6L22.5 113.2C45.7 99.8 100.5 68.3 163.2 32.3C190.6 16.7 213.6 4.0 214.3 4.2C216.1 4.6 292.7 48.5 295.7 50.8L298.0 52.5L298.0 113.5L298.1 174.5L286.8 181.1C280.6 184.7 261.8 195.6 245.0 205.3L214.5 223.0L214.2 162.5C214.1 126.7 213.6 102.0 213.1 102.0C212.2 102.0 126.3 151.1 101.8 165.6L90.2 172.5L89.6 232.5C89.3 265.5 89.1 316.2 89.0 345.2L89.0 397.9L47.9 422.5C25.3 436.1 6.2 447.4 5.4 447.7C4.2 448.1 4.0 424.8 4.2 285.9ZM230.0 384.1C230.0 383.6 234.6 378.1 240.2 371.8C256.1 354.1 268.8 340.0 274.4 334.0C277.2 331.0 281.4 326.2 283.7 323.4L287.9 318.3L300.8 331.4C307.8 338.6 322.3 353.6 332.9 364.8L352.2 385.0L291.1 385.0C256.1 385.0 230.0 384.6 230.0 384.1ZM188.4 331.8C186.4 329.4 173.0 315.4 158.8 300.7C144.6 285.9 133.0 273.5 133.0 273.2C133.0 272.8 145.7 265.3 161.1 256.5C176.6 247.7 193.2 238.2 198.0 235.4L206.8 230.2L228.0 252.2L249.2 274.1L247.4 276.3C243.5 280.7 214.5 312.7 208.6 319.0C205.2 322.6 200.4 327.9 198.0 330.8C195.7 333.6 193.4 336.0 193.0 336.0C192.6 336.0 190.5 334.1 188.4 331.8Z"/><path fill="#1B4D3E" fill-rule="evenodd" d="M6.0 544.9C6.0 544.3 10.1 539.3 15.2 533.7C20.2 528.1 31.5 515.4 40.4 505.5C49.2 495.6 59.2 484.6 62.6 481.0C65.9 477.4 72.2 470.4 76.5 465.5C84.4 456.5 106.5 431.9 115.1 422.5C117.6 419.8 121.7 415.2 124.1 412.5C126.5 409.8 129.2 406.8 130.0 406.0C130.9 405.2 137.4 398.0 144.5 390.0C151.6 382.0 161.3 371.2 166.0 366.0C180.4 350.3 197.3 331.6 201.0 327.4C202.9 325.3 209.6 317.9 216.0 311.0C222.3 304.1 237.8 287.0 250.4 273.0C263.0 259.0 277.0 243.4 281.5 238.5C286.0 233.6 291.7 227.3 294.1 224.5C296.5 221.8 300.3 217.5 302.6 215.0C304.8 212.5 311.3 205.3 317.0 199.0C322.6 192.7 330.9 183.5 335.4 178.5C347.3 165.4 352.0 160.1 356.5 155.1C358.7 152.6 363.0 147.8 366.0 144.5C369.1 141.2 375.4 134.2 380.0 129.0C384.7 123.8 390.6 117.2 393.1 114.5C395.7 111.8 401.9 104.8 407.0 99.0C412.1 93.2 419.6 85.0 423.7 80.7L431.1 73.0L469.0 72.8C489.9 72.7 507.2 72.9 507.6 73.3C508.3 74.0 505.2 78.4 499.5 84.5C495.9 88.3 471.3 115.5 457.1 131.4C453.6 135.3 446.3 143.2 441.0 149.0C435.7 154.8 426.9 164.4 421.5 170.5C416.1 176.6 410.1 183.3 408.1 185.5C406.1 187.7 400.7 193.8 396.0 199.0C391.3 204.2 386.8 209.2 386.0 210.0C385.2 210.8 383.0 213.3 381.1 215.5C379.2 217.7 374.0 223.5 369.6 228.4C365.1 233.3 356.6 242.8 350.6 249.4C344.6 256.1 337.6 263.8 335.1 266.5C332.6 269.2 326.7 275.8 322.0 281.0C317.3 286.2 311.4 292.8 308.9 295.5C306.4 298.2 302.3 302.7 299.9 305.5C297.5 308.2 294.4 311.6 293.0 313.0C291.6 314.4 288.0 318.4 285.0 322.0C282.0 325.6 277.2 331.0 274.4 334.0C271.6 337.0 267.3 341.8 264.9 344.5C260.7 349.2 251.6 359.3 231.0 381.9C226.3 387.1 222.1 391.8 221.5 392.4C220.9 393.0 216.6 397.8 211.9 403.0C207.2 408.2 201.1 415.0 198.4 418.1C192.4 424.9 176.5 442.5 169.6 450.0C166.8 453.0 161.4 459.1 157.5 463.5C153.7 467.9 147.1 475.1 143.0 479.5C138.9 483.9 132.3 491.1 128.5 495.5C124.6 499.8 119.5 505.7 117.0 508.5C114.5 511.2 109.5 516.9 106.0 521.0C102.4 525.1 96.0 532.4 91.7 537.2L83.8 546.0L44.9 546.0C18.0 546.0 6.0 545.7 6.0 544.9Z"/></svg></span><div><b>RJ Studio</b><span data-i="online">en línea · responde al instante</span></div></div>
-        <div class="msgs" id="msgs"></div>
-        <div class="qr" id="qr"></div>
-        <form class="inp" id="inp"><input id="txt" type="text" autocomplete="off" aria-label="Mensaje" data-al="msgL" data-ph="ph" placeholder="Escribe un mensaje"><button type="submit" aria-label="Enviar" data-al="sendL"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button></form>
+        <a class="btn btn-o" href="https://robertojtm2015-sys.github.io/rs-bienestar/maverly/" target="_blank" rel="noopener"><span data-i="seePrev">Ver la vista previa</span><span class="vh" data-i="newTab"> (se abre en otra pestaña)</span></a>
       </div>
     </div>
-  </div></div>
-  <div class="sec"><div class="wrap">
-    <div class="sh"><span class="k" data-i="fK">Proyectos destacados</span><h2 class="fg h2" data-i="fT">Algunos trabajos recientes</h2></div>
-    <div class="grid" id="feat"></div>
-    <div class="btns" style="margin-top:22px"><a class="btn o" href="#proyectos" data-go="proyectos" data-i="allP">Ver todos los proyectos</a></div>
-  </div></div>
-  <div class="sec"><div class="wrap about">
-    <div>
-      <span class="k" data-i="aK">Quién está detrás</span>
-      <h2 class="fg h2 aName" data-i="aT">Roberto <span class="jn">J.</span></h2>
-      <p class="aD" data-i="aD">Comerciante de productos de segunda mano y reacondicionados · RJ Studio</p>
-      <p data-i="a1">Mi experiencia combina la compraventa online de productos de segunda mano y reacondicionados con el trabajo práctico en bicicletas: compraventa, reparación, restauración y modificación. Esa experiencia me ayuda a entender los retos cotidianos de los pequeños negocios. En RJ Studio creo sitios web, automatizaciones y contenido para redes sociales con apoyo de IA. RJ Studio es una marca de CAEX Groups.</p>
-      <p data-i="a2"></p>
-      <div class="stack" id="stack"></div>
-    </div>
-    <div class="aside"><figure class="aph"><img src="img/roberto-s.webp" srcset="img/roberto-s.webp 360w, img/roberto.webp 600w" sizes="(min-width:900px) 420px, 92vw" width="600" height="800" loading="lazy" decoding="async" alt="Roberto J., fundador de RJ Studio" data-alt="aImg"></figure>
-    <div class="kv" id="kv"></div></div>
-  </div></div>
-</section>
+  </section>
 
-<section class="view" id="v-proyectos" aria-label="Proyectos" data-al="t2">
-  <div class="sec nt"><div class="wrap">
-    <div class="sh vhd"><span class="k" data-i="pK">Proyectos</span><h1 class="fg h2" data-i="pT">Proyectos de RJ Studio</h1><p class="sub" data-i="pS">Trabajos para clientes, webs, automatizaciones, contenido y aplicaciones propias. Cada ficha describe el trabajo y el estado del proyecto.</p><div class="vstrip" id="vhP"></div></div>
-    <details class="leg"><summary data-i="legT">Cómo leer las fichas</summary><p data-i="leg">«Trabajo para cliente»: proyecto realizado para otra persona o negocio y mostrado con su autorización. «Proyecto propio»: creado por RJ Studio o Roberto. «Demo»: simulación con datos de ejemplo. El estado indica si está en línea, en vista previa, en desarrollo o entregado; «Imagen conceptual» identifica una ilustración, no una captura real.</p></details>
-    <div class="chips" id="chips" role="group" aria-label="Filtrar proyectos" data-al="fL"></div>
-    <p class="pcount" id="pCount" aria-live="polite"></p>
-    <div class="grid" id="all"></div>
-  </div></div>
-</section>
-
-<section class="view" id="v-servicios" aria-label="Servicios" data-al="t3">
-  <div class="sec nt"><div class="wrap">
-    <div class="sh vhd"><span class="k" data-i="sK">Servicios</span><h1 class="fg h2" data-i="sT">Lo que RJ Studio puede hacer por tu negocio en internet</h1><p class="sub" data-i="sS">Puedes contratar un solo servicio o combinar varios. Solicita una cotización personalizada.</p><nav class="vtiles" id="vhS" aria-label="Servicios" data-al="sK"></nav></div>
-    <div class="cats" id="cats"></div>
-    <div style="padding-top:52px">
-      <span class="k" data-i="rK">Redes con IA, paso a paso</span>
-      <h2 class="fg h2" data-i="rT">Tus publicaciones salen a la hora programada. Tú las apruebas desde el celular.</h2>
-      <ol class="flow5" id="flow5"></ol>
-      <div class="btns" style="margin-top:26px"><a class="btn" href="#precios" data-go="precios" data-i="seePr">Ver precios</a></div>
+  <section class="sec alt" id="laboratorio" aria-labelledby="t-lab">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-lab" data-i="lT">En marcha, todavía sin versión para probar</h2>
+        <p data-i="lS">Proyectos propios y encargos en desarrollo. Los muestro para que veas el tipo de trabajo; los enlazaré cuando se puedan usar.</p>
+      </div>
+      <div class="lab">
+        <article><img src="img/caex.webp" width="960" height="600" alt="" loading="lazy"><div class="lb"><div class="tags"><span class="tag own" data-i="tOwn">Proyecto propio</span><span class="tag dev" data-i="tDev">En desarrollo</span></div><h3>CAEX Recommerce</h3><p data-i="lab1">Compra y venta de celulares, portátiles y consolas usados en Leipzig, con una tasación rápida en línea.</p></div></article>
+        <article><img src="img/reel.webp" width="960" height="600" alt="" loading="lazy"><div class="lb"><div class="tags"><span class="tag own" data-i="tOwn">Proyecto propio</span><span class="tag dev" data-i="tDev">En desarrollo</span></div><h3 data-i="lab2t">Fábrica de reels</h3><p data-i="lab2">Reels hechos con IA en español, alemán e inglés para varios canales temáticos.</p></div></article>
+        <article><img src="img/hub.webp" width="960" height="600" alt="" loading="lazy"><div class="lb"><div class="tags"><span class="tag own" data-i="tOwn">Proyecto propio</span><span class="tag dev" data-i="tDev">En desarrollo</span></div><h3>Comunidad Hub</h3><p data-i="lab3">Calendario de publicaciones para cuatro cuentas de comunidades latinas en Alemania.</p></div></article>
+        <article><img src="img/coco.webp" width="960" height="600" alt="" loading="lazy"><div class="lb"><div class="tags"><span class="tag own" data-i="tOwn">Proyecto propio</span><span class="tag dev" data-i="tDev">En desarrollo</span></div><h3>CAEX Latin Party</h3><p data-i="lab4">Web y sistema propio de entradas para una fiesta caribeña en Leipzig.</p></div></article>
+        <article><img src="img/job.webp" width="960" height="600" alt="" loading="lazy"><div class="lb"><div class="tags"><span class="tag own" data-i="tOwn">Proyecto propio</span><span class="tag dev" data-i="tDev">En desarrollo</span></div><h3>JobPilot</h3><p data-i="lab5">Busca ofertas de empleo cada día, prepara el CV y la carta para cada una y espera tu visto bueno antes de enviar.</p></div></article>
+        <article><img src="img/game.webp" width="960" height="600" alt="" loading="lazy"><div class="lb"><div class="tags"><span class="tag own" data-i="tOwn">Proyecto propio</span><span class="tag dev" data-i="tDev">En desarrollo</span></div><h3>Er Patio ’e la Casa</h3><p data-i="lab6">Juego en pixel art para Android, bajo el mar de Carúpano, hecho con JavaScript.</p></div></article>
+      </div>
     </div>
-  </div></div>
-</section>
+  </section>
 
-<section class="view" id="v-precios" aria-label="Precios" data-al="t4">
-  <div class="sec nt"><div class="wrap">
-    <div class="sh vhd"><span class="k" data-i="prK">Cotización</span><h1 class="fg h2" data-i="prT">Solicita una cotización personalizada</h1><p class="sub" data-i="prS">Cada proyecto se cotiza según lo que necesita tu negocio. Elige un plan o marca los servicios que te interesan y envía tu solicitud.</p><ol class="vflow" id="vhPr"></ol></div>
-    <div class="packs" id="packs"></div>
-    <div class="calc">
-      <span class="k" data-i="caK">Arma tu solicitud</span>
-      <h2 class="fg" style="font-size:clamp(30px,6vw,46px);margin-top:10px" data-i="caT">Marca lo que necesitas</h2>
-      <div class="opts" id="opts"></div>
-      <div class="tot"><a class="btn" id="calcWa" href="#" target="_blank" rel="noopener"><span data-i="calcB">Solicitar cotización</span></a></div>
-    </div>
-  </div></div>
-</section>
+  <section class="sec" id="que-hago" aria-labelledby="t-svc">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-svc" data-i="sT">De la web a la automatización</h2>
+        <p data-i="sS">Diseño, construyo y lo dejo funcionando. Puedes empezar por una parte y sumar el resto cuando lo necesites.</p>
+      </div>
+      <div class="svc">
+        <article><div><h3 data-i="v1t">Webs que explican y venden</h3><p class="sp" data-i="v1p">Sitios rápidos, pensados para el celular, que dicen claro qué ofreces y llevan al cliente a pedir, cotizar o escribirte.</p></div><ul data-i="v1l"><li>Diseño a medida y textos claros, sin plantillas genéricas.</li><li>Catálogo con fotos, precios y ofertas.</li><li>Varios idiomas: español, alemán, inglés u otros.</li><li>Publicación, dominio propio con HTTPS y posicionamiento básico en Google.</li></ul></article>
+        <article><div><h3 data-i="v2t">Pedidos, cotizaciones y citas en línea</h3><p class="sp" data-i="v2p">Para que tus clientes pidan, coticen o reserven a cualquier hora, y a tu equipo le llegue todo completo y ordenado.</p></div><ul data-i="v2l"><li>Carrito o solicitud sin crear cuenta, con resumen y número de referencia.</li><li>Cotizadores y formularios de cotización (RFQ) con los datos que necesitas.</li><li>Solicitud de citas o llamadas con fecha preferida.</li><li>Precios en varias monedas cuando hace falta.</li></ul></article>
+        <article><div><h3 data-i="v3t">Automatización de ventas y atención</h3><p class="sp" data-i="v3p">Las tareas que se repiten pasan solas: avisos, registros y seguimiento. Las decisiones importantes siguen en manos de una persona.</p></div><ul data-i="v3l"><li>Avisos al cliente: solicitud recibida, pedido confirmado o un problema, por WhatsApp, correo o Instagram.</li><li>Bandeja o panel para el equipo, con estados y referencia de cada pedido.</li><li>Registro automático en hojas de cálculo y recordatorios.</li><li>Respuestas automáticas en WhatsApp e Instagram, con las cuentas de empresa de Meta y sus permisos.</li></ul></article>
+        <article><div><h3 data-i="v4t">Contenido para redes con IA</h3><p class="sp" data-i="v4p">Publicaciones y reels con tu marca, preparados con IA y revisados por una persona. Tú apruebas cada pieza desde el celular.</p></div><ul data-i="v4l"><li>Plan mensual según tu negocio y tus clientes.</li><li>Piezas con guion, voz y subtítulos.</li><li>Aprobación o cambios antes de publicar.</li><li>Publicación programada en tus redes.</li></ul></article>
+      </div>
+      <p class="extra" data-i="extra">¿Necesitas una herramienta interna a medida, como un panel o una app para tu equipo? También la construyo.</p>
 
-<section class="view" id="v-contacto" aria-label="Agenda" data-al="t5">
-  <div class="sec nt"><div class="wrap cg">
-    <div>
-      <span class="k" data-i="cK">Agenda y contacto</span>
-      <h1 class="fg h2" data-i="cT">Una conversación inicial, sin compromiso</h1>
-      <p class="sub" data-i="cS">Cuéntale a RJ Studio qué necesitas e indica la fecha y la franja que prefieres. En esa primera conversación se verá qué se podría hacer en tu negocio y cuánto costaría.</p>
-      <ol class="vflow" id="vhC" aria-hidden="true"></ol>
-      <h2 class="nxT" data-i="nxT">Qué pasa después</h2>
-      <ol class="nx" id="nx"></ol>
-      <p class="alt" id="alt"></p>
+      <div class="flow dark">
+        <h3 id="t-flow" data-i="fT">Cómo funciona una automatización, paso a paso</h3>
+        <p data-i="fS">Este es el recorrido de la demo Mayorista. Lo adapto a cada negocio: cambian los canales y los datos, la lógica es la misma.</p>
+        <ol class="fl" data-i="fl">
+          <li><b>El cliente llega</b><span>Desde Instagram, tu web o un enlace por WhatsApp, directo al producto.</span><em class="who">Automático</em></li>
+          <li><b>Pide o cotiza</b><span>Elige cantidades y deja sus datos, sin crear cuenta.</span><em class="who">Automático</em></li>
+          <li><b>Recibe su referencia</b><span>Y un resumen por el canal que eligió.</span><em class="who">Automático</em></li>
+          <li><b>Tu equipo lo ve</b><span>En la bandeja de ventas, con todo ordenado.</span><em class="who">Automático</em></li>
+          <li><b>Una persona confirma</b><span>Disponibilidad, precio final y día de despacho.</span><em class="who h">Persona</em></li>
+          <li><b>El cliente recibe el aviso</b><span>Confirmado o con el problema y qué hacer.</span><em class="who">Automático</em></li>
+        </ol>
+        <p class="note" data-i="fN">Para usarlo de verdad hace falta conectar las cuentas de la empresa (por ejemplo, Meta para Instagram y WhatsApp), un lugar seguro para guardar los pedidos y un acceso privado para el equipo. En las demos todo eso está simulado.</p>
+      </div>
     </div>
-    <form class="book" id="bookF" novalidate aria-labelledby="bkT" aria-describedby="bkN">
-      <h2 id="bkT" data-i="bkT">Solicita una llamada</h2>
-      <p class="bkN" id="bkN" data-i="bkN">Las fechas y franjas son preferencias, no reservas: elegir un día no confirma ninguna cita. RJ Studio confirmará la fecha y la hora por correo.</p>
-      <fieldset class="fs">
-        <legend data-i="dayLg">Elige la fecha que prefieres</legend>
-        <div class="wk">
-          <button type="button" class="wkb" id="wkPrev" aria-label="Semana anterior" data-al="wkPrev" aria-controls="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <span class="wkL" id="wkL" aria-live="polite"></span>
-          <button type="button" class="wkb" id="wkNext" aria-label="Semana siguiente" data-al="wkNext" aria-controls="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </section>
+
+  <section class="sec alt" id="proceso" aria-labelledby="t-proc">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-proc" data-i="wT">Claro desde el primer mensaje</h2>
+      </div>
+      <ol class="steps" data-i="steps">
+        <li><b>Conversación inicial</b><span>Me cuentas qué vendes, a quién y qué tarea te quita más tiempo. En español o en alemán.</span></li>
+        <li><b>Propuesta y cotización</b><span>Te envío por escrito qué haré, en qué orden y cuánto cuesta.</span></li>
+        <li><b>Primera versión para revisar</b><span>Ves una versión funcionando, con tus textos y fotos o con datos de muestra, y pides cambios.</span></li>
+        <li><b>Publicación y ajustes</b><span>Publico, conecto lo necesario y te explico cómo usarlo.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="sobre-mi" aria-labelledby="t-about">
+    <div class="wrap about">
+      <figure><img src="img/roberto.webp" srcset="img/roberto-s.webp 360w, img/roberto.webp 600w" sizes="(min-width: 900px) 420px, 90vw" width="600" height="800" alt="Roberto J." loading="lazy"></figure>
+      <div class="tx">
+        <h2 id="t-about" data-i="aT">Hola, soy Roberto J.</h2>
+        <p data-i="a1t">Vivo en Leipzig, Alemania, desde 2019 y trabajo a distancia con clientes de cualquier país. Estudié dos años de Ingeniería de Sistemas en Venezuela, sin llegar a titularme, y después me dediqué al comercio electrónico.</p>
+        <p data-i="a2t">Del comercio electrónico aprendí lo que un negocio necesita de su web: que se entienda en segundos, que pedir sea fácil y que ningún cliente se quede sin respuesta. Con esa mirada diseño cada proyecto.</p>
+        <p data-i="a3t">Uso herramientas de IA para trabajar más rápido, pero reviso cada entrega a mano y te explico lo que hice en palabras simples.</p>
+        <ul class="facts" data-i="facts">
+          <li><b>Atención</b><span>En español y alemán</span></li>
+          <li><b>Base</b><span>Leipzig, Alemania. Trabajo a distancia con clientes de cualquier país.</span></li>
+          <li><b>Herramientas</b><span>HTML, CSS, JavaScript, Google Apps Script, IA generativa</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark ct-sec" id="contacto" aria-labelledby="t-ct">
+    <div class="wrap ct">
+      <div class="ct-info">
+        <h2 id="t-ct" data-i="cT">Cuéntame qué necesitas</h2>
+        <p data-i="cS">Pide una cotización o una llamada. Respondo por correo, en español o en alemán.</p>
+        <div class="mail"><a id="mailA" href="mailto:robertojtm2015@gmail.com">robertojtm2015@gmail.com</a><button type="button" id="copyMail" data-i="copy">Copiar</button></div>
+        <ul class="ct-list" data-i="ctl">
+          <li>La cotización es personalizada: depende de lo que necesite tu negocio.</li>
+          <li>La llamada no es una reserva: eliges una fecha preferida y te confirmo la hora por correo.</li>
+          <li>Este formulario no guarda tus datos: prepara un correo en tu app para que lo envíes tú.</li>
+        </ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <fieldset>
+          <legend data-i="fTipo">¿Qué quieres solicitar?</legend>
+          <div class="seg">
+            <label><input type="radio" name="tipo" value="cot" checked><span data-i="optCot">Solicitar cotización</span></label>
+            <label><input type="radio" name="tipo" value="llamada"><span data-i="optCall">Solicitar una llamada</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <label><span data-i="fNom">Nombre</span><input type="text" name="nombre" autocomplete="name" required></label>
+          <label><span data-i="fMail">Correo</span><input type="email" name="correo" autocomplete="email" inputmode="email" required></label>
         </div>
-        <div class="dgrid" id="days"></div>
-        <p class="hint" data-i="dayH">Se muestran de lunes a sábado como opciones de preferencia, no como disponibilidad confirmada. Usa las flechas para ver otras semanas.</p>
-      </fieldset>
-      <fieldset class="fs">
-        <legend data-i="slotLg">Franja que prefieres</legend>
-        <div class="seg" id="slots"></div>
-        <p class="hint" data-i="slotH">Indica cuándo te vendría mejor. No es un horario reservado.</p>
-        <label class="tz"><span data-i="tzL">Zona horaria de la franja</span><select id="fTz" aria-describedby="tzH"><option value="Europe/Berlin" data-i="tzBer">Alemania (hora de Berlín)</option><option value="America/Caracas" data-i="tzCcs">Venezuela (hora de Caracas)</option></select></label>
-        <p class="hint" id="tzH" aria-live="polite"></p>
-      </fieldset>
-      <fieldset class="fs">
-        <legend data-i="youLg">Tus datos</legend>
-        <div class="fl">
-          <label><span data-i="fN">Nombre</span><input id="fN" type="text" autocomplete="name" required aria-required="true"></label>
-          <label><span data-i="fW">WhatsApp (opcional), con código de país</span><input id="fW" type="tel" inputmode="tel" autocomplete="tel" data-ph="fWp" placeholder="+49 151 … / +58 414 …" aria-describedby="fWh"><small class="hint" id="fWh" data-i="fWh">Si lo indicas, incluye el código de país (por ejemplo, +49 o +58). La respuesta llegará por correo.</small></label>
-          <label class="w"><span data-i="fB">Tu negocio (opcional)</span><input id="fB" type="text" data-ph="fBp" placeholder=""></label>
-          <label class="w"><span data-i="fI">Área de interés (opcional)</span><select id="fI"></select></label>
-          <label class="w"><span data-i="fM">¿Qué necesitas? (opcional)</span><textarea id="fM" rows="3" maxlength="600" data-ph="fMp" placeholder=""></textarea></label>
+        <label><span><span data-i="fEmp">Negocio o empresa</span> <span class="opt" data-i="optional">(opcional)</span></span><input type="text" name="empresa" autocomplete="organization"></label>
+        <fieldset>
+          <legend data-i="fNeed">¿Qué te interesa?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="interes1" value="Web"><span data-i="ch1">Web</span></label>
+            <label><input type="checkbox" name="interes2" value="Pedidos o cotizaciones en línea"><span data-i="ch2">Pedidos o cotizaciones en línea</span></label>
+            <label><input type="checkbox" name="interes3" value="Automatización"><span data-i="ch3">Automatización</span></label>
+            <label><input type="checkbox" name="interes4" value="Contenido para redes"><span data-i="ch4">Contenido para redes</span></label>
+            <label><input type="checkbox" name="interes5" value="Otro"><span data-i="ch5">Otro</span></label>
+          </div>
+        </fieldset>
+        <label><span data-i="fMsg">Cuéntame en pocas líneas</span><textarea name="mensaje" required></textarea></label>
+        <div class="call" id="callBox" hidden>
+          <div class="two">
+            <label><span data-i="fDate">Fecha preferida</span><input type="date" name="fecha"></label>
+            <label><span data-i="fSlot">Franja</span><select name="franja"><option value="mañana" data-i="slotM">Mañana</option><option value="tarde" data-i="slotT">Tarde</option></select></label>
+          </div>
+          <p class="hint" data-i="callHint">Es una preferencia, no una reserva. Te confirmo la hora por correo, con la diferencia horaria si estás en otro país.</p>
         </div>
-      </fieldset>
-      <p class="err" id="bErr" role="alert" hidden></p>
-      <button class="btn" type="submit" style="margin-top:6px;width:100%"><span data-i="fS">Solicitar llamada</span></button>
-      <p class="hint send" id="sendH"></p>
-      <div class="ok" id="bOk" role="status" tabindex="-1" hidden></div>
-    </form>
-  </div></div>
-</section>
+        <fieldset>
+          <legend data-i="fLang">Idioma de atención</legend>
+          <div class="seg">
+            <label><input type="radio" name="idioma" value="Español" checked><span>Español</span></label>
+            <label><input type="radio" name="idioma" value="Deutsch"><span>Deutsch</span></label>
+          </div>
+        </fieldset>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-p" type="submit" data-i="send">Preparar correo</button>
+        <div class="out" id="out" hidden tabindex="-1">
+          <p data-i="outP"><b>Tu correo está preparado, pero todavía no se ha enviado.</b> Si se abrió tu app de correo, revisa el mensaje y pulsa enviar allí. Si no se abrió, copia el mensaje y envíalo a robertojtm2015@gmail.com.</p>
+          <label><span class="vh" data-i="outL">Mensaje preparado</span><textarea id="outT" readonly></textarea></label>
+          <div class="row"><button type="button" class="btn btn-o" id="copyMsg" data-i="copyMsg">Copiar mensaje</button><a class="btn btn-o" id="openMail" href="#" data-i="openMail">Abrir el correo otra vez</a></div>
+        </div>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap fr"><div class="par"><svg class="cxl" viewBox="0 0 1247 566" role="img" aria-label="CAEX Groups"><path fill="currentColor" fill-rule="evenodd" d="M570.0 397.8C561.7 393.5 563.2 396.9 528.5 307.0C525.9 300.1 519.7 284.1 514.8 271.5C509.9 258.9 500.0 233.2 492.8 214.5C485.7 195.8 478.3 176.7 476.5 172.0C474.7 167.3 471.4 158.8 469.2 153.0C467.0 147.2 463.2 137.3 460.7 131.0C458.3 124.7 454.1 113.9 451.5 107.1L446.7 94.8L444.9 99.1C443.9 101.5 437.4 118.3 430.4 136.5C423.5 154.7 414.5 177.8 410.6 188.0C400.5 213.5 386.4 249.8 382.4 260.0C364.6 306.1 361.2 313.7 351.2 328.5C325.2 367.3 288.5 389.3 237.5 396.5C222.0 398.7 158.2 398.7 139.6 396.4C118.1 393.9 96.9 388.0 81.5 380.3C42.4 360.8 15.8 323.5 6.9 275.5C4.7 264.2 4.6 260.4 4.2 209.0C3.8 152.0 4.2 142.6 8.2 124.1C13.4 99.4 25.4 74.1 40.3 56.5C52.6 41.8 70.4 28.3 88.0 20.2C121.2 4.8 164.4 0.2 202.6 8.0C241.8 16.0 274.5 36.9 295.1 67.2C307.2 84.9 317.0 113.3 317.0 130.4C317.0 138.0 313.1 145.2 307.2 148.8C302.6 151.5 302.3 151.5 285.0 151.5C267.6 151.5 267.5 151.5 262.7 148.7C256.1 144.8 253.5 140.3 250.0 126.7C245.9 110.3 240.7 100.6 231.1 91.0C222.0 82.0 215.1 77.8 202.1 73.4C168.7 61.9 127.2 66.8 102.8 85.0C87.1 96.7 75.5 119.7 72.0 145.5C71.4 150.4 70.6 172.1 70.3 193.5C69.5 247.2 71.1 266.1 77.9 284.3C89.3 314.7 110.5 330.4 148.0 336.2C159.6 338.0 209.8 338.0 220.0 336.2C254.1 330.2 279.3 316.2 296.3 293.8C303.9 283.7 308.3 274.6 319.8 244.5C330.8 215.9 366.6 123.4 389.1 65.7C409.2 13.8 406.4 16.2 446.6 15.8C471.6 15.6 472.7 15.7 477.5 17.8C487.3 22.3 488.8 24.7 499.5 52.9C504.0 64.8 518.4 102.2 531.5 136.0C544.6 169.8 556.8 201.6 558.7 206.5C560.6 211.4 569.1 233.3 577.5 255.0C585.9 276.7 596.9 305.3 602.0 318.5C607.0 331.7 614.3 350.5 618.2 360.4C624.6 376.6 625.2 378.7 624.8 383.9C624.3 390.9 621.6 395.0 615.7 397.9C611.8 399.8 609.6 400.0 592.9 400.0C575.7 400.0 574.1 399.8 570.0 397.8ZM663.5 398.6C659.4 396.8 654.3 390.9 653.1 386.3C652.3 383.7 652.0 326.4 652.0 207.0L652.0 31.5L654.4 26.3C656.1 22.7 658.2 20.3 661.1 18.3L665.4 15.5L775.9 15.2C856.2 15.0 887.6 15.2 890.4 16.0C895.9 17.6 899.7 20.7 902.0 25.5C903.8 29.1 904.0 31.7 904.0 46.4C904.0 67.1 902.7 70.6 893.3 75.4C890.4 76.8 881.4 77.0 804.0 77.0L718.0 77.0L718.0 125.5L718.0 174.0L747.8 174.1C764.1 174.2 800.0 174.3 827.5 174.4C882.4 174.5 880.1 174.3 886.2 180.7C890.4 185.2 891.0 188.0 891.0 205.5C891.0 222.9 890.4 225.8 886.2 230.4C880.7 236.2 884.0 236.0 797.5 236.0L718.0 236.0L718.0 287.5L718.0 339.0L806.0 339.0C902.3 339.0 898.1 338.7 903.3 344.9C907.2 349.6 908.0 353.9 908.0 370.3C908.0 389.3 906.4 393.7 897.8 398.1C894.2 399.9 890.0 400.0 780.3 400.0C688.5 399.9 665.9 399.7 663.5 398.6ZM940.5 398.6C934.2 395.8 930.0 389.2 930.0 382.2C930.1 374.6 926.5 379.9 1027.8 237.0C1035.8 225.7 1043.8 214.5 1045.6 212.0L1048.8 207.4L1035.8 189.0C1028.6 178.8 1011.1 154.1 997.0 134.0C982.9 113.9 966.0 89.8 959.4 80.5C931.5 40.9 931.0 40.1 931.0 33.3C931.1 28.0 934.1 21.8 938.2 18.7C943.3 14.8 950.1 13.7 967.9 14.1C982.4 14.5 983.9 14.7 988.5 17.1C994.3 20.0 992.4 17.5 1033.7 76.5C1079.7 142.2 1084.1 148.4 1085.5 149.9C1087.1 151.5 1086.1 152.8 1123.5 99.5C1182.5 15.4 1180.9 17.4 1190.4 14.9C1192.8 14.2 1201.0 14.0 1211.5 14.2C1226.7 14.5 1229.0 14.8 1232.7 16.8C1238.7 20.0 1241.4 24.2 1241.8 31.5C1242.3 38.8 1241.2 41.3 1231.8 54.5C1220.6 70.2 1207.0 89.4 1179.9 128.0C1129.6 199.6 1125.0 206.3 1125.0 207.1C1125.0 208.1 1129.3 214.3 1165.9 266.0C1180.5 286.6 1197.6 310.9 1204.0 320.0C1210.4 329.1 1220.9 343.9 1227.4 353.0C1234.0 362.1 1240.1 371.3 1241.1 373.5C1245.4 382.9 1242.1 393.8 1233.7 397.9C1229.8 399.8 1227.6 400.0 1209.9 400.0C1193.2 400.0 1189.9 399.7 1186.5 398.1C1179.3 394.8 1186.4 404.3 1100.4 282.1C1093.3 271.9 1087.0 263.5 1086.5 263.3C1085.9 263.2 1075.1 278.0 1062.3 296.3C986.1 405.4 994.3 394.2 987.9 397.4C982.7 399.9 982.2 400.0 963.1 400.0C949.0 399.9 942.7 399.5 940.5 398.6Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(248 467)" d="M36.0 94.3C26.5 92.6 15.8 86.4 11.0 79.8C4.6 71.0 2.9 55.7 6.9 42.9C12.3 25.6 28.3 10.7 46.1 6.5C49.6 5.7 56.6 5.0 61.5 5.0C74.6 5.0 85.0 8.1 92.0 14.1L94.5 16.3L86.7 23.5L78.8 30.7L73.9 27.4C63.0 20.1 47.7 22.2 37.5 32.4C31.7 38.3 28.9 44.6 28.3 53.6C27.1 69.6 37.0 78.2 54.8 76.7C64.4 75.9 64.6 75.7 66.0 68.7C66.6 65.3 67.4 61.9 67.6 61.2C67.8 60.3 65.8 60.0 59.5 60.0C49.8 60.0 50.1 60.5 52.4 49.5L53.7 43.5L71.8 43.2C88.8 43.0 90.0 43.1 90.0 44.8C90.0 45.8 88.4 55.5 86.5 66.3C84.6 77.1 83.0 86.2 83.0 86.6C83.0 87.8 72.0 92.0 64.8 93.4C57.7 94.9 42.0 95.3 36.0 94.3ZM296.0 93.4C283.9 90.2 275.2 82.4 270.9 71.2C269.1 66.3 268.9 64.0 269.3 55.5C269.8 43.4 272.0 37.2 279.0 27.2C289.4 12.4 305.1 4.9 325.5 4.9C344.9 4.9 359.6 13.4 365.0 27.7C367.5 34.4 367.7 47.3 365.4 55.1C359.9 74.0 344.7 88.6 325.5 93.5C318.1 95.4 303.3 95.3 296.0 93.4ZM438.5 93.6C432.5 91.7 428.8 89.5 425.4 85.8C418.1 78.1 416.7 70.1 419.9 53.5C423.1 36.5 428.0 8.9 428.0 7.9C428.0 7.4 432.9 7.0 439.0 7.0C445.1 7.0 450.0 7.3 450.0 7.6C450.0 8.0 448.0 19.6 445.5 33.6C440.1 63.9 439.9 67.8 443.8 72.0C450.5 79.6 465.0 77.4 471.1 68.0C473.0 65.2 474.2 60.6 475.9 50.8C478.2 37.5 482.6 13.5 483.5 9.2C484.0 7.1 484.5 7.0 494.5 7.0C503.8 7.0 505.0 7.2 505.0 8.8C505.0 10.8 501.2 33.0 497.7 51.5C494.5 68.5 492.0 74.7 486.0 81.3C477.4 90.7 466.2 95.1 451.0 94.9C446.3 94.9 440.7 94.3 438.5 93.6ZM682.4 92.9C675.8 90.9 666.5 85.2 666.5 83.3C666.5 82.7 670.1 79.3 674.5 75.7L682.4 69.2L686.2 72.4C695.3 80.2 709.8 79.7 713.7 71.4C715.1 68.7 715.1 67.7 714.0 65.0C712.5 61.4 710.5 60.3 699.4 56.6C688.9 53.1 683.5 49.6 681.0 44.4C674.9 31.8 683.9 14.0 699.5 8.0C707.5 4.9 722.4 4.1 730.1 6.4C736.0 8.1 745.0 13.5 745.0 15.3C745.0 16.4 739.1 21.9 732.2 27.4C729.9 29.2 729.8 29.2 727.2 26.7C722.1 21.8 715.2 20.7 707.9 23.7C704.8 24.9 703.4 26.2 702.3 28.8C700.0 34.3 702.5 36.7 714.6 41.1C732.1 47.4 737.0 52.1 737.0 62.7C737.0 71.5 734.5 77.6 728.6 83.5C723.3 88.8 717.0 92.3 709.8 94.0C702.6 95.6 689.2 95.1 682.4 92.9ZM140.5 90.8C141.1 87.9 151.3 30.7 153.6 17.2L155.3 7.0L176.0 7.0C199.0 7.0 206.1 8.1 211.9 12.9C218.3 18.0 219.5 20.4 219.5 28.4C219.5 38.4 215.8 45.7 208.0 51.1C205.0 53.2 201.3 55.2 199.8 55.5C198.2 55.9 197.0 56.3 197.0 56.5C197.0 56.7 200.6 64.8 205.0 74.5C209.4 84.2 213.0 92.3 213.0 92.6C213.0 92.8 207.5 93.0 200.7 93.0L188.4 93.0L182.7 79.2C179.6 71.7 176.6 64.3 176.1 62.8C175.2 60.4 174.5 60.0 171.2 60.0L167.4 60.0L164.4 76.2L161.5 92.5L150.7 92.8C140.0 93.1 139.9 93.1 140.5 90.8ZM549.0 92.2C549.0 91.8 550.4 83.8 552.0 74.5C553.7 65.1 555.5 55.2 556.0 52.5C556.5 49.8 558.2 39.9 559.9 30.5C561.6 21.1 563.2 12.0 563.6 10.2L564.3 6.8L587.4 7.2C609.0 7.5 610.8 7.7 615.5 9.8C621.8 12.7 623.9 14.6 626.1 19.5C630.5 29.1 627.7 41.5 619.0 50.2C611.5 57.6 604.4 60.0 587.9 60.7L576.2 61.2L574.6 69.9C573.8 74.6 572.5 81.8 571.8 85.8L570.6 93.0L559.8 93.0C553.9 93.0 549.0 92.6 549.0 92.2ZM324.7 74.1C331.2 71.1 337.4 64.8 340.5 57.9C342.9 52.5 343.2 50.8 342.8 43.6C342.5 36.3 342.2 34.9 339.6 31.6C335.8 26.6 330.1 24.0 322.4 24.0C310.2 24.0 301.4 29.4 296.0 40.3C288.8 55.0 292.1 69.4 303.8 74.6C308.2 76.6 319.9 76.3 324.7 74.1ZM599.5 42.3C602.9 40.4 605.1 37.4 605.6 33.8C606.1 31.1 605.7 29.7 603.7 27.4C601.3 24.7 600.7 24.5 592.1 24.2C587.1 24.0 583.0 24.0 583.0 24.2C583.0 24.3 582.1 28.8 581.1 34.0C580.1 39.2 579.3 43.7 579.5 44.0C580.1 44.9 597.5 43.5 599.5 42.3ZM189.7 42.9C193.9 41.3 196.9 38.1 197.6 34.4C199.1 26.5 195.0 23.8 182.3 24.2L173.6 24.5L172.3 32.0C171.6 36.1 170.8 40.5 170.5 41.8C170.0 43.9 170.2 44.0 178.4 44.0C183.1 44.0 188.1 43.5 189.7 42.9Z"/></svg><span><span data-i="foot">RJ Studio es una marca de CAEX Groups</span><br>© 2026 RJ Studio</span></div><span class="fxc"><button type="button" id="fxb">Fondo: suave</button><button type="button" id="still" data-i="pause">Pausar animaciones</button></span></div>
-  <a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <a class="brand" href="#inicio"><svg class="lm" width="26" height="31" viewBox="0 0 515 619" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M284.5 607.1C277.3 602.9 258.5 592.1 242.7 583.0L214.0 566.6L214.0 511.5L214.0 456.4L229.8 447.5C238.4 442.7 250.7 435.7 257.0 432.1C281.2 418.4 296.5 410.0 297.2 410.0C297.7 410.0 298.0 434.1 298.0 463.6C298.0 514.7 298.1 517.2 299.8 516.8C300.8 516.5 321.8 504.7 346.5 490.5C371.3 476.3 399.5 460.1 409.2 454.6L426.9 444.5L427.0 331.3L427.0 218.2L453.2 203.2C483.5 186.0 503.1 175.0 507.8 172.6L511.0 170.9L511.0 331.7L511.0 492.5L479.7 510.7C462.6 520.6 420.6 544.9 386.5 564.6C352.4 584.2 318.8 603.6 311.8 607.7C304.9 611.7 298.8 614.9 298.3 614.9C297.9 614.8 291.6 611.3 284.5 607.1ZM4.2 285.9L4.5 123.6L22.5 113.2C45.7 99.8 100.5 68.3 163.2 32.3C190.6 16.7 213.6 4.0 214.3 4.2C216.1 4.6 292.7 48.5 295.7 50.8L298.0 52.5L298.0 113.5L298.1 174.5L286.8 181.1C280.6 184.7 261.8 195.6 245.0 205.3L214.5 223.0L214.2 162.5C214.1 126.7 213.6 102.0 213.1 102.0C212.2 102.0 126.3 151.1 101.8 165.6L90.2 172.5L89.6 232.5C89.3 265.5 89.1 316.2 89.0 345.2L89.0 397.9L47.9 422.5C25.3 436.1 6.2 447.4 5.4 447.7C4.2 448.1 4.0 424.8 4.2 285.9ZM230.0 384.1C230.0 383.6 234.6 378.1 240.2 371.8C256.1 354.1 268.8 340.0 274.4 334.0C277.2 331.0 281.4 326.2 283.7 323.4L287.9 318.3L300.8 331.4C307.8 338.6 322.3 353.6 332.9 364.8L352.2 385.0L291.1 385.0C256.1 385.0 230.0 384.6 230.0 384.1ZM188.4 331.8C186.4 329.4 173.0 315.4 158.8 300.7C144.6 285.9 133.0 273.5 133.0 273.2C133.0 272.8 145.7 265.3 161.1 256.5C176.6 247.7 193.2 238.2 198.0 235.4L206.8 230.2L228.0 252.2L249.2 274.1L247.4 276.3C243.5 280.7 214.5 312.7 208.6 319.0C205.2 322.6 200.4 327.9 198.0 330.8C195.7 333.6 193.4 336.0 193.0 336.0C192.6 336.0 190.5 334.1 188.4 331.8Z"/><path fill="#1B4D3E" fill-rule="evenodd" d="M6.0 544.9C6.0 544.3 10.1 539.3 15.2 533.7C20.2 528.1 31.5 515.4 40.4 505.5C49.2 495.6 59.2 484.6 62.6 481.0C65.9 477.4 72.2 470.4 76.5 465.5C84.4 456.5 106.5 431.9 115.1 422.5C117.6 419.8 121.7 415.2 124.1 412.5C126.5 409.8 129.2 406.8 130.0 406.0C130.9 405.2 137.4 398.0 144.5 390.0C151.6 382.0 161.3 371.2 166.0 366.0C180.4 350.3 197.3 331.6 201.0 327.4C202.9 325.3 209.6 317.9 216.0 311.0C222.3 304.1 237.8 287.0 250.4 273.0C263.0 259.0 277.0 243.4 281.5 238.5C286.0 233.6 291.7 227.3 294.1 224.5C296.5 221.8 300.3 217.5 302.6 215.0C304.8 212.5 311.3 205.3 317.0 199.0C322.6 192.7 330.9 183.5 335.4 178.5C347.3 165.4 352.0 160.1 356.5 155.1C358.7 152.6 363.0 147.8 366.0 144.5C369.1 141.2 375.4 134.2 380.0 129.0C384.7 123.8 390.6 117.2 393.1 114.5C395.7 111.8 401.9 104.8 407.0 99.0C412.1 93.2 419.6 85.0 423.7 80.7L431.1 73.0L469.0 72.8C489.9 72.7 507.2 72.9 507.6 73.3C508.3 74.0 505.2 78.4 499.5 84.5C495.9 88.3 471.3 115.5 457.1 131.4C453.6 135.3 446.3 143.2 441.0 149.0C435.7 154.8 426.9 164.4 421.5 170.5C416.1 176.6 410.1 183.3 408.1 185.5C406.1 187.7 400.7 193.8 396.0 199.0C391.3 204.2 386.8 209.2 386.0 210.0C385.2 210.8 383.0 213.3 381.1 215.5C379.2 217.7 374.0 223.5 369.6 228.4C365.1 233.3 356.6 242.8 350.6 249.4C344.6 256.1 337.6 263.8 335.1 266.5C332.6 269.2 326.7 275.8 322.0 281.0C317.3 286.2 311.4 292.8 308.9 295.5C306.4 298.2 302.3 302.7 299.9 305.5C297.5 308.2 294.4 311.6 293.0 313.0C291.6 314.4 288.0 318.4 285.0 322.0C282.0 325.6 277.2 331.0 274.4 334.0C271.6 337.0 267.3 341.8 264.9 344.5C260.7 349.2 251.6 359.3 231.0 381.9C226.3 387.1 222.1 391.8 221.5 392.4C220.9 393.0 216.6 397.8 211.9 403.0C207.2 408.2 201.1 415.0 198.4 418.1C192.4 424.9 176.5 442.5 169.6 450.0C166.8 453.0 161.4 459.1 157.5 463.5C153.7 467.9 147.1 475.1 143.0 479.5C138.9 483.9 132.3 491.1 128.5 495.5C124.6 499.8 119.5 505.7 117.0 508.5C114.5 511.2 109.5 516.9 106.0 521.0C102.4 525.1 96.0 532.4 91.7 537.2L83.8 546.0L44.9 546.0C18.0 546.0 6.0 545.7 6.0 544.9Z"/></svg><span><b>Roberto J.</b><span>RJ Studio · Leipzig</span></span></a>
+      <small data-i="ftS">© 2026 RJ Studio · Roberto J. Este sitio no usa cookies ni analítica. El formulario no envía datos: solo prepara un correo en tu app.</small>
+    </div>
+    <nav aria-label="Pie de página" data-al="ftL">
+      <a href="#proyectos" data-i="n1">Proyectos</a>
+      <a href="mayorista/" data-i="ftDemo">Demo Mayorista</a>
+      <a href="#que-hago" data-i="n2">Qué hago</a>
+      <a href="#contacto" data-i="n5">Contacto</a>
+    </nav>
+  </div>
 </footer>
-<script src="app.js?v=20.2"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

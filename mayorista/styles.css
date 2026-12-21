@@ -842,10 +842,26 @@ body.pedido-abierto .contact-fab,body.escribiendo .contact-fab{opacity:0;pointer
 .hero-full .hero-main>h1{max-width:820px}
 @media (max-width:599px){.hero-full .btn.hf-sec{font-size:15px;padding-left:14px;padding-right:14px;min-height:44px}}
 .hero-brands{margin-top:28px}
+/* Publicación de Instagram: el producto en oferta con su precio de muestra */
+.ig-post{overflow:hidden}
+.ig-post .ig-img{position:absolute;right:-4%;top:10%;width:52%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));pointer-events:none}
+.ig-post b{position:relative;font-size:38px;max-width:60%}
+.ig-price{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:10px;padding:8px 12px;border-radius:10px;background:#fff;color:var(--navy);align-self:flex-start}
+.ig-p{font:700 30px/1 var(--display)}
+.ig-u{font-size:14px;font-weight:600}
+.ig-price s{font-size:14px;color:#5B6475}
+.ig-of{flex-basis:100%;font-size:11.5px;font-weight:700;color:var(--act-ink,var(--navy));text-transform:none}
+.ig-cta{position:relative}
 
 /* Guía del recorrido (solo en la versión del portafolio) */
 .tour{background:#0A2366;color:#fff;padding:10px var(--pad)}
-.tour-t{margin:0 0 6px;font-weight:700;font-size:14px}
+.tour summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;cursor:pointer;min-height:32px;padding:4px 0;list-style:none}
+.tour summary::-webkit-details-marker{display:none}
+.tour summary::before{content:"▸";margin-right:2px;color:#2DB4F0}
+.tour[open] summary::before{content:"▾"}
+.tour-t{font-weight:700;font-size:14px}
+.tour-s{font-size:12.5px;color:#BFE6FA}
+.tour ol{margin-top:6px!important}
 .tour ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
 .tour ol a{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none}
 .tour ol a:hover{background:rgba(255,255,255,.22)}

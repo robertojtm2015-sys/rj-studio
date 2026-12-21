@@ -10,7 +10,7 @@ const EMPRESAS = {
     linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto. Empresa, precios, zonas y horarios son de muestra.",
     sobre: "Mayorista Demo es una empresa ficticia creada por RJ Studio para mostrar el recorrido completo: de una promoción en Instagram a una solicitud que ventas confirma.",
     rif: "",
-    logo: "img/logo-demo.svg", logoW: 138,
+    logo: "img/logo-demo.svg", logoW: 120,
     lineaCorta: "Víveres, bebidas y limpieza por caja y por bulto (datos de muestra).",
     promo: { id: "p0", usd: 24.9, corto: "Aceite vegetal · 12 × 1 L", post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
     destacados: ["p1", "p3", "p13"], zonaDemo: "Cumaná",
@@ -60,7 +60,6 @@ const SERVICIOS = [
   ["Tasa BCV del día", "Precios en $ y en Bs", "#catalogo", "tasa bcv dolar bolivares precio cambio"],
   ["Ofertas al mayor", "La oferta de muestra y los productos destacados", "#ofertas", "oferta ofertas promocion descuento destacados"],
   ["Demo de Instagram", "Para la presentación: de una promoción a un pedido", "#propuesta", "instagram precio promocion redes demo"],
-  ["Quiero ser cliente", "Prepara un mensaje para ventas", "#aliados", "aliado registro bodega abasto panaderia cliente nuevo"],
   ["Sobre la empresa", "Sede, presencia y datos públicos", "#empresa", "empresa quienes somos sede contacto rif"],
   ["Pedido mínimo", "Monto mínimo por despacho", "#como-pedir", "minimo pedido monto"],
 ];
@@ -135,10 +134,11 @@ function aplicarEmpresa(id) {
   $("#promoImg").src = `img/p/${pr.f}.webp`; $("#t-promo").textContent = pr.n; $("#promoPres").textContent = pr.p;
   $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`;
   $("#promoAntes").textContent = usd(pr.antes);
-  $("#igProd").innerHTML = e.promo.post; $("#igFicha").textContent = e.promo.ficha;
+  $("#igProd").innerHTML = e.promo.post;
+  $("#igImg").src = `img/p/${pr.f}.webp`; $("#igPrecio").textContent = usd(pr.usd); $("#igUnidad").textContent = "por " + unidad(pr); $("#igAntes").textContent = usd(pr.antes); $("#igFicha").textContent = e.promo.ficha;
   $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
   document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
-  document.title = e.nombre + " · Distribución mayorista (demo)";
+  document.title = "Mayorista | Pedidos y despachos · Demo de RJ Studio";
   $("#titulo").innerHTML = e.h1.split("|").map((l) => `<span class="l">${l}</span>`).join(" ");
   $("#redesMarcas").hidden = !e.redes.length;
   $("#redesLista").innerHTML = e.redes.map((m) => `<li><a href="${m.post}" target="_blank" rel="noopener" title="${m.prod} (publicación en Instagram)">${m.n}<span class="visually-hidden">: ${m.prod}, abre la publicación en Instagram</span></a></li>`).join("");
@@ -147,12 +147,12 @@ function aplicarEmpresa(id) {
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));
   const opts = e.zonas.map(([z]) => `<option>${z}</option>`).join("");
-  $("#zonaAliado").innerHTML = opts; $("#etaZona").innerHTML = opts;
+   $("#etaZona").innerHTML = opts;
   $("#heroZona").innerHTML = opts + '<option value="otra">Otra zona</option>';
   estado.zona = e.zonaDemo; estado.origen = "Web"; borrador = null;
   const hi = $("#heroImg"); hi.alt = e.foto.alt;
   const cf = $("#coFoto"); cf.hidden = !e.fotoEmpresa;
-  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" srcset="${e.fotoEmpresa.srcset}" sizes="(min-width: 960px) 560px, 100vw" alt="${e.fotoEmpresa.alt}" width="1200" height="900" loading="lazy"><figcaption>${e.fotoEmpresa.pie}</figcaption>` : "";
+  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" srcset="${e.fotoEmpresa.srcset}" sizes="(min-width: 960px) 560px, 100vw" alt="${e.fotoEmpresa.alt}" width="1200" height="900" loading="lazy">${e.fotoEmpresa.pie ? `<figcaption>${e.fotoEmpresa.pie}</figcaption>` : ""}` : "";
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
   $("#destacados").innerHTML = e.destacados.map((i) => P.find((x) => x.id === i)).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b><small>por ${unidad(p)}</small></button></li>`).join("");
   $("#heroZona").value = e.zonaDemo;
@@ -827,7 +827,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (s && SIG[s.estado]) { s.estado = SIG[s.estado][0]; if (s.estado === "Confirmada") emitirAviso(s, "confirmado"); guardarSolicitudes(l); pintarBandeja(); const nb = document.querySelector(`.sol[data-ref="${s.ref}"] [data-avanzar]`) || document.querySelector(`.sol[data-ref="${s.ref}"]`); nb?.focus?.(); }
   });
   /* Globo de atención al cliente */
-  const cf = $("#contacto"), cfb = $("#cfBtn"), cfp = $("#cfPanel");
+  const cf = $("#contacto"), cfb = $("#cfBtn"), cfp = $("#cfPanel"); if (cf) {
   const cfCerrar = (foco) => { cfp.hidden = true; cfb.setAttribute("aria-expanded", "false"); if (foco) cfb.focus(); };
   cfb.addEventListener("click", (e) => { e.stopPropagation(); const ab = cfp.hidden; cfp.hidden = !ab; cfb.setAttribute("aria-expanded", String(ab)); if (ab) cfp.querySelector(".cf-op").focus(); });
   cfp.addEventListener("click", (e) => { const op = e.target.closest(".cf-op"); if (!op) return; cfCerrar(false); if (op.dataset.cf === "pedido") abrir(); });
@@ -837,12 +837,13 @@ document.addEventListener("DOMContentLoaded", () => {
   /* El globo no flota sobre formularios: se aparta con el pedido abierto o al escribir en un campo. */
   document.addEventListener("focusin", (e) => { if (e.target.matches("input:not([type=radio]):not([type=checkbox]), textarea") && !cf.contains(e.target)) document.body.classList.add("escribiendo"); });
   document.addEventListener("focusout", () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches("input:not([type=radio]):not([type=checkbox]), textarea")) document.body.classList.remove("escribiendo"); }, 50));
+  }
   addEventListener("hashchange", modoVentas);
   modoVentas();
   /* Enlace directo a un producto: ?producto=p0 (y &origen=instagram desde la conversación simulada). */
   try { const u = new URL(location.href), pid = u.searchParams.get("producto"); if (pid) setTimeout(() => verProducto(pid, u.searchParams.get("origen") === "instagram"), 300); } catch (_) {}
 
-  $("#formAliado").addEventListener("submit", (e) => {
+  $("#formAliado")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = new FormData(e.target), msg = $("#msgAliado");
     if (!f.get("nombre") || !f.get("negocio")) { msg.textContent = "Escribe tu nombre y el de tu negocio."; return; }
