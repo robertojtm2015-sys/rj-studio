@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3.5">
+<link rel="stylesheet" href="styles.css?v=3.6">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -27,6 +27,7 @@
   <div class="top-in">
     <a class="logo" href="#inicio"><img id="logoImg" src="img/logo-jlv-wide.webp" width="82" height="40" alt="Comercializadora JLV, inicio"></a>
     <nav class="main-nav" aria-label="Secciones">
+      <a href="#ofertas" class="nav-off">Ver ofertas</a>
       <a href="#catalogo">Productos</a>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#despacho">¿Cuándo llega?</a>
@@ -61,19 +62,44 @@
       </form>
       <div class="zone-out" id="heroRes" aria-live="polite"></div>
       <a class="btn secondary" href="#catalogo">Ver productos y precios</a>
-      <div class="hero-prods">
-        <p class="hp-h">Lo más pedido <span>· precios de muestra</span></p>
-        <ul id="heroProds"></ul>
+    </div>
+    <figure class="hero-img">
+      <img id="heroImg" src="img/escena-jlv-800.webp" srcset="img/escena-jlv-800.webp 800w, img/escena-jlv-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 100vw" width="1600" height="1200" alt="Ilustración de muestra: cajas de mercancía en la acera, listas para cargar" fetchpriority="high">
+      <figcaption class="sample-flag">Imagen de muestra</figcaption>
+    </figure>
+  </section>
+
+  <section class="ship-week" aria-labelledby="t-semana">
+    <div class="week-head"><h2 id="t-semana">Despachos de esta semana</h2><span class="tag">Horario de muestra</span><a class="more" href="#despacho">Ver todas las zonas y el mapa</a></div>
+    <ul class="week-list" id="semana"></ul>
+  </section>
+
+  <section class="offers" id="ofertas" aria-labelledby="t-ofertas">
+    <div class="sec-head"><h2 id="t-ofertas">Ofertas al mayor</h2></div>
+    <div class="offers-grid">
+      <article class="promo" id="promo" aria-labelledby="t-promo">
+        <div class="promo-img"><img id="promoImg" src="img/p/aceite.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
+        <div class="promo-txt">
+          <h3 id="t-promo">Aceite vegetal</h3>
+          <p class="pres" id="promoPres">Caja de 12 × 1 L</p>
+          <p class="promo-price"><b id="promoPrecio">$24,90 por caja</b> <s id="promoAntes">$26,40</s> <span class="tag offer-tag">Oferta de muestra</span></p>
+          <div class="promo-act">
+            <button type="button" class="btn primary" data-ver="p0" data-promo>Ver oferta</button>
+            <a class="link" href="#propuesta">Así llega desde Instagram (demo)</a>
+          </div>
+        </div>
+      </article>
+      <div class="featured">
+        <h3>Productos destacados <span>· precios de muestra</span></h3>
+        <ul id="destacados"></ul>
       </div>
     </div>
-    <aside class="hero-side" aria-labelledby="t-semana">
-      <div class="hs-head"><h2 id="t-semana">Despachos de esta semana</h2><span class="tag">Horario de muestra</span></div>
-      <table class="week-table">
-        <thead><tr><th scope="col">Zona</th><th scope="col">Días de despacho</th></tr></thead>
-        <tbody id="semana"></tbody>
-      </table>
-      <a class="more" href="#despacho">Ver todas las zonas y el mapa</a>
-    </aside>
+  </section>
+
+  <section class="brand-strip" id="marcasSec" aria-labelledby="t-marcas" hidden>
+    <h2 id="t-marcas">Marcas que distribuimos</h2>
+    <ul class="brands" id="marcas"></ul>
+    <p class="small brands-note">Marcas indicadas por la empresa. Sus logos se mostrarán cuando se confirme el permiso para usarlos.</p>
   </section>
 
   <section class="catalog" id="catalogo" aria-labelledby="t-catalogo">
@@ -82,19 +108,6 @@
       <p class="rate" id="tasa" aria-live="polite">Cargando tasa BCV…</p>
     </div>
 
-    <article class="promo" id="promo" aria-labelledby="t-promo">
-      <img id="promoImg" src="img/p/aceite.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-      <div class="promo-txt">
-        <span class="tag">Promoción de muestra</span>
-        <h3 id="t-promo">Aceite vegetal</h3>
-        <p class="pres" id="promoPres">Caja de 12 × 1 L</p>
-        <p class="promo-price"><b id="promoPrecio">$24,90</b> <s id="promoAntes">$26,40</s></p>
-      </div>
-      <div class="promo-act">
-        <button type="button" class="btn primary" data-ver="p0" data-promo>Ver producto</button>
-        <a class="link" href="#propuesta">Ver cómo llega desde Instagram</a>
-      </div>
-    </article>
 
     <div class="tools">
       <label class="search"><span class="visually-hidden">Buscar productos</span>
@@ -246,9 +259,7 @@
       <p class="co-lead" data-t="sobre"></p>
       <h3>A quién atendemos</h3>
       <ul class="inline-list"><li>Bodegas y abastos</li><li>Supermercados</li><li>Panaderías</li><li>Restaurantes</li><li>Comedores</li></ul>
-      <h3>Marcas que distribuimos</h3>
-      <ul class="brands" id="marcas"></ul>
-      <p class="small brands-note">Marcas indicadas por la empresa. Sus logos se mostrarán cuando se confirme el permiso para usarlos.</p>
+      <figure class="co-photo" id="coFoto" hidden></figure>
     </div>
     <dl class="co-facts" id="coDatos"></dl>
   </section>
@@ -341,7 +352,7 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=3.5" defer></script>
-<script src="auto.js?v=3.5" defer></script>
+<script src="app.js?v=3.6" defer></script>
+<script src="auto.js?v=3.6" defer></script>
 </body>
 </html>

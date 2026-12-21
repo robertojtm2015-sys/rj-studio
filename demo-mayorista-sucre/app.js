@@ -11,8 +11,12 @@ const EMPRESAS = {
     rif: "",
     logo: "img/logo-jlv-wide.webp", logoW: 82,
     promo: { id: "p0", usd: 24.9, post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
-    destacados: ["p0", "p1", "p3", "p13"], zonaDemo: "Carúpano",
-    marcas: ["Coca-Cola", "Parmalat", "Treo", "Tu Cereal", "Del Corral"],
+    destacados: ["p1", "p3", "p13"], zonaDemo: "Carúpano",
+    escena: { img: "escena-jlv", alt: "Ilustración de muestra: cajas de mercancía en la acera, listas para cargar en la carretilla" },
+    fotoEmpresa: null,
+    /* Lista de referencia para validar con la empresa. Solo se publica una marca cuando
+       la relación está confirmada (confirmada: true); con logo solo si hay archivo oficial autorizado. */
+    marcas: [["Coca-Cola"], ["Parmalat"], ["Treo"], ["Tu Cereal"], ["Del Corral"]].map(([n]) => ({ n, confirmada: false, logo: null })),
     datos: [["Sede", "Carúpano, Estado Sucre"], ["Presencia confirmada", "Carúpano y Cumaná", "Según sus publicaciones públicas"], ["Instagram", "@comercializadorajlv"], ["Dirección, RIF y teléfono", "Por confirmar con la empresa"]],
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Sede en Carúpano (perfil de la empresa en LinkedIn e Instagram: «Estado Sucre»)."],
@@ -30,8 +34,10 @@ const EMPRESAS = {
     rif: "Promilca C.A. · RIF J-30110502-8",
     logo: "img/logo-milano.webp", logoW: 42,
     promo: { id: "p2", usd: 20.4, post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
-    destacados: ["p2", "p15", "p1", "p20"], zonaDemo: "Cumaná",
-    marcas: ["Maggi", "Savoy", "Toronto", "Parmalat", "Coca-Cola"],
+    destacados: ["p15", "p0", "p20"], zonaDemo: "Cumaná",
+    escena: { img: "escena-milano", alt: "Ilustración de muestra: productos en el mostrador y un pedido en cajas listo para salir" },
+    fotoEmpresa: null,
+    marcas: [["Nestlé"], ["Maggi"], ["Savoy"], ["Rosal"], ["Ronco"], ["La Campiña"]].map(([n]) => ({ n, confirmada: false, logo: null })),
     datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Almacén en la calle Monagas, edificio Promilca, sector Mercado Principal."],
@@ -73,6 +79,7 @@ const SERVICIOS = [
   ["Días de entrega por pueblo", "Elige tu pueblo y mira cuándo llega", "#despacho", "entrega despacho cuando llega dia ruta camion envio"],
   ["Mapa de cobertura", "Dónde despachamos en Sucre y Margarita", "#despacho", "mapa cobertura zona pueblos municipios"],
   ["Tasa BCV del día", "Precios en $ y en Bs", "#catalogo", "tasa bcv dolar bolivares precio cambio"],
+  ["Ofertas al mayor", "La oferta de muestra y los productos destacados", "#ofertas", "oferta ofertas promocion descuento destacados"],
   ["Demo de Instagram", "Para la presentación: de una promoción a un pedido", "#propuesta", "instagram precio promocion redes demo"],
   ["Quiero ser cliente", "Prepara un mensaje para ventas", "#aliados", "aliado registro bodega abasto panaderia cliente nuevo"],
   ["Sobre la empresa", "Sede, presencia y datos públicos", "#empresa", "empresa quienes somos sede contacto rif"],
@@ -161,11 +168,16 @@ function aplicarEmpresa(id) {
   $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts; $("#etaZona").innerHTML = opts;
   $("#heroZona").innerHTML = opts + '<option value="otra">Otra zona</option>';
   $("#heroRes").innerHTML = "";
-  $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<tr><td>${z}${s === "tbc" ? '<span class="tbc">por confirmar</span>' : ""}</td><td>${diasTxt(d)}</td></tr>`).join("");
+  $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<li><b>${z}</b><span>${diasTxt(d)}</span>${s === "tbc" ? '<i class="tbc">por confirmar</i>' : ""}</li>`).join("");
+  const hi = $("#heroImg"); hi.src = `img/${e.escena.img}-800.webp`; hi.srcset = `img/${e.escena.img}-800.webp 800w, img/${e.escena.img}-1600.webp 1600w`; hi.alt = e.escena.alt;
+  const cf = $("#coFoto"); cf.hidden = !e.fotoEmpresa;
+  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" alt="${e.fotoEmpresa.alt}" width="1200" height="800" loading="lazy"><figcaption>${e.fotoEmpresa.pie}</figcaption>` : "";
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
-  $("#heroProds").innerHTML = e.destacados.map((i) => P.find((x) => x.id === i)).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b><small>por ${unidad(p)}</small></button></li>`).join("");
+  $("#destacados").innerHTML = e.destacados.map((i) => P.find((x) => x.id === i)).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b><small>por ${unidad(p)}</small></button></li>`).join("");
   $("#heroZona").value = e.zonaDemo;
-  $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
+  const conf = e.marcas.filter((m) => m.confirmada);
+  $("#marcasSec").hidden = !conf.length;
+  $("#marcas").innerHTML = conf.map((m) => m.logo ? `<li class="logo-m"><img src="${m.logo}" alt="${m.n}" height="36" loading="lazy"></li>` : `<li>${m.n}</li>`).join("");
   $("#minimoTxt").textContent = usd(e.minimo); $("#minimoPaso").textContent = usd(e.minimo);
   pintarMapa(e);
   try { const u = new URL(location.href); u.searchParams.set("empresa", estado.empresa); history.replaceState(null, "", u); } catch (_) {}
