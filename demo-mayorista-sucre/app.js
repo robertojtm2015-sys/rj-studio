@@ -3,12 +3,14 @@
 
 const EMPRESAS = {
   jlv: {
-    nombre: "Comercializadora JLV", h1: '<span class="pre">Comercializadora</span> JLV', nombreCorto: "Comercializadora JLV", sigla: "JLV",
-    zona: "Carúpano · Estado Sucre",
-    sobre: "Distribuidora mayorista de víveres, bebidas, lácteos y limpieza con marcas de alta preferencia, para bodegas, abastos, supermercados y panaderías del Estado Sucre.",
+    nombre: "Comercializadora JLV", nombreCorto: "Comercializadora JLV", sigla: "JLV",
+    h1: "Distribución mayorista desde Carúpano",
+    zona: "Mayorista · Carúpano, Estado Sucre",
+    linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios del Estado Sucre.",
+    sobre: "Comercializadora JLV es una distribuidora con sede en Carúpano que atiende comercios del Estado Sucre.",
     rif: "",
-    lema: "Líderes en la distribución de marcas de alta preferencia.",
-    marcas: ["Coca-Cola", "Parmalat", "Treo", "Tu Cereal", "Del Corral"],
+    logo: "img/logo-jlv-wide.webp", logoW: 82,
+    datos: [["Sede", "Carúpano, Estado Sucre"], ["Presencia confirmada", "Carúpano y Cumaná", "Según sus publicaciones públicas"], ["Instagram", "@comercializadorajlv"], ["Dirección, RIF y teléfono", "Por confirmar con la empresa"]],
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Sede en Carúpano (perfil de la empresa en LinkedIn e Instagram: «Estado Sucre»)."],
       ["Cumaná", "ok", [2, 5], "La empresa publica actividades y sorteos con comercios de Cumaná."],
@@ -17,12 +19,14 @@ const EMPRESAS = {
     minimo: 100,
   },
   milano: {
-    nombre: "Productos Milano", h1: '<span class="pre">Productos</span> Milano', nombreCorto: "Productos Milano", sigla: "M",
-    zona: "Carúpano · Cumaná · Oriente",
-    sobre: "Distribuidor de víveres en el Oriente del país, con presencia en Carúpano y Cumaná, y una red de aliados que crece en todo el Estado Sucre.",
+    nombre: "Productos Milano", nombreCorto: "Productos Milano", sigla: "M",
+    h1: "Distribución mayorista desde Carúpano y Cumaná",
+    zona: "Mayorista · Oriente de Venezuela",
+    linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios de Sucre y Margarita.",
+    sobre: "Productos Milano (Promilca C.A.) distribuye desde Carúpano y Cumaná y tiene presencia en la Isla de Margarita. Se presenta como «Distribuidor #1 en el Oriente del país».",
     rif: "Promilca C.A. · RIF J-30110502-8",
-    lema: "Distribuidor #1 en el Oriente del país.",
-    marcas: ["Maggi", "Savoy", "Toronto", "Parmalat", "Coca-Cola"],
+    logo: "img/logo-milano.webp", logoW: 42,
+    datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
     zonas: [
       ["Carúpano", "base", [1, 2, 3, 4, 5, 6], "Almacén en la calle Monagas, edificio Promilca, sector Mercado Principal."],
       ["Cumaná", "base", [1, 2, 3, 4, 5, 6], "Ubicación indicada en su perfil de Instagram."],
@@ -54,20 +58,19 @@ const MAPA = { L0: -64.75, B1: 11.25, K: 300, C: Math.cos(10.5 * Math.PI / 180) 
 const xy = ([lon, lat]) => [(lon - MAPA.L0) * MAPA.K * MAPA.C, (MAPA.B1 - lat) * MAPA.K];
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const FERIADOS = ["12-24", "12-25", "12-31", "01-01"];
-const ESTADOS = { base: "Almacén o sede", ok: "Presencia confirmada", tbc: "Por confirmar con la empresa" };
+const ESTADOS = { base: "Sede", ok: "Confirmada", tbc: "Por confirmar" };
 const fmtN = (n) => n.toLocaleString("es-VE");
 
 /* Servicios para el buscador del encabezado. */
 const SERVICIOS = [
-  ["Pedir por WhatsApp", "Arma tu pedido y te responden al momento", "#automatizacion", "whatsapp pedido chat mensaje comprar vendedor"],
+  ["Cómo pedir", "Arma tu pedido y prepara el mensaje de WhatsApp", "#como-pedir", "whatsapp pedido chat mensaje comprar vendedor"],
   ["Días de entrega por pueblo", "Elige tu pueblo y mira cuándo llega", "#despacho", "entrega despacho cuando llega dia ruta camion envio"],
   ["Mapa de cobertura", "Dónde despachamos en Sucre y Margarita", "#despacho", "mapa cobertura zona pueblos municipios"],
   ["Tasa BCV del día", "Precios en $ y en Bs", "#catalogo", "tasa bcv dolar bolivares precio cambio"],
-  ["Mi cuenta de cliente", "Repite pedidos y mira tu estado de cuenta", "#portal", "cuenta cliente portal estado factura repetir"],
-  ["Lista de precios por Instagram", "Comenta «PRECIO» y te llega el catálogo", "#redes", "instagram precio lista catalogo redes"],
-  ["Hazte aliado", "Registra tu bodega, abasto o panadería", "#aliados", "aliado registro bodega abasto panaderia cliente nuevo"],
-  ["Quiénes somos", "La empresa, su almacén y su flota", "#empresa", "empresa quienes somos almacen flota contacto"],
-  ["Pedido mínimo", "Monto mínimo por despacho", "#catalogo", "minimo pedido monto"],
+  ["Demo de Instagram", "Para la presentación: de una promoción a un pedido", "#propuesta", "instagram precio promocion redes demo"],
+  ["Quiero ser cliente", "Prepara un mensaje para ventas", "#aliados", "aliado registro bodega abasto panaderia cliente nuevo"],
+  ["Sobre la empresa", "Sede, presencia y datos públicos", "#empresa", "empresa quienes somos sede contacto rif"],
+  ["Pedido mínimo", "Monto mínimo por despacho", "#como-pedir", "minimo pedido monto"],
 ];
 const sinTilde = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -102,7 +105,9 @@ const P = [
   ["Papel higiénico", "Bulto 12 × 4 rollos", "Cuidado personal", 23.4, "papel"],
   ["Jabón de tocador", "Caja 48 × 110 g", "Cuidado personal", 19.2, "jabon"],
   ["Crema dental", "Caja 24 × 100 ml", "Cuidado personal", 26.4, "crema"],
-].map(([n, p, c, usd, f], i) => ({ id: "p" + i, n, p, c, usd, f }));
+].map(([n, p, c, usd, f], i) => ({ id: "p" + i, n, p: p.replace(/^(Caja|Bulto|Paquete) (\d+)/, "$1 de $2"), c, usd, f }));
+/* Una sola promoción de muestra, usada en el ejemplo de Instagram. */
+P[0].antes = P[0].usd; P[0].usd = 24.9; P[0].promo = true;
 
 const FORMAS = {
   bolsa: '<path d="M30 22h60l8 82a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="var(--a)"/><path d="M30 22l6-10h48l6 10" fill="none" stroke="var(--b)" stroke-width="5"/><rect x="36" y="50" width="48" height="30" rx="6" fill="#fff" opacity=".85"/>',
@@ -127,25 +132,33 @@ function aplicarEmpresa(id) {
   estado.empresa = EMPRESAS[id] ? id : "jlv";
   const e = empresa();
   document.body.dataset.empresa = estado.empresa;
-  document.title = e.nombre + " · Catálogo mayorista (maqueta)";
-  $("#titulo").innerHTML = e.h1;
-  const fl = $("#ftLogo"); if (fl) { fl.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; fl.width = estado.empresa === "jlv" ? 120 : 58; }
-  const mt = $("#mosTruck"); if (mt) { const c = estado.empresa === "jlv" ? "jlv" : "milano"; mt.src = `img/camion-${c}-1000.webp`; mt.srcset = `img/camion-${c}-1000.webp 1000w, img/camion-${c}-2000.webp 2000w`; }
-  const fi = $("#flotaImg"); if (fi) { const c = estado.empresa === "jlv" ? "jlv" : "milano"; fi.src = `img/camion-${c}-1000.webp`; fi.srcset = `img/camion-${c}-1000.webp 1000w, img/camion-${c}-2000.webp 2000w`; }
-  const li = $("#logoImg"); if (li) { li.src = estado.empresa === "jlv" ? "img/logo-jlv-wide.webp" : "img/logo-milano.webp"; li.width = estado.empresa === "jlv" ? 90 : 44; }
+  document.title = e.nombre + " · Distribución mayorista (demo)";
+  $("#titulo").textContent = e.h1;
+  const li = $("#logoImg"); li.src = e.logo; li.width = e.logoW; li.alt = e.nombre + ", inicio";
+  const fl = $("#ftLogo"); fl.src = e.logo; fl.width = estado.empresa === "jlv" ? 98 : 48;
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));
-  $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
-  document.querySelector('[data-t="nZonas"]').textContent = e.zonas.length;
   const opts = e.zonas.map(([z]) => `<option>${z}</option>`).join("");
   $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts; $("#etaZona").innerHTML = opts;
-  $("#minimoTxt").textContent = usd(e.minimo);
-  document.querySelectorAll(".tk-min").forEach((s) => { s.textContent = `Mínimo $${e.minimo}`; });
-  $("#nProductos").textContent = P.length;
-  const nm = $("#nMarcas"); if (nm) nm.textContent = e.marcas.length;
+  $("#heroZona").innerHTML = opts + '<option value="otra">Otra zona</option>';
+  $("#heroRes").innerHTML = "";
+  $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<tr><td>${z}${s === "tbc" ? '<span class="tbc">por confirmar</span>' : ""}</td><td>${diasTxt(d)}</td></tr>`).join("");
+  $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
+  $("#minimoTxt").textContent = usd(e.minimo); $("#minimoPaso").textContent = usd(e.minimo);
   pintarMapa(e);
   try { const u = new URL(location.href); u.searchParams.set("empresa", estado.empresa); history.replaceState(null, "", u); } catch (_) {}
   pintarPedido();
+}
+
+/* Respuesta en texto para la consulta de despacho de la portada. */
+function respuestaZona(t) {
+  if (t === "otra") return `<div class="zr no"><p class="zr-h">Esa zona no está en esta demo.</p><p>En la versión real, un vendedor te confirma si despachan a tu zona y qué día.</p><p class="small"><a href="#aliados">Preparar un mensaje para ventas</a></p></div>`;
+  const z = empresa().zonas.find((x) => x[0] === t); if (!z) return "";
+  const [, s, d] = z, r = proximaEntrega(d);
+  return `<div class="zr"><p class="zr-h">${t}${s === "tbc" ? " · zona por confirmar con la empresa" : ""}</p><dl>
+    <dt>Días de despacho</dt><dd>${diasTxt(d)}</dd>
+    ${r ? `<dt>Próximo despacho</dt><dd>${fecha(r.d)}</dd><dt>Hora límite</dt><dd>${fecha(r.cierre)}, 3:00 p. m.</dd>` : ""}</dl>
+    <p class="small">Días y horas de muestra. <a href="#despacho">Ver todas las zonas</a></p></div>`;
 }
 
 function diasTxt(d) {
@@ -172,9 +185,6 @@ function pintarMapa(e) {
   if (!fl) { fl = document.createElementNS("http://www.w3.org/2000/svg", "g"); fl.setAttribute("class", "fleet"); $("#mapa").appendChild(fl); }
   fl.innerHTML = `<g class="trips"></g><g class="truck" opacity="0"><g class="tk"><ellipse class="sh" cx="0" cy="6" rx="15" ry="2.6"/><rect class="box" x="-15" y="-10" width="19" height="13" rx="2"/><rect class="stripe" x="-15" y="-3" width="19" height="2.2"/><path class="cab" d="M5 -6.5h5.6l4.4 4.6V3H5z"/><path class="win" d="M7 -5h3l2.6 2.8H7z"/><circle class="wh" cx="-9.5" cy="3.6" r="2.7"/><circle class="wh" cx="9" cy="3.6" r="2.7"/><g class="bt"><path class="wake" d="M-26 6q4 -3 8 0t8 0t8 0"/><path class="hull" d="M-16 -1h32l-5 8h-22z"/><rect class="deck" x="-9" y="-8" width="15" height="7" rx="1.5"/><rect class="win2" x="-6.5" y="-6" width="3" height="2.6" rx=".6"/><rect class="win2" x="-1.5" y="-6" width="3" height="2.6" rx=".6"/><path class="stack" d="M7 -12h3.4v11H7z"/><path class="band" d="M-16 -1h32l-1 1.8h-30z"/></g></g></g>`;
   $("#zonas").innerHTML = e.zonas.map(([t, s, d]) => `<li><button type="button" data-z="${t}" aria-pressed="false"><b>${t}</b><span>${diasTxt(d)}</span><i class="st ${s}">${ESTADOS[s]}</i></button></li>`).join("");
-  const sum = (f) => e.zonas.filter(f).reduce((n, z) => n + PUEBLOS[z[0]].hab, 0);
-  $("#habOk").textContent = "≈ " + fmtN(sum((z) => z[1] !== "tbc"));
-  $("#habTot").textContent = "≈ " + fmtN(sum(() => true)) + " personas";
   encuadre();
   elegirZona(e.zonas[0][0], false);
   MAPA.visto = false; intro();
@@ -324,12 +334,11 @@ function elegirZona(t, mover = true) {
   if (!z) return;
   const [, s, d, nota] = z, p = PUEBLOS[t], r = proximaEntrega(d);
   $("#etaZona").value = t;
-  $("#etaCuando").innerHTML = r ? `Si pides ahora, llega el <b>${fecha(r.d)}</b>.` : "Consulta la próxima fecha con un vendedor.";
-  $("#etaCierre").textContent = r ? `Cierre de pedidos: ${fecha(r.cierre)} a las 3:00 p. m.` : "";
-  $("#etaMun").textContent = p.mun;
-  $("#etaHab").textContent = fmtN(p.hab);
+  $("#etaCuando").innerHTML = r ? `<b>${t}:</b> si pides ahora, llega el <b>${fecha(r.d)}</b>.` : "Consulta la próxima fecha con un vendedor.";
+  $("#etaCierre").textContent = r ? `Hora límite: ${fecha(r.cierre)}, 3:00 p. m.` : "";
+  $("#etaMun").textContent = p.mun.replace(" (Nueva Esparta)", ", Nueva Esparta");
   $("#etaDias").textContent = diasTxt(d);
-  $("#etaFuente").textContent = (p.isla ? "Llega en ferry desde Cumaná hasta Punta de Piedras y sigue en camión por la isla. " : "") + (s === "tbc" ? "Zona probable por cercanía: se confirma con la empresa en el diagnóstico." : nota) + " Días de despacho de muestra.";
+  $("#etaFuente").textContent = (p.isla ? "Llega en ferry desde Cumaná hasta Punta de Piedras y sigue en camión por la isla. " : "") + (s === "tbc" ? "Zona probable por cercanía, por confirmar con la empresa." : nota) + " Días y horas de muestra.";
   document.querySelectorAll("#mapa .tw").forEach((g) => g.classList.toggle("on", g.dataset.z === t));
   document.querySelectorAll("#mapa .mu").forEach((g) => g.classList.toggle("on", g.dataset.n === p.mun));
   document.querySelectorAll("#zonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === t)));
@@ -340,25 +349,28 @@ function pintarCategorias() {
   $("#categorias").innerHTML = CATS.map((c) => `<button type="button" aria-pressed="${c === estado.cat}" data-cat="${c}">${c}</button>`).join("");
 }
 
+function precioHTML(p) {
+  return `<b>${usd(p.usd)}</b>${p.antes ? `<s>${usd(p.antes)}</s>` : ""}<span>${estado.tasa ? bs(p.usd * estado.tasa) : ""}</span>`;
+}
+function accionHTML(p) {
+  const n = estado.carrito.get(p.id) || 0;
+  if (!n) return `<button type="button" class="btn primary add" data-mas="${p.id}" aria-label="Agregar ${p.n}, ${p.p}">Agregar</button>`;
+  return `<div class="stepper"><button type="button" data-menos="${p.id}" aria-label="Quitar uno: ${p.n}">−</button><output aria-label="Cantidad de ${p.n}">${n}</output><button type="button" data-mas="${p.id}" aria-label="Agregar otro: ${p.n}">+</button></div>`;
+}
 function pintarProductos() {
-  const q = estado.q.trim().toLowerCase();
-  const lista = P.filter((p) => (estado.cat === "Todo" || p.c === estado.cat) && (!q || (p.n + " " + p.p + " " + p.c).toLowerCase().includes(q)));
+  const q = sinTilde(estado.q.trim());
+  const lista = P.filter((p) => (estado.cat === "Todo" || p.c === estado.cat) && (!q || sinTilde(p.n + " " + p.p + " " + p.c).includes(q)));
   $("#vacio").hidden = lista.length > 0;
-  $("#productos").innerHTML = lista.map((p) => {
-    const n = estado.carrito.get(p.id) || 0;
-    return `<li class="card">
-      <div class="thumb" style="--tone:${TONO[p.c]}"><span class="sample">Producto de muestra</span>
-        <img src="img/p/${p.f}.webp" width="640" height="640" alt="${p.n}" loading="lazy" decoding="async"></div>
+  $("#vacioQ").textContent = estado.q.trim() ? `«${estado.q.trim()}»` : "productos en esta categoría";
+  $("#conteo").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "producto" : "productos"}${estado.cat !== "Todo" ? " en " + estado.cat : ""} · precios de muestra` : "";
+  $("#productos").innerHTML = lista.map((p) => `<li class="card" id="prod-${p.id}">
+      <div class="thumb"><span class="sample">Muestra</span>${p.promo ? '<span class="sample offer">Promoción</span>' : ""}
+        <img src="img/p/${p.f}.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <h3>${p.n}</h3><span class="pres">${p.p}</span>
-        <div class="price"><b>${usd(p.usd)}</b><span>${estado.tasa ? bs(p.usd * estado.tasa) : ""}</span></div>
-        <div class="qty">
-          <button type="button" data-menos="${p.id}" aria-label="Quitar un ${p.n}">−</button>
-          <output aria-label="Cantidad de ${p.n}">${n}</output>
-          <button type="button" class="add" data-mas="${p.id}" aria-label="Agregar un ${p.n}"><span class="lbl">${n ? "Agregar otro" : "Agregar"}</span><span class="pl" aria-hidden="true">+</span></button>
-        </div>
-      </div></li>`;
-  }).join("");
+        <div class="price">${precioHTML(p)}</div>
+        <div class="act">${accionHTML(p)}</div>
+      </div></li>`).join("");
 }
 
 function total() { let t = 0; for (const [id, n] of estado.carrito) t += P.find((p) => p.id === id).usd * n; return t; }
@@ -366,12 +378,14 @@ function total() { let t = 0; for (const [id, n] of estado.carrito) t += P.find(
 function pintarPedido() {
   const items = [...estado.carrito].filter(([, n]) => n > 0);
   const unidades = items.reduce((s, [, n]) => s + n, 0);
-  const badge = $("#badge"); badge.textContent = unidades;
-  $("#lineas").innerHTML = items.map(([id, n]) => { const p = P.find((x) => x.id === id); return `<li><span class="n">${n} × ${p.n}</span><span class="s">${p.p}</span><span class="t">${usd(p.usd * n)}</span></li>`; }).join("");
+  $("#badge").textContent = unidades;
+  $("#abrirPedido").setAttribute("aria-label", `Pedido: ${unidades} ${unidades === 1 ? "producto" : "productos"}`);
+  $("#lineas").innerHTML = items.map(([id, n]) => { const p = P.find((x) => x.id === id); return `<li><span class="n">${p.n}</span><span class="t">${usd(p.usd * n)}</span><span class="s">${p.p} · ${usd(p.usd)} c/u</span>${accionHTML(p)}</li>`; }).join("");
   $("#pedidoVacio").hidden = items.length > 0;
+  $("#formPedido").hidden = !items.length;
   const t = total(), m = empresa().minimo, pct = Math.min(100, (t / m) * 100);
-  $("#minimo").innerHTML = items.length ? (t >= m ? `<b>Pedido mínimo alcanzado.</b>` : `Te faltan <b>${usd(m - t)}</b> para el pedido mínimo de ${usd(m)}.`) + `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : "";
-  $("#totales").innerHTML = items.length ? `<span>Total</span><span><b>${usd(t)}</b>${estado.tasa ? `<br><span class="small">${bs(t * estado.tasa)}</span>` : ""}</span>` : "";
+  $("#minimo").innerHTML = items.length ? (t >= m ? `<b>Pedido mínimo alcanzado.</b>` : `Te faltan <b>${usd(m - t)}</b> para el pedido mínimo de ${usd(m)} (muestra).`) + `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : "";
+  $("#totales").innerHTML = items.length ? `<span>Total de muestra</span><span><b>${usd(t)}</b>${estado.tasa ? `<br><span class="small">${bs(t * estado.tasa)}</span>` : ""}</span>` : "";
   $("#enviarPedido").disabled = !items.length || t < m;
 }
 
@@ -383,7 +397,7 @@ function cambiar(id, d) {
 }
 
 function abrir() { $("#pedido").hidden = false; $("#scrim").hidden = false; $("#abrirPedido").setAttribute("aria-expanded", "true"); $("#cerrarPedido").focus(); }
-function cerrar() { $("#pedido").hidden = true; $("#scrim").hidden = true; $("#abrirPedido").setAttribute("aria-expanded", "false"); $("#abrirPedido").focus(); }
+function cerrar(foco = true) { $("#pedido").hidden = true; $("#scrim").hidden = true; $("#abrirPedido").setAttribute("aria-expanded", "false"); if (foco) $("#abrirPedido").focus(); }
 
 function whatsapp(texto) { window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener"); }
 
@@ -397,7 +411,6 @@ async function cargarTasa() {
     estado.tasa = v; estado.tasaReal = true;
     const f = j.fechaActualizacion ? new Date(j.fechaActualizacion).toLocaleDateString("es-VE") : "hoy";
     $("#tasa").textContent = `Tasa BCV del ${f}: ${bs(v)} por $`;
-    document.querySelectorAll(".tk-tasa").forEach((s) => { s.textContent = `BCV ${bs(v)}`; });
   } catch (_) {
     estado.tasa = TASA_EJEMPLO; estado.tasaReal = false;
     $("#tasa").textContent = `Tasa de ejemplo: ${bs(TASA_EJEMPLO)} por $ (en la versión real se actualiza sola con el BCV)`;
@@ -413,60 +426,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".switch").addEventListener("click", (e) => { const b = e.target.closest("[data-empresa]"); if (b) aplicarEmpresa(b.dataset.empresa); });
   $("#categorias").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; estado.cat = b.dataset.cat; pintarCategorias(); pintarProductos(); });
-  const nav = document.querySelector(".nav");
-  const fijarNav = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
-  fijarNav(); addEventListener("resize", fijarNav);
-  /* Marca en la barra la sección que se está viendo (como en las tiendas grandes). */
-  const mlinks = [...document.querySelectorAll(".menu-bar a")];
-  const io2 = new IntersectionObserver((en) => {
-    en.forEach((x) => {
-      if (!x.isIntersecting) return;
-      mlinks.forEach((l) => l.classList.toggle("on", l.getAttribute("href") === "#" + x.target.id));
-      const act = mlinks.find((l) => l.classList.contains("on")), ul = act && act.closest("ul");
-      if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: act.offsetLeft - 16, behavior: quieto() ? "auto" : "smooth" });
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  mlinks.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) io2.observe(s); });
+  /* Menú móvil: las mismas secciones que la navegación de escritorio. */
   const ob = $("#abrirOpciones"), op = $("#opciones");
-  $("#optsList").innerHTML = document.querySelector(".tk-list").innerHTML;
+  $("#optsList").innerHTML = [...document.querySelectorAll(".main-nav a")].map((l) => `<li><a href="${l.getAttribute("href")}">${l.textContent}</a></li>`).join("");
   const cerrarOp = (foco) => { op.hidden = true; ob.setAttribute("aria-expanded", "false"); if (foco) ob.focus(); };
-  ob.addEventListener("click", (e) => { e.stopPropagation(); const abrir = op.hidden; op.hidden = !abrir; ob.setAttribute("aria-expanded", String(abrir)); if (abrir) { $("#optsList").innerHTML = document.querySelector(".tk-list").innerHTML; op.querySelector("a")?.focus(); } });
+  ob.addEventListener("click", (e) => { e.stopPropagation(); const abrir = op.hidden; op.hidden = !abrir; ob.setAttribute("aria-expanded", String(abrir)); if (abrir) op.querySelector("a")?.focus(); });
   op.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarOp(false); });
-  document.addEventListener("click", (e) => { if (!op.hidden && !op.contains(e.target)) cerrarOp(false); });
+  document.addEventListener("click", (e) => { if (!op.hidden && !op.contains(e.target) && !ob.contains(e.target)) cerrarOp(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !op.hidden) cerrarOp(true); });
-  /* Fotos de la portada: pasan de derecha a izquierda, en bucle, de borde a borde. */
-  const track = document.querySelector("#heroSlides .slides-track");
-  const fotos = [...track.children];
-  track.appendChild(fotos[0].cloneNode(true)).alt = "";
-  let si = 0;
-  setTimeout(() => track.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }), 2000);
-  const pasar = () => {
-    if (quieto() || document.hidden) return;
-    si++; track.style.transition = ""; track.style.transform = `translateX(${-si * 100}%)`;
-  };
-  track.addEventListener("transitionend", () => {
-    if (si === fotos.length) { si = 0; track.style.transition = "none"; track.style.transform = "translateX(0)"; }
-  });
-  setInterval(pasar, 5000);
+  /* Navegación de escritorio: marca la sección visible. */
+  const nl = [...document.querySelectorAll(".main-nav a")];
+  const io2 = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) nl.forEach((l) => l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + x.target.id))); }), { rootMargin: "-40% 0px -55% 0px" });
+  nl.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) io2.observe(s); });
 
-  /* Buscador del encabezado: palabras de ejemplo que se escriben solas, sin parar. */
-  const sw = document.querySelector(".sb-word"), bi = $("#buscar");
-  const ejemplos = () => estado.empresa === "milano"
-    ? ["arroz", "harina de maíz", "aceite", "Maggi", "Margarita", "pasta", "Cumaná"]
-    : ["arroz", "harina de maíz", "aceite", "Coca-Cola", "Carúpano", "atún", "pedido mínimo"];
-  let wi = 0, ci = 0, borrando = false;
-  const escribir = () => {
-    const w = ejemplos()[wi % ejemplos().length];
-    if (quieto()) { sw.textContent = w; return; }
-    ci += borrando ? -1 : 1;
-    sw.textContent = w.slice(0, ci);
-    if (bi && !bi.value) bi.placeholder = "Buscar: " + w.slice(0, ci);
-    let t = borrando ? 45 : 95;
-    if (!borrando && ci >= w.length) { borrando = true; t = 1600; }
-    else if (borrando && ci <= 0) { borrando = false; wi++; t = 300; }
-    setTimeout(escribir, t);
-  };
-  escribir();
+  /* Consulta de despacho de la portada. */
+  $("#consulta").addEventListener("submit", (ev) => { ev.preventDefault(); const z = $("#heroZona").value; $("#heroRes").innerHTML = respuestaZona(z); if (z !== "otra") elegirZona(z, false); });
+
+  /* Ir a la ficha de un producto (desde la promoción o la demo de Instagram). */
+  document.addEventListener("click", (ev) => {
+    const v = ev.target.closest("[data-ver]"); if (!v) return;
+    estado.cat = "Todo"; estado.q = ""; $("#buscar").value = ""; pintarCategorias(); pintarProductos();
+    const c = document.getElementById("prod-" + v.dataset.ver); if (!c) return;
+    c.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "center" });
+    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+    setTimeout(() => c.querySelector("[data-mas]")?.focus({ preventScroll: true }), quieto() ? 0 : 600);
+  });
+  $("#verTodos").addEventListener("click", () => { estado.cat = "Todo"; estado.q = ""; $("#buscar").value = ""; pintarCategorias(); pintarProductos(); $("#buscar").focus(); });
+  $("#verPedido").addEventListener("click", abrir);
+  $("#irProductos").addEventListener("click", () => cerrar(false));
+  $("#lineas").addEventListener("click", (e) => {
+    const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
+    const id = mas ? mas.dataset.mas : menos ? menos.dataset.menos : null; if (!id) return;
+    cambiar(id, mas ? 1 : -1);
+    (document.querySelector(`#lineas [data-${mas ? "mas" : "menos"}="${id}"]`) || $("#cerrarPedido")).focus();
+  });
+
   $("#mapaPausa").addEventListener("click", (ev) => {
     MAPA.pausa = !MAPA.pausa;
     ev.currentTarget.setAttribute("aria-pressed", String(MAPA.pausa));
@@ -484,9 +478,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const pueblos = q ? e.zonas.filter((z) => sinTilde(z[0] + " " + PUEBLOS[z[0]].mun).includes(q)).slice(0, 5) : [];
     let html = "";
     if (prods.length) html += `<h3>Productos</h3><ul class="fd-list">${prods.map((p) => `<li class="fd-p"><img src="img/p/${p.f}.webp" width="56" height="56" alt=""><div><b>${p.n}</b><span>${p.p} · ${usd(p.usd)}${estado.tasa ? " · " + bs(p.usd * estado.tasa) : ""}</span></div><button type="button" class="btn primary sm" data-fadd="${p.id}" aria-label="Agregar ${p.n} al pedido">Agregar</button></li>`).join("")}</ul>`;
-    if (servs.length) html += `<h3>Servicios</h3><ul class="fd-list">${servs.map((s) => `<li><a class="fd-s" href="${s[2]}" data-fgo><b>${s[0]}</b><span>${s[1]}</span></a></li>`).join("")}</ul>`;
-    if (pueblos.length) html += `<h3>Pueblos</h3><ul class="fd-list">${pueblos.map((z) => `<li><a class="fd-s" href="#despacho" data-fz="${z[0]}" data-fgo><b>${z[0]}</b><span>Despacho: ${diasTxt(z[2])}</span></a></li>`).join("")}</ul>`;
-    $("#fdRes").innerHTML = html || `<p class="fd-empty">No encontramos «${fq.value.replace(/[<>&]/g, "")}». Prueba con otra palabra o escríbenos por WhatsApp.</p>`;
+    if (servs.length) html += `<h3>Secciones</h3><ul class="fd-list">${servs.map((s) => `<li><a class="fd-s" href="${s[2]}" data-fgo><b>${s[0]}</b><span>${s[1]}</span></a></li>`).join("")}</ul>`;
+    if (pueblos.length) html += `<h3>Zonas</h3><ul class="fd-list">${pueblos.map((z) => `<li><a class="fd-s" href="#despacho" data-fz="${z[0]}" data-fgo><b>${z[0]}</b><span>Despacho: ${diasTxt(z[2])}</span></a></li>`).join("")}</ul>`;
+    $("#fdRes").innerHTML = html || `<p class="fd-empty">No encontramos «${fq.value.replace(/[<>&]/g, "")}». Prueba con otra palabra, como «arroz» o «aceite».</p>`;
   };
   $("#abrirBuscador").addEventListener("click", () => { buscar(); dlg.showModal(); fq.focus(); });
   $("#cerrarBuscador").addEventListener("click", () => dlg.close());
@@ -506,8 +500,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (menos) { cambiar(menos.dataset.menos, -1); document.querySelector(`[data-menos="${menos.dataset.menos}"]`)?.focus(); }
   });
   $("#abrirPedido").addEventListener("click", abrir);
-  $("#cerrarPedido").addEventListener("click", cerrar);
-  $("#scrim").addEventListener("click", cerrar);
+  $("#cerrarPedido").addEventListener("click", () => cerrar());
+  $("#scrim").addEventListener("click", () => cerrar());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#pedido").hidden) cerrar(); });
 
   $("#formPedido").addEventListener("submit", (e) => {

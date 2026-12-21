@@ -86,19 +86,16 @@
     c.innerHTML = ""; dm.hidden = true; dm.innerHTML = "";
     const user = id() === "milano" ? "productosmilano.ve" : "comercializadorajlv";
     q("#igUser").textContent = user;
+    const p = P[0];
     await sleep(900, r);
     bubble(c, "com", "<b>bodega_lamaria</b> PRECIO");
     await sleep(1200, r);
-    bubble(c, "com reply", `<b>${user}</b> ¡Listo! Te lo enviamos por mensaje directo 📩`);
+    bubble(c, "com reply", `<b>${user}</b> Te lo enviamos por mensaje directo.`);
     await sleep(1100, r);
     dm.hidden = false;
-    bubble(dm, "dm-head", "Mensaje directo · respuesta automática");
+    bubble(dm, "dm-head", "Mensaje directo · respuesta simulada");
     await sleep(400, r);
-    bubble(dm, "bot", `Hola 👋 Aquí está la lista de precios de hoy, en $ y Bs.<br>Arme su pedido en un minuto 👉 <u>catálogo de ${esc(emp().nombreCorto)}</u><br>Despachamos a ${esc(emp().zonas.slice(0, 3).map((z) => z[0]).join(", "))} y más.`);
-    await sleep(1600, r);
-    bubble(c, "com", "<b>abasto_el_puerto</b> PRECIO 🙏");
-    await sleep(1000, r);
-    bubble(c, "com reply", `<b>${user}</b> ¡Enviado! Revisa tus mensajes 📩`);
+    bubble(dm, "bot", `Hola. Este es el precio de la promoción (muestra):<br><b>${esc(p.n)}</b> · ${esc(p.p)}<br><b>${usd(p.usd)}</b> · antes ${usd(p.antes)}<br><button type="button" class="btn primary sm" data-ver="${p.id}">Ver ficha del producto</button>`);
   }
 
   async function play(k) {
@@ -111,28 +108,13 @@
     ["#waAv", "#igAv"].forEach((s) => { const i = q(s); if (i) i.src = src; });
   }
 
-  /* ---------- Pedidos en vivo en la portada ---------- */
-  const FEED = [["Bodega La Esquina", 0, "$173,50"], ["Abasto El Puerto", 1, "$96,20"], ["Panadería San José", 2, "$241,00"], ["Supermercado Central", 0, "$612,80"], ["Bodega Mi Rancho", 3, "$118,40"], ["Abasto La Fe", 1, "$84,90"]];
-  let fi = 0;
-  function feed() {
-    const ul = q("#heroFeed"); if (!ul) return;
-    const z = emp().zonas;
-    const [n, zi, t] = FEED[fi++ % FEED.length];
-    const li = document.createElement("li");
-    li.innerHTML = `<span><b>${esc(n)}</b><small>${esc(z[zi % z.length][0])} · WhatsApp</small></span><em>${t}</em>`;
-    ul.prepend(li);
-    while (ul.children.length > 4) ul.lastElementChild.remove();
-  }
-  function startFeed() { for (let i = 0; i < 4; i++) feed(); if (!reduce) setInterval(feed, 3200); }
-
   function init() {
-    startFeed();
     if (!q("#waBody")) return;
     setAvatars(); resetPanel();
     const started = { a: false, b: false };
     q("#simReplay").addEventListener("click", () => { setAvatars(); play("a"); });
     document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.addEventListener("click", () => setTimeout(() => {
-      setAvatars(); resetPanel(); q("#heroFeed").innerHTML = ""; for (let i = 0; i < 4; i++) feed();
+      setAvatars(); resetPanel();
       if (started.a) play("a"); if (started.b) play("b");
     }, 30)));
     [["#automatizacion", "a"], ["#redes", "b"]].forEach(([sel, k]) => {

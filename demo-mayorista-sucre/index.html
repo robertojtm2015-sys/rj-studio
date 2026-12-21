@@ -3,133 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comercializadora JLV · Catálogo mayorista (maqueta)</title>
-<meta name="description" content="Maqueta de demostración: web, catálogo mayorista y pedidos por WhatsApp para distribuidoras de víveres en el Estado Sucre.">
+<title>Comercializadora JLV · Distribución mayorista (demo)</title>
+<meta name="description" content="Demo con datos de muestra: catálogo mayorista, consulta de despacho y pedidos por WhatsApp para distribuidoras de víveres del Oriente venezolano.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1A55">
-<link rel="preload" href="fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0A2366">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
-<a class="skip" href="#catalogo">Ir al catálogo</a>
+<a class="skip" href="#catalogo">Ir a los productos</a>
 
-<section class="demo-bar" aria-label="Aviso de maqueta">
-  <p><strong>Maqueta de demostración.</strong> Productos, precios, zonas y fotos son de muestra.</p>
-  <div class="switch" role="group" aria-label="Ver la maqueta como">
-    <span>Ver como:</span>
+<aside class="demo-bar" aria-label="Aviso de demo">
+  <p><b>Demo · Datos de muestra</b><span class="db-more"> Productos, precios, horarios y zonas por confirmar.</span></p>
+  <div class="switch" role="group" aria-label="Ver la demo como">
     <button type="button" data-empresa="jlv" aria-pressed="true">JLV</button>
-    <button type="button" data-empresa="milano" aria-pressed="false">Productos Milano</button>
+    <button type="button" data-empresa="milano" aria-pressed="false">Milano</button>
   </div>
-</section>
+</aside>
 
-<header class="nav">
-  <a class="logo" href="#inicio" aria-label="Inicio"><img class="logo-img" id="logoImg" src="img/logo-jlv-wide.webp" width="90" height="44" alt=""><span class="logo-name" data-t="nombreCorto">Comercializadora JLV</span></a>
-  <button type="button" class="search-btn" id="abrirBuscador" aria-haspopup="dialog" aria-controls="buscador" aria-label="Buscar productos y servicios">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sb-txt" aria-hidden="true"><span class="sb-pre">Busca </span><b class="sb-word">arroz</b><i class="sb-caret"></i></span>
-  </button>
-  <button type="button" class="cart-btn" id="abrirPedido" aria-controls="pedido" aria-expanded="false" aria-label="Mi pedido">
-    <svg class="cart-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.2"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17.5" cy="20" r="1.5"/></svg><span>Mi pedido</span><span class="badge" id="badge" aria-live="polite">0</span>
-  </button>
-  <button type="button" class="opt-btn" id="abrirOpciones" aria-expanded="false" aria-controls="opciones" aria-label="Opciones">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
-  </button>
-  <div class="opts" id="opciones" hidden>
-    <p class="opts-t">Opciones</p>
-    <ul class="opts-list" id="optsList"></ul>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#inicio"><img id="logoImg" src="img/logo-jlv-wide.webp" width="82" height="40" alt="Comercializadora JLV, inicio"></a>
+    <nav class="main-nav" aria-label="Secciones">
+      <a href="#catalogo">Productos</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#despacho">¿Cuándo llega?</a>
+      <a href="#empresa">Empresa</a>
+      <a href="#propuesta" class="nav-demo">Demo Instagram</a>
+    </nav>
+    <button type="button" class="search-field" id="abrirBuscador" aria-haspopup="dialog" aria-controls="buscador" aria-label="Buscar productos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sf-txt" aria-hidden="true">Buscar productos</span>
+    </button>
+    <button type="button" class="cart-btn" id="abrirPedido" aria-controls="pedido" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.2"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17.5" cy="20" r="1.5"/></svg><span class="cart-lbl">Pedido</span><span class="badge" id="badge">0</span>
+    </button>
+    <button type="button" class="menu-btn" id="abrirOpciones" aria-expanded="false" aria-controls="opciones" aria-label="Menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+    </button>
   </div>
+  <nav class="opts" id="opciones" aria-label="Menú" hidden><ul id="optsList"></ul></nav>
 </header>
-<nav class="ticker menu-bar" aria-label="Secciones de la página"><ul class="tk-list"><li><a href="#empresa">Empresa</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#despacho">¿Cuándo llega?</a></li><li><a href="#automatizacion">Pedir por WhatsApp</a></li><li><a href="#redes">Instagram</a></li><li><a href="#portal">Mi cuenta</a></li><li><a href="#aliados">Hazte aliado</a></li></ul></nav>
 
 <main id="inicio">
-  <section class="hero">
-    <div class="hero-media">
-      <div class="slides" id="heroSlides"><div class="slides-track"><img src="https://images.unsplash.com/photo-1785332976732-df01aa7b2fc2?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1785332976732-df01aa7b2fc2?auto=format&amp;fit=crop&amp;w=800&amp;h=686&amp;q=72 800w, https://images.unsplash.com/photo-1785332976732-df01aa7b2fc2?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72 1400w, https://images.unsplash.com/photo-1785332976732-df01aa7b2fc2?auto=format&amp;fit=crop&amp;w=2200&amp;h=1886&amp;q=72 2200w" sizes="(max-width: 860px) 100vw, 46vw" width="1400" height="1200" alt="Almacén con estanterías llenas de productos envasados" decoding="async"><img class="" src="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;w=800&amp;h=686&amp;q=72 800w, https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72 1400w, https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&amp;fit=crop&amp;w=2200&amp;h=1886&amp;q=72 2200w" sizes="(max-width: 860px) 100vw, 46vw" width="1400" height="1200" alt="Pasillo de un gran almacén con estanterías altas de mercancía" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=800&amp;h=686&amp;q=72 800w, https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72 1400w, https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=2200&amp;h=1886&amp;q=72 2200w" sizes="(max-width: 860px) 100vw, 46vw" width="1400" height="1200" alt="Pilas de sacos de harina en un almacén" loading="lazy" decoding="async"><img class="" src="https://images.unsplash.com/photo-1709804945989-c8be542e04db?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1709804945989-c8be542e04db?auto=format&amp;fit=crop&amp;w=800&amp;h=686&amp;q=72 800w, https://images.unsplash.com/photo-1709804945989-c8be542e04db?auto=format&amp;fit=crop&amp;w=1400&amp;h=1200&amp;q=72 1400w, https://images.unsplash.com/photo-1709804945989-c8be542e04db?auto=format&amp;fit=crop&amp;w=2200&amp;h=1886&amp;q=72 2200w" sizes="(max-width: 860px) 100vw, 46vw" width="1400" height="1200" alt="Estanterías de almacén con cajas de mercancía" loading="lazy" decoding="async"></div></div>
-      <p class="slide-cap">Fotos de muestra</p>
-      <div class="hero-live" aria-hidden="true">
-        <p class="hl-h"><i></i>Pedidos de hoy · en vivo</p>
-        <ul id="heroFeed"></ul>
-        <p class="hl-f">Simulación con datos de muestra</p>
-      </div>
-    </div>
-    <div class="hero-text">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero-main">
       <p class="eyebrow" data-t="zona">Carúpano · Estado Sucre</p>
-      <h1 id="titulo"><span class="pre">Comercializadora</span> JLV</h1>
-      <p class="lead"><span data-t="lema">Surtimos tu negocio con las marcas que más rotan.</span> <em>Pides en un minuto, desde el teléfono.</em></p>
-      <div class="cta">
-        <a class="btn primary" href="#catalogo">Ver catálogo y precios</a>
-        <a class="btn ghost" href="#aliados">Quiero ser cliente</a>
-      </div>
-      <ul class="facts">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><b id="nProductos">24</b><span>productos en catálogo</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5 12.5 20a1.8 1.8 0 0 1-2.5 0L4 14V4h10l6 6a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg><b id="nMarcas">8</b><span>marcas líderes</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><b data-t="nZonas">6</b><span>zonas de despacho</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.4c-.6-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.4 1.4 5.4 4 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.8-1.4M12 6.4v1.7M12 15.9v1.7"/></svg><b>$ y Bs</b><span>tasa BCV del día</span></li>
-      </ul>
+      <h1 id="titulo">Distribución mayorista desde Carúpano</h1>
+      <p class="hero-line" data-t="linea">Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios.</p>
+      <form class="zone-form" id="consulta">
+        <label for="heroZona">¿Dónde está tu negocio?</label>
+        <div class="zf-row">
+          <select id="heroZona"></select>
+          <button class="btn primary" type="submit">Consultar despacho</button>
+        </div>
+      </form>
+      <div class="zone-out" id="heroRes" aria-live="polite"></div>
+      <a class="btn secondary" href="#catalogo">Ver productos y precios</a>
     </div>
-  </section>
-
-  <section class="brands" aria-labelledby="t-marcas">
-    <h2 id="t-marcas" class="visually-hidden">Marcas</h2>
-    <p class="brands-lead">Marcas que distribuimos</p>
-    <ul class="brand-list" id="marcas"></ul>
-    <p class="brands-note">Espacio para el logo oficial de cada marca, con los archivos y el permiso que entregue la empresa.</p>
-  </section>
-
-  <section class="company" id="empresa" aria-labelledby="t-emp">
-    <div class="co-text">
-      <p class="eyebrow">La empresa</p>
-      <h2 id="t-emp">Abastecemos el Oriente <em>todos los días.</em></h2>
-      <p class="co-lead" data-t="sobre">Distribuidora mayorista de víveres, bebidas, lácteos y limpieza para bodegas, abastos, supermercados y panaderías del Estado Sucre.</p>
-      <ul class="pillars">
-        <li><b>Inventario amplio</b><span>Las marcas que más rotan, siempre disponibles por bulto.</span></li>
-        <li><b>Despacho por rutas</b><span>Cada zona tiene sus días fijos; el cliente sabe cuándo llega.</span></li>
-        <li><b>Vendedor por zona</b><span>Atención directa por WhatsApp de quien conoce su negocio.</span></li>
-        <li><b>Precios claros</b><span>En $ y en Bs con la tasa del BCV del día.</span></li>
-      </ul>
-    </div>
-    <div class="co-mosaic">
-      <figure class="m1"><img src="https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=720&amp;h=860&amp;q=72" srcset="https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=720&amp;h=860&amp;q=72 720w, https://images.unsplash.com/photo-1785900976288-31f0f42a7364?auto=format&amp;fit=crop&amp;w=1440&amp;h=1720&amp;q=72 1440w" sizes="(max-width: 720px) 100vw, 40vw" width="720" height="860" alt="Sacos de harina apilados en el almacén" loading="lazy" decoding="async"></figure>
-      <figure class="m2"><img id="mosTruck" src="img/camion-jlv-1000.webp" srcset="img/camion-jlv-1000.webp 1000w, img/camion-jlv-2000.webp 2000w" sizes="(max-width: 720px) 100vw, 560px" width="1000" height="667" alt="Camión de reparto de la empresa descargando mercancía frente a un comercio (imagen de muestra hecha con IA)" loading="lazy" decoding="async"></figure>
-      <figure class="m3"><img src="https://images.unsplash.com/photo-1672552226380-486fe900b322?auto=format&amp;fit=crop&amp;w=720&amp;h=460&amp;q=72" srcset="https://images.unsplash.com/photo-1672552226380-486fe900b322?auto=format&amp;fit=crop&amp;w=720&amp;h=460&amp;q=72 720w, https://images.unsplash.com/photo-1672552226380-486fe900b322?auto=format&amp;fit=crop&amp;w=1440&amp;h=920&amp;q=72 1440w" sizes="(max-width: 720px) 100vw, 40vw" width="720" height="460" alt="Almacén con cajas de mercancía en paletas" loading="lazy" decoding="async"></figure>
-      <p class="small mos-cap">Fotos de muestra: en la versión real van las fotos de su almacén, su flota y sus clientes.</p>
-    </div>
-  </section>
-
-  <section class="segs" aria-labelledby="t-segs">
-    <div class="sec-head"><p class="eyebrow">A quién servimos</p><h2 id="t-segs">Un catálogo para <em>cada tipo de negocio.</em></h2></div>
-    <ul class="seg-grid" tabindex="0" aria-label="Tipos de cliente"><li><img src="https://images.unsplash.com/photo-1759774289306-36f0cdb59bc1?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72" srcset="https://images.unsplash.com/photo-1759774289306-36f0cdb59bc1?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=72 480w, https://images.unsplash.com/photo-1759774289306-36f0cdb59bc1?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72 640w, https://images.unsplash.com/photo-1759774289306-36f0cdb59bc1?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=72 960w" sizes="(max-width: 720px) 78vw, 20vw" width="640" height="480" alt="Bodega de barrio con productos detrás de la reja" loading="lazy" decoding="async"><div><b>Bodegas y abastos</b><span>Pedido mínimo bajo y despacho en su ruta semanal.</span></div></li><li><img src="https://images.unsplash.com/photo-1670684684445-a4504dca0bbc?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72" srcset="https://images.unsplash.com/photo-1670684684445-a4504dca0bbc?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=72 480w, https://images.unsplash.com/photo-1670684684445-a4504dca0bbc?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72 640w, https://images.unsplash.com/photo-1670684684445-a4504dca0bbc?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=72 960w" sizes="(max-width: 720px) 78vw, 20vw" width="640" height="480" alt="Pasillo de supermercado con estanterías surtidas" loading="lazy" decoding="async"><div><b>Supermercados</b><span>Volumen, surtido completo y factura para su sistema.</span></div></li><li><img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72" srcset="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=72 480w, https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72 640w, https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=72 960w" sizes="(max-width: 720px) 78vw, 20vw" width="640" height="480" alt="Vitrina de panadería con panes y dulces" loading="lazy" decoding="async"><div><b>Panaderías</b><span>Harinas, azúcar, grasas y lácteos en presentaciones grandes.</span></div></li><li><img src="https://images.unsplash.com/photo-1783943432141-0ecea1ed213b?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72" srcset="https://images.unsplash.com/photo-1783943432141-0ecea1ed213b?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=72 480w, https://images.unsplash.com/photo-1783943432141-0ecea1ed213b?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72 640w, https://images.unsplash.com/photo-1783943432141-0ecea1ed213b?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=72 960w" sizes="(max-width: 720px) 78vw, 20vw" width="640" height="480" alt="Cocineros preparando comida en una cocina profesional" loading="lazy" decoding="async"><div><b>Restaurantes y comida</b><span>Aceites, granos, salsas y enlatados con despacho fijo.</span></div></li><li><img src="https://images.unsplash.com/photo-1788230548191-9e1ba2942569?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72" srcset="https://images.unsplash.com/photo-1788230548191-9e1ba2942569?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=72 480w, https://images.unsplash.com/photo-1788230548191-9e1ba2942569?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=72 640w, https://images.unsplash.com/photo-1788230548191-9e1ba2942569?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=72 960w" sizes="(max-width: 720px) 78vw, 20vw" width="640" height="480" alt="Línea de servicio de un comedor" loading="lazy" decoding="async"><div><b>Comedores e instituciones</b><span>Colegios, empresas y comedores con pedidos programados.</span></div></li></ul>
+    <aside class="hero-side" aria-labelledby="t-semana">
+      <div class="hs-head"><h2 id="t-semana">Despachos de esta semana</h2><span class="tag">Horario de muestra</span></div>
+      <table class="week-table">
+        <thead><tr><th scope="col">Zona</th><th scope="col">Días de despacho</th></tr></thead>
+        <tbody id="semana"></tbody>
+      </table>
+      <a class="more" href="#despacho">Ver todas las zonas y el mapa</a>
+    </aside>
   </section>
 
   <section class="catalog" id="catalogo" aria-labelledby="t-catalogo">
     <div class="sec-head">
-      <p class="eyebrow">Catálogo mayorista</p>
-      <h2 id="t-catalogo">Elige por bulto. <em>Te llega ordenado.</em></h2>
+      <h2 id="t-catalogo">Productos y precios</h2>
       <p class="rate" id="tasa" aria-live="polite">Cargando tasa BCV…</p>
     </div>
+
+    <article class="promo" id="promo" aria-labelledby="t-promo">
+      <img src="img/p/aceite.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+      <div class="promo-txt">
+        <span class="tag">Promoción de muestra</span>
+        <h3 id="t-promo">Aceite vegetal</h3>
+        <p class="pres">Caja de 12 × 1 L</p>
+        <p class="promo-price"><b id="promoPrecio">$24,90</b> <s id="promoAntes">$26,40</s></p>
+      </div>
+      <div class="promo-act">
+        <button type="button" class="btn primary" data-ver="p0">Ver producto</button>
+        <a class="link" href="#propuesta">Ver cómo llega desde Instagram</a>
+      </div>
+    </article>
+
     <div class="tools">
-      <label class="search"><span class="visually-hidden">Buscar producto</span>
-        <input type="search" id="buscar" placeholder="Buscar: arroz, aceite, atún…" autocomplete="off">
+      <label class="search"><span class="visually-hidden">Buscar productos</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar productos" autocomplete="off">
       </label>
       <div class="cats" id="categorias" role="group" aria-label="Categorías"></div>
     </div>
-    <ul class="grid" id="productos" aria-live="polite"></ul>
-    <p class="empty" id="vacio" hidden>No hay productos con esa búsqueda.</p>
+    <p class="count" id="conteo" aria-live="polite"></p>
+    <ul class="grid" id="productos"></ul>
+    <div class="empty-state" id="vacio" hidden>
+      <p><b>No encontramos <span id="vacioQ"></span>.</b></p>
+      <p>Prueba con otra palabra, como «arroz» o «aceite», o revisa todas las categorías.</p>
+      <button type="button" class="btn secondary" id="verTodos">Ver todos los productos</button>
+    </div>
+  </section>
+
+  <section class="order-how" id="como-pedir" aria-labelledby="t-pedir">
+    <div class="sec-head">
+      <h2 id="t-pedir">Cómo pedir</h2>
+      <p>Arma tu pedido en la web y envíalo por WhatsApp. Tú decides cuándo enviarlo.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Agrega cajas y bultos</b><span>Desde los productos, con la cantidad que necesitas.</span></li>
+      <li><b>Revisa zona y mínimo</b><span>Pedido mínimo de muestra: <span id="minimoPaso">$100</span>.</span></li>
+      <li><b>Prepara el mensaje de WhatsApp</b><span>Se abre WhatsApp con tu pedido escrito. Tú lo envías.</span></li>
+    </ol>
+    <button type="button" class="btn primary" id="verPedido">Ver mi pedido</button>
+
+    <section class="sim" id="automatizacion" aria-labelledby="t-auto">
+      <div class="sim-head">
+        <span class="tag tag-sim">Simulación para la propuesta</span>
+        <h3 id="t-auto">Lo que pasaría después, con la automatización</h3>
+        <p>Un comerciante escribe por WhatsApp. Un asistente responde con el precio del día, arma el pedido y avisa al equipo. Todo lo que ves aquí es de muestra.</p>
+        <button type="button" class="btn secondary sm" id="simReplay">Ver de nuevo</button>
+      </div>
+      <ol class="stage">
+        <li class="screen phone wa">
+          <p class="step-n"><b>1</b> El cliente escribe por WhatsApp</p>
+          <div class="device">
+            <div class="wa-top"><img class="wa-av" id="waAv" src="img/logo-jlv.webp" alt="" width="36" height="36"><div><b data-t="nombreCorto">Comercializadora JLV</b><span id="waState">en línea</span></div></div>
+            <div class="wa-body" id="waBody" tabindex="0" role="log" aria-label="Conversación de WhatsApp simulada"></div>
+            <div class="wa-input"><span>Mensaje</span><i aria-hidden="true"></i></div>
+          </div>
+        </li>
+        <li class="screen tg">
+          <p class="step-n"><b>2</b> El equipo recibe el aviso</p>
+          <div class="device dark">
+            <div class="tg-top"><span class="tg-ic" aria-hidden="true">✈</span><div><b>Ventas y almacén</b><span>Grupo interno · Telegram</span></div></div>
+            <div class="tg-body" id="tgBody" tabindex="0" role="log" aria-label="Avisos internos simulados"><p class="tg-empty">Aquí llegarían los pedidos nuevos.</p></div>
+          </div>
+        </li>
+        <li class="screen panel">
+          <p class="step-n"><b>3</b> La gerencia lo ve</p>
+          <div class="device light">
+            <div class="pn-top"><b>Panel de hoy</b><span id="pnFecha"></span></div>
+            <div class="kpis">
+              <div><span>Pedidos</span><b id="kPed">17</b></div>
+              <div><span>Vendido</span><b id="kVen">$2.940</b></div>
+              <div><span>Respuesta</span><b id="kRes">1 min</b></div>
+              <div><span>Bodegas nuevas</span><b id="kNew">3</b></div>
+            </div>
+            <p class="pn-sub">Pedidos por zona</p>
+            <ul class="bars" id="pnBars"></ul>
+            <p class="pn-sub">Último pedido</p>
+            <p class="pn-last" id="pnLast">—</p>
+          </div>
+        </li>
+      </ol>
+    </section>
   </section>
 
   <section class="ship" id="despacho" aria-labelledby="t-despacho">
     <div class="sec-head">
-      <p class="eyebrow">Despacho</p>
-      <h2 id="t-despacho">Sabes cuándo llega <em>antes de pedir.</em></h2>
-      <p class="sec-lead">Un calendario de despacho por pueblo, público y siempre al día: el comerciante sabe qué día pasa el camión y hasta qué hora puede pedir. Menos llamadas preguntando «¿cuándo llega?» y más pedidos a tiempo.</p>
+      <h2 id="t-despacho">¿Cuándo llega?</h2>
+      <p>Elige tu zona y te decimos qué día pasa el camión y hasta qué hora puedes pedir.</p>
     </div>
-    <ol class="how">
-      <li><b>Elige tu pueblo</b><span>En la lista, en el mapa o en el buscador de arriba.</span></li>
-      <li><b>Mira tu día de despacho</b><span>El día que pasa el camión y la hora de cierre de pedidos.</span></li>
-      <li><b>Pide antes del cierre</b><span>Tu pedido sale en ese despacho. El día antes te avisamos por WhatsApp.</span></li>
-    </ol>
-    <div class="cov">
-      <figure class="cov-map">
+    <div class="ship-grid">
+      <div class="eta" id="eta">
+        <label for="etaZona">Tu zona</label>
+        <select id="etaZona"></select>
+        <div class="eta-out" aria-live="polite">
+          <p class="eta-when" id="etaCuando"></p>
+          <p class="eta-cut" id="etaCierre"></p>
+          <dl class="eta-facts">
+            <div><dt>Días de despacho</dt><dd id="etaDias"></dd></div>
+            <div><dt>Municipio</dt><dd id="etaMun"></dd></div>
+          </dl>
+          <p class="eta-src" id="etaFuente"></p>
+        </div>
+      </div>
+      <div class="zones-wrap">
+        <h3>Todas las zonas</h3>
+        <ul class="zones" id="zonas" aria-label="Zonas de despacho"></ul>
+      </div>
+    </div>
+    <figure class="cov-map">
       <svg viewBox="0 0 885 390" role="img" aria-labelledby="mapT mapD" id="mapa">
         <title id="mapT">Mapa del Oriente de Venezuela con la cobertura de despacho</title>
         <desc id="mapD">Estado Sucre y Nueva Esparta divididos en sus municipios, coloreados según su población, junto a la Isla de Margarita y los estados vecinos. Cada punto es una población donde la empresa despacha o puede despachar.</desc>
@@ -162,170 +220,61 @@
         <g class="towns"></g>
         <g class="scale" transform="translate(670 368)"><rect width="67.4" height="5" class="sb1"/><rect x="67.4" width="67.4" height="5" class="sb2"/><text x="0" y="-6">0</text><text x="67.4" y="-6" text-anchor="middle">25</text><text x="134.7" y="-6" text-anchor="middle">50 km</text></g><g class="north" transform="translate(855 340)"><path d="M0 -14 L7 8 L0 3 L-7 8Z"/><text y="22" text-anchor="middle">N</text></g>
       </svg>
-        <figcaption class="map-legend">
-          <button type="button" class="map-pause" id="mapaPausa" aria-pressed="false">Pausar animación</button>
-          <span><i class="lg base"></i>Almacén o sede</span>
-          <span><i class="lg ok"></i>Presencia confirmada</span>
-          <span><i class="lg tbc"></i>Por confirmar con la empresa</span>
-          <span class="lg-pop"><span>Habitantes por municipio</span><span class="rl">11 mil</span><i class="ramp"></i><span class="rl">445 mil</span></span>
-        </figcaption>
-      </figure>
-      <div class="eta" id="eta">
-        <label class="eta-lbl" for="etaZona">¿Dónde está tu negocio?</label>
-        <select id="etaZona"></select>
-        <div class="eta-out" aria-live="polite">
-          <p class="eta-when" id="etaCuando"></p>
-          <p class="eta-cut" id="etaCierre"></p>
-          <dl class="eta-facts">
-            <div><dt>Municipio</dt><dd id="etaMun"></dd></div>
-            <div><dt>Habitantes</dt><dd id="etaHab"></dd></div>
-            <div><dt>Despacho</dt><dd id="etaDias"></dd></div>
-          </dl>
-          <p class="eta-src" id="etaFuente"></p>
-        </div>
-      </div>
-    </div>
-    <figure class="flota">
-      <img id="flotaImg" src="img/camion-jlv-1000.webp" srcset="img/camion-jlv-1000.webp 1000w, img/camion-jlv-2000.webp 2000w" sizes="(max-width: 1300px) 100vw, 1260px" width="2000" height="1333" alt="Camión de reparto con el logo de la empresa descargando mercancía frente a un comercio" loading="lazy" decoding="async">
-      <figcaption><b>Del almacén a tu negocio.</b> <span>Imagen de muestra hecha con IA.</span></figcaption>
+      <figcaption class="map-legend">
+        <span><i class="lg base"></i>Almacén o sede</span>
+        <span><i class="lg ok"></i>Presencia confirmada</span>
+        <span><i class="lg tbc"></i>Por confirmar con la empresa</span>
+        <button type="button" class="map-pause" id="mapaPausa" aria-pressed="false">Pausar animación</button>
+      </figcaption>
     </figure>
-    <ul class="zones" id="zonas" aria-label="Zonas de despacho"></ul>
-    <div class="reach">
-      <p class="reach-big"><b id="habOk"></b> personas viven en los municipios donde la empresa ya tiene presencia confirmada.</p>
-      <p class="reach-sm">Con las zonas por confirmar, la red llega a <b id="habTot"></b>. Población: proyección del INE para 2019, basada en el censo 2011; no descuenta la emigración. Días y horas de despacho: de muestra hasta el diagnóstico.</p>
-    </div>
-    <div class="ship-notes">
-      <p><b>Pedido mínimo:</b> <span id="minimoTxt">$100</span> por despacho.</p>
-      <p><b>Pagos:</b> pago móvil, transferencia, Zelle o efectivo en $ y Bs.</p>
-      <p><b>Horario de pedidos:</b> lunes a viernes de 7:00 a 17:00; sábados hasta las 12:00.</p>
-    </div>
+    <ul class="ship-notes">
+      <li><b>Pedido mínimo:</b> <span id="minimoTxt">$100</span> por despacho (muestra).</li>
+      <li><b>Pagos:</b> pago móvil, transferencia, Zelle o efectivo (por confirmar).</li>
+      <li><b>Horario de pedidos:</b> lunes a viernes de 7:00 a 17:00; sábados hasta las 12:00 (muestra).</li>
+    </ul>
   </section>
 
-  <section class="auto" id="automatizacion" aria-labelledby="t-auto">
+  <section class="company" id="empresa" aria-labelledby="t-emp">
+    <div class="co-main">
+      <h2 id="t-emp">Sobre <span data-t="nombre">Comercializadora JLV</span></h2>
+      <p class="co-lead" data-t="sobre"></p>
+      <h3>A quién atendemos</h3>
+      <ul class="inline-list"><li>Bodegas y abastos</li><li>Supermercados</li><li>Panaderías</li><li>Restaurantes</li><li>Comedores</li></ul>
+    </div>
+    <dl class="co-facts" id="coDatos"></dl>
+  </section>
+
+  <section class="pitch" id="propuesta" aria-labelledby="t-pitch">
     <div class="sec-head">
-      <p class="eyebrow">Automatización en vivo</p>
-      <h2 id="t-auto">Así entra un pedido. <em>Sin que nadie lo copie a mano.</em></h2>
-      <p class="sec-lead">Un bodeguero escribe por WhatsApp a cualquier hora. El asistente le responde con el precio del día, arma el pedido y avisa al equipo. La gerencia lo ve al momento.</p>
-      <div class="sim-tools"><button type="button" class="btn primary sm" id="simReplay">Ver de nuevo</button><span class="small">Simulación con datos de muestra</span></div>
+      <span class="tag tag-sim">Para la presentación · no es una función activa</span>
+      <h2 id="t-pitch">Demo: de una promoción en Instagram a un pedido</h2>
+      <p>Un solo ejemplo con datos de muestra. La respuesta automática y el registro son simulaciones; no hay cuentas conectadas.</p>
     </div>
-    <ol class="stage">
-      <li class="screen phone wa">
-        <p class="step-n"><b>1</b> El cliente pide por WhatsApp</p>
-        <div class="device">
-          <div class="wa-top"><img class="wa-av" id="waAv" src="img/logo-jlv.webp" alt="" width="36" height="36"><div><b data-t="nombreCorto">Comercializadora JLV</b><span id="waState">en línea</span></div></div>
-          <div class="wa-body" id="waBody" tabindex="0" role="log" aria-label="Conversación de WhatsApp de muestra"></div>
-          <div class="wa-input"><span>Mensaje</span><i aria-hidden="true"></i></div>
-        </div>
-      </li>
-      <li class="screen tg">
-        <p class="step-n"><b>2</b> El equipo recibe el aviso</p>
-        <div class="device dark">
-          <div class="tg-top"><span class="tg-ic" aria-hidden="true">✈</span><div><b>Ventas y almacén</b><span>Grupo interno · Telegram</span></div></div>
-          <div class="tg-body" id="tgBody" tabindex="0" role="log" aria-label="Avisos internos de muestra"><p class="tg-empty">Aquí llegan los pedidos nuevos.</p></div>
-        </div>
-      </li>
-      <li class="screen panel">
-        <p class="step-n"><b>3</b> La gerencia lo ve al momento</p>
-        <div class="device light">
-          <div class="pn-top"><b>Panel de hoy</b><span id="pnFecha"></span></div>
-          <div class="kpis">
-            <div><span>Pedidos</span><b id="kPed">17</b></div>
-            <div><span>Vendido</span><b id="kVen">$2.940</b></div>
-            <div><span>Respuesta</span><b id="kRes">1 min</b></div>
-            <div><span>Bodegas nuevas</span><b id="kNew">3</b></div>
-          </div>
-          <p class="pn-sub">Pedidos por zona</p>
-          <ul class="bars" id="pnBars"></ul>
-          <p class="pn-sub">Último pedido</p>
-          <p class="pn-last" id="pnLast">—</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="portal" id="portal" aria-labelledby="t-portal">
-    <div class="po-text">
-      <p class="eyebrow">Portal de clientes</p>
-      <h2 id="t-portal">Cada cliente con su cuenta. <em>Sin llamar para preguntar.</em></h2>
-      <p>El dueño de la bodega entra con su número de WhatsApp y ve sus pedidos, sus facturas y cuándo llega el camión. Repite el pedido de la semana pasada con un toque.</p>
-      <ul class="ticks"><li>Estado de cuenta y facturas</li><li>Repetir el último pedido</li><li>Seguimiento del despacho</li><li>Ofertas para su zona</li></ul>
-    </div>
-    <div class="po-app" aria-label="Vista de muestra del portal de clientes" role="img">
-      <div class="po-head"><b>Bodega La Esquina</b><span>Cliente aliado · Carúpano · muestra</span></div>
-      <div class="po-kpi"><div><span>Saldo pendiente</span><b>$86,40</b></div><div><span>Próximo despacho</span><b>Mañana</b></div></div>
-      <p class="po-sub">Pedidos recientes</p>
-      <ul class="po-list">
-        <li><span>Pedido 0173<small>5 bultos arroz · 2 cajas aceite</small></span><em class="ok">En ruta</em></li>
-        <li><span>Pedido 0151<small>3 cajas leche · 2 bultos pasta</small></span><em>Entregado</em></li>
-        <li><span>Pedido 0139<small>4 paquetes agua · 1 caja limpiador</small></span><em>Entregado</em></li>
-      </ul>
-      <div class="po-btn">Repetir último pedido</div>
-    </div>
-  </section>
-
-  <section class="ig" id="redes" aria-labelledby="t-redes">
-    <div class="sec-head">
-      <p class="eyebrow">Redes que venden</p>
-      <h2 id="t-redes">Te escriben por Instagram. <em>El catálogo les llega solo.</em></h2>
-      <p class="sec-lead">Cada Reel termina con una llamada clara. Quien comenta recibe por mensaje directo la lista del día y el enlace para pedir, aunque sean las 11 de la noche.</p>
-      <div class="sim-tools"><button type="button" class="btn primary sm" id="igReplay">Ver de nuevo</button><span class="small">Simulación con datos de muestra</span></div>
-    </div>
-    <ol class="how">
-      <li><b>Comentan o escriben</b><span>Alguien comenta «PRECIO» en un Reel o manda un mensaje directo.</span></li>
-      <li><b>Les llega la lista al instante</b><span>Recibe por mensaje la lista del día y el enlace para pedir, a cualquier hora.</span></li>
-      <li><b>El pedido entra solo</b><span>Llega al mismo sistema que WhatsApp y avisa al equipo de ventas.</span></li>
-    </ol>
-    <div class="ig-grid">
+    <div class="ig-grid" id="redes">
       <div class="device ig-phone">
-        <div class="ig-top"><img id="igAv" src="img/logo-jlv.webp" alt="" width="32" height="32"><b id="igUser">comercializadorajlv</b></div>
-        <div class="ig-post" role="img" aria-label="Publicación de muestra: llegó mercancía">
-          <span class="ig-tag">Reel · muestra</span>
-          <b>Llegó<br>mercancía</b>
-          <span class="ig-cta">Comenta <em>PRECIO</em> y te enviamos la lista</span>
+        <div class="ig-top"><img id="igAv" src="img/logo-jlv.webp" alt="" width="32" height="32"><b id="igUser">comercializadorajlv</b><span class="tag tag-sim">Simulación</span></div>
+        <div class="ig-post" role="img" aria-label="Publicación de muestra: promoción de aceite vegetal">
+          <span class="ig-tag">Promoción de muestra</span>
+          <b>Aceite vegetal<br>caja de 12</b>
+          <span class="ig-cta">Comenta <em>PRECIO</em> y te enviamos el enlace</span>
         </div>
         <div class="ig-com" id="igCom"></div>
         <div class="ig-dm" id="igDm" hidden></div>
       </div>
-      <div class="ig-side">
-        <h3>Una semana de contenido</h3>
-        <ol class="week">
-          <li><b>Lun</b><span>Reel: «Llegó mercancía»</span></li>
-          <li><b>Mar</b><span>Oferta por bulto de la semana</span></li>
-          <li><b>Mié</b><span>Estado: el camión en ruta</span></li>
-          <li><b>Jue</b><span>Consejo para bodegueros</span></li>
-          <li><b>Vie</b><span>Cliente aliado del mes</span></li>
-          <li><b>Sáb</b><span>Recordatorio: pedidos hasta las 12</span></li>
-        </ol>
-        <h3>Respuestas automáticas</h3>
-        <ul class="chips">
-          <li>¿Despachan a mi zona?</li><li>¿Cuál es el pedido mínimo?</li><li>¿Aceptan pago móvil?</li><li>¿Cómo me hago aliado?</li><li>Horario de pedidos</li>
-        </ul>
-        <h3>Una sola bandeja</h3>
-        <p>Instagram, Facebook y WhatsApp llegan juntos a Meta Business Suite, con etiquetas por zona. Nadie revisa cinco aplicaciones.</p>
-      </div>
+      <ol class="flow">
+        <li><b>1. Promoción en Instagram</b><span>La publicación invita a comentar «PRECIO».</span></li>
+        <li><b>2. Respuesta automática (simulada)</b><span>Quien comenta recibe por mensaje directo el precio y el enlace a la ficha del producto.</span></li>
+        <li><b>3. Ficha del producto</b><span>Abre el aceite vegetal en el catálogo, con su precio de muestra.</span><button type="button" class="btn secondary sm" data-ver="p0">Abrir la ficha</button></li>
+        <li><b>4. Solicitud de pedido</b><span>Agrega cajas y prepara el mensaje de WhatsApp. Nada se envía ni se guarda en esta demo.</span></li>
+        <li class="flow-replay"><button type="button" class="btn secondary sm" id="igReplay">Ver la simulación de nuevo</button></li>
+      </ol>
     </div>
-  </section>
-
-  <section class="incl" aria-labelledby="t-incl">
-    <div class="sec-head">
-      <p class="eyebrow">Lo que se automatiza</p>
-      <h2 id="t-incl">Menos mensajes repetidos. <em>Más pedidos.</em></h2>
-    </div>
-    <ul class="incl-grid">
-      <li><b>Pedidos por WhatsApp a toda hora</b><span>El asistente responde precio, existencia y despacho, y pasa el pedido al vendedor de la zona.</span></li>
-      <li><b>Precios en $ y Bs al día</b><span>El catálogo calcula los bolívares con la tasa del BCV cada mañana.</span></li>
-      <li><b>Avisos internos al instante</b><span>Ventas y almacén reciben cada pedido en su grupo de Telegram, con zona y total.</span></li>
-      <li><b>Instagram y Facebook que responden</b><span>Comentarios y mensajes con respuesta automática y enlace al catálogo.</span></li>
-      <li><b>Recordatorios de cobranza</b><span>Mensajes amables y automáticos a los clientes con facturas por vencer.</span></li>
-      <li><b>Resumen diario para la gerencia</b><span>Pedidos por zona y por vendedor, productos más pedidos y clientes que dejaron de comprar.</span></li>
-    </ul>
   </section>
 
   <section class="join" id="aliados" aria-labelledby="t-aliados">
     <div class="join-text">
-      <p class="eyebrow">Red de aliados</p>
-      <h2 id="t-aliados">¿Tienes una bodega, abasto o panadería? <em>Hazte cliente.</em></h2>
-      <p>Déjanos tus datos y un vendedor te escribe por WhatsApp con la lista de precios y las condiciones para tu zona.</p>
+      <h2 id="t-aliados">¿Quieres ser cliente?</h2>
+      <p>Déjanos tus datos y se prepara un mensaje de WhatsApp para ventas con tu zona y tu tipo de negocio. Tú lo envías.</p>
     </div>
     <form class="join-form" id="formAliado" novalidate>
       <label>Tu nombre<input type="text" name="nombre" required autocomplete="name"></label>
@@ -334,59 +283,55 @@
         <select name="tipo"><option>Bodega</option><option>Abasto</option><option>Supermercado</option><option>Panadería</option><option>Restaurante</option><option>Otro</option></select>
       </label>
       <label>Zona<select name="zona" id="zonaAliado"></select></label>
-      <button class="btn primary" type="submit">Enviar por WhatsApp</button>
+      <button class="btn primary" type="submit">Preparar mensaje de WhatsApp</button>
       <p class="form-msg" id="msgAliado" role="status"></p>
     </form>
-  </section>
-  <section class="next" aria-labelledby="t-next">
-    <p class="eyebrow">Siguiente paso</p>
-    <h2 id="t-next">¿Lo ponemos a funcionar <em>con sus productos reales?</em></h2>
-    <p>Un piloto de 30 días en una zona, con su lista de precios y su número de WhatsApp. Se empieza con un diagnóstico de 30 minutos por videollamada, sin costo.</p>
-    <div class="cta"><a class="btn primary" id="ctaMail" href="mailto:robertojtm2015@gmail.com?subject=Diagn%C3%B3stico%20%E2%80%94%20catalogo%20y%20WhatsApp">Agendar el diagnóstico</a><a class="btn ghost" href="#catalogo">Probar el catálogo</a></div>
-    <p class="small">Propuesta de Roberto J. · RJ Studio · robertojtm2015@gmail.com</p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="ft-grid">
-    <div><img class="ft-logo" id="ftLogo" src="img/logo-jlv-wide.webp" width="120" height="58" alt=""><p><b data-t="nombre">Comercializadora JLV</b><br><span data-t="zona">Carúpano · Estado Sucre</span></p><p class="small" data-t="rif"></p></div>
-    <div><b>Empresa</b><a href="#empresa">Quiénes somos</a><a href="#despacho">Cobertura</a><a href="#aliados">Hazte aliado</a></div>
-    <div><b>Clientes</b><a href="#catalogo">Catálogo y precios</a><a href="#portal">Portal de clientes</a><a href="#automatizacion">Pedidos por WhatsApp</a></div>
-    <div><b>Horario de pedidos</b><span>Lunes a viernes, 7:00 a 17:00</span><span>Sábados hasta las 12:00</span></div>
+    <div><img class="ft-logo" id="ftLogo" src="img/logo-jlv-wide.webp" width="98" height="48" alt=""><p><b data-t="nombre">Comercializadora JLV</b><br><span data-t="zona">Carúpano · Estado Sucre</span></p><p class="small" data-t="rif"></p></div>
+    <div><b>Comprar</b><a href="#catalogo">Productos y precios</a><a href="#como-pedir">Cómo pedir</a><a href="#despacho">¿Cuándo llega?</a></div>
+    <div><b>Empresa</b><a href="#empresa">Sobre la empresa</a><a href="#aliados">Quiero ser cliente</a><a href="#propuesta">Demo Instagram</a></div>
   </div>
-  <p class="small ft-note">Maqueta de demostración preparada por Roberto J. · RJ Studio. Productos, precios, zonas, horarios, clientes y fotos son de muestra; las marcas pertenecen a sus dueños. Fotos: Unsplash. La tasa se toma del BCV cuando está disponible; si no, se usa una tasa de ejemplo marcada como tal.</p>
+  <p class="small ft-note">Demo preparada por Roberto J. · RJ Studio (robertojtm2015@gmail.com). Productos, precios, promociones, horarios y zonas por confirmar son de muestra; las fotos de productos son ilustraciones de muestra. La tasa se toma del BCV cuando está disponible.</p>
 </footer>
 
 <dialog class="finder" id="buscador" aria-labelledby="t-buscador">
   <div class="fd-head">
-    <h2 id="t-buscador" class="visually-hidden">Buscar productos y servicios</h2>
+    <h2 id="t-buscador" class="visually-hidden">Buscar productos</h2>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-    <input type="search" id="fdQ" placeholder="Busca un producto, un servicio o tu pueblo" autocomplete="off" aria-label="Buscar productos, servicios o pueblos" aria-controls="fdRes">
+    <input type="search" id="fdQ" placeholder="Buscar productos" autocomplete="off" aria-label="Buscar productos, servicios o zonas" aria-controls="fdRes">
     <button type="button" class="x" id="cerrarBuscador" aria-label="Cerrar buscador">×</button>
   </div>
   <div class="fd-body" id="fdRes" aria-live="polite"></div>
 </dialog>
+
 <aside class="drawer" id="pedido" aria-labelledby="t-pedido" hidden>
   <div class="drawer-in">
     <div class="drawer-head">
-      <h2 id="t-pedido">Mi pedido</h2>
+      <h2 id="t-pedido">Tu pedido</h2>
       <button type="button" class="x" id="cerrarPedido" aria-label="Cerrar pedido">×</button>
     </div>
     <ul class="lines" id="lineas"></ul>
-    <p class="empty" id="pedidoVacio">Aún no has agregado productos.</p>
+    <div class="empty-state" id="pedidoVacio">
+      <p><b>Tu pedido está vacío.</b></p>
+      <p>Agrega cajas o bultos desde los productos.</p>
+      <a class="btn secondary" href="#catalogo" id="irProductos">Ver productos</a>
+    </div>
     <div class="min" id="minimo" aria-live="polite"></div>
     <div class="totals" id="totales"></div>
-    <form class="order-form" id="formPedido">
+    <form class="order-form" id="formPedido" hidden>
       <label>Nombre del negocio<input type="text" name="negocio" required autocomplete="organization"></label>
       <label>Zona de despacho<select name="zona" id="zonaPedido"></select></label>
       <label>Forma de pago<select name="pago"><option>Pago móvil</option><option>Transferencia</option><option>Zelle</option><option>Efectivo $</option><option>Efectivo Bs</option></select></label>
-      <button class="btn primary wide" type="submit" id="enviarPedido">Enviar pedido por WhatsApp</button>
-      <p class="small">En esta maqueta WhatsApp te deja elegir a quién mandarlo. En la versión real llega directo al número de ventas.</p>
+      <button class="btn primary wide" type="submit" id="enviarPedido">Preparar mensaje de WhatsApp</button>
+      <p class="small">Se abre WhatsApp con el pedido escrito y tú decides si lo envías. En esta demo no se guarda ni se registra ningún pedido.</p>
     </form>
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-
 <script src="app.js" defer></script>
 <script src="auto.js" defer></script>
 </body>
