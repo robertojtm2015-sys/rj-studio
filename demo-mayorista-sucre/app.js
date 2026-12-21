@@ -140,7 +140,7 @@ function aplicarEmpresa(id) {
   const opts = e.zonas.map(([z]) => `<option>${z}</option>`).join("");
   $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts; $("#etaZona").innerHTML = opts;
   $("#minimoTxt").textContent = usd(e.minimo);
-  document.querySelectorAll(".tk-min").forEach((s) => { s.textContent = `Pedido mínimo ${usd(e.minimo)}`; });
+  document.querySelectorAll(".tk-min").forEach((s) => { s.textContent = `Mínimo $${e.minimo}`; });
   $("#nProductos").textContent = P.length;
   const nm = $("#nMarcas"); if (nm) nm.textContent = e.marcas.length;
   pintarMapa(e);
@@ -397,7 +397,7 @@ async function cargarTasa() {
     estado.tasa = v; estado.tasaReal = true;
     const f = j.fechaActualizacion ? new Date(j.fechaActualizacion).toLocaleDateString("es-VE") : "hoy";
     $("#tasa").textContent = `Tasa BCV del ${f}: ${bs(v)} por $`;
-    document.querySelectorAll(".tk-tasa").forEach((s) => { s.textContent = `Tasa BCV hoy: ${bs(v)}`; });
+    document.querySelectorAll(".tk-tasa").forEach((s) => { s.textContent = `BCV ${bs(v)}`; });
   } catch (_) {
     estado.tasa = TASA_EJEMPLO; estado.tasaReal = false;
     $("#tasa").textContent = `Tasa de ejemplo: ${bs(TASA_EJEMPLO)} por $ (en la versión real se actualiza sola con el BCV)`;
@@ -413,19 +413,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".switch").addEventListener("click", (e) => { const b = e.target.closest("[data-empresa]"); if (b) aplicarEmpresa(b.dataset.empresa); });
   $("#categorias").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; estado.cat = b.dataset.cat; pintarCategorias(); pintarProductos(); });
-  const nav = document.querySelector(".nav"), tk = $("#tkTrack");
+  const nav = document.querySelector(".nav");
   const fijarNav = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
-  const flechas = () => {
-    const over = tk.scrollWidth > tk.clientWidth + 4, fino = matchMedia("(pointer: fine)").matches;
-    document.querySelector(".tk-arr.tk-prev").hidden = !(over && fino && tk.scrollLeft > 4);
-    document.querySelector(".tk-arr.tk-next").hidden = !(over && fino && tk.scrollLeft + tk.clientWidth < tk.scrollWidth - 4);
-  };
-  fijarNav(); flechas();
-  addEventListener("resize", () => { fijarNav(); flechas(); });
-  tk.addEventListener("scroll", flechas, { passive: true });
-  new ResizeObserver(() => { fijarNav(); flechas(); }).observe(tk.firstElementChild);
-  document.querySelector(".tk-arr.tk-prev").addEventListener("click", () => tk.scrollBy({ left: -tk.clientWidth * 0.7 }));
-  document.querySelector(".tk-arr.tk-next").addEventListener("click", () => tk.scrollBy({ left: tk.clientWidth * 0.7 }));
+  fijarNav(); addEventListener("resize", fijarNav);
   const ob = $("#abrirOpciones"), op = $("#opciones");
   $("#optsList").innerHTML = document.querySelector(".tk-list").innerHTML;
   const cerrarOp = (foco) => { op.hidden = true; ob.setAttribute("aria-expanded", "false"); if (foco) ob.focus(); };

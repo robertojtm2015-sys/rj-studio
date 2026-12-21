@@ -476,7 +476,7 @@ body[data-empresa="milano"] .flota img{object-position:55% 62%}
 .tk-list a:hover{background:rgba(255,255,255,.1)}
 .tk-list a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .tk-list svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-body:not([data-empresa="milano"]) [data-solo="milano"]{display:none}
+body:not([data-empresa="milano"]) [data-solo="milano"]{display:none!important}
 .tk-arr{flex:none;width:40px;border:0;background:color-mix(in srgb,var(--ink) 90%,#000);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .tk-arr:hover{background:var(--ink2)}
 @media (max-width:760px){.tk-list a{font-size:14px;padding:9px 12px}.tk-arr{display:none}}
@@ -611,3 +611,33 @@ body[data-empresa="milano"]{--paper:#F6F6F3}
 .how b{display:block;font-size:16.5px;color:var(--ink)}
 .how span{font-size:14.5px;color:var(--muted)}
 @media (max-width:860px){.how{grid-template-columns:1fr;gap:8px}}
+
+/* Accesos rápidos en cuadrícula (estilo de apps de pedidos: ícono arriba, nombre abajo) */
+body[data-empresa="milano"] [data-solo="jlv"]{display:none!important}
+.ticker.quick{display:block;padding:0;background:var(--line);box-shadow:0 8px 20px -16px rgba(10,23,51,.35);border-bottom:1px solid var(--line)}
+.quick .tk-list{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:auto;margin:0;padding:0;gap:1px;background:var(--line)}
+.quick .tk-list li{display:block;background:#fff}
+.quick .tk-list a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;margin:0;padding:12px 6px 11px;border-radius:0;text-align:center;font-size:13px;line-height:1.2;white-space:normal;font-weight:600;color:var(--ink);transition:background .25s var(--ease)}
+.quick .tk-list a:hover{background:var(--paper)}
+.quick .tk-list a:hover svg{background:var(--ink2);stroke:#fff}
+.quick .tk-list svg{width:36px;height:36px;padding:8px;border-radius:11px;transition:background .25s var(--ease),stroke .25s var(--ease)}
+@media (max-width:860px){
+  .ticker.quick{position:static;box-shadow:none}
+  .quick .tk-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .quick .tk-list a{font-size:12px;padding:10px 2px 9px;gap:5px}
+  .quick .tk-list svg{width:32px;height:32px;padding:7px}
+}
+/* Muro de marcas en cuadrícula */
+.brands{display:block;padding:clamp(28px,4vw,44px) clamp(16px,4vw,48px)}
+.brands-lead{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.brand-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.brand-list li{display:grid;place-items:center;min-height:86px;padding:12px;border:0;border-radius:0;background:#fff;font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:17px;color:var(--ink);letter-spacing:0;text-align:center}
+.brand-list li:hover{background:var(--paper)}
+.brands-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:720px){.brand-list{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-list li{min-height:68px;font-size:15.5px}}
+.quick .tk-list a{justify-content:flex-start}
+.brand-list{gap:0;background:#fff}
+.brand-list li{box-shadow:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.brand-list{display:flex;flex-wrap:wrap;gap:1px;background:var(--line)}
+.brand-list li{flex:1 1 160px;border:0;margin:0}
+@media (max-width:720px){.brand-list li{flex:1 1 40%}}
