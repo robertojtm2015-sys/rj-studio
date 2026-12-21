@@ -803,3 +803,9 @@ body.modo-ventas .contact-fab{display:none}
 .rc-dl dt{color:var(--muted)}
 .rc-dl dd{margin:0;font-weight:700;color:var(--navy);text-align:right;overflow-wrap:anywhere}
 .rc-pend{margin:0;font-weight:600;color:#6B4100;background:#FFF4DC;padding:8px 10px;border-radius:6px;width:100%}
+/* Brillo que recorre el logo de izquierda a derecha (igual que en la web de FH) */
+header .logo{position:relative;display:inline-flex}
+header .logo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 47%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.55) 53%,transparent 62%) no-repeat;background-size:250% 100%;background-position:100% 0;-webkit-mask:url(img/logo-jlv-wide.webp) center/100% 100% no-repeat;mask:url(img/logo-jlv-wide.webp) center/100% 100% no-repeat;animation:logoShine 5s cubic-bezier(.45,0,.25,1) 1.2s infinite}
+body[data-empresa="milano"] header .logo::after{-webkit-mask-image:url(img/logo-milano.webp);mask-image:url(img/logo-milano.webp)}
+@keyframes logoShine{0%{background-position:100% 0}38%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){header .logo::after{animation:none;display:none}}
