@@ -142,6 +142,7 @@ function aplicarEmpresa(id) {
   $("#minimoTxt").textContent = usd(e.minimo);
   document.querySelectorAll(".tk-min").forEach((s) => { s.textContent = `Pedido mínimo ${usd(e.minimo)}`; });
   $("#nProductos").textContent = P.length;
+  const nm = $("#nMarcas"); if (nm) nm.textContent = e.marcas.length;
   pintarMapa(e);
   try { const u = new URL(location.href); u.searchParams.set("empresa", estado.empresa); history.replaceState(null, "", u); } catch (_) {}
   pintarPedido();
@@ -156,7 +157,7 @@ function pintarMapa(e) {
   const bases = e.zonas.filter((z) => z[1] === "base" && !PUEBLOS[z[0]].isla).map((z) => z[0]);
   const dist = (a, b) => { const [x1, y1] = xy(PUEBLOS[a].ll), [x2, y2] = xy(PUEBLOS[b].ll); return Math.hypot(x1 - x2, y1 - y2); };
   MAPA.near = (t) => bases.slice().sort((x, y) => dist(t, x) - dist(t, y))[0];
-  MAPA.e = e;
+  MAPA.e = e; MAPA.pos = bases[0]; MAPA.cur = null;
   const ultimas = e.zonas.filter((z) => z[1] !== "base").map(([t, s]) => { const L = rutas(t); return L.length ? `<path class="lk ${s}" data-z="${t}" pathLength="100" d="${L[L.length - 1].d}"/>` : ""; });
   const mar = e.zonas.some((z) => PUEBLOS[z[0]].isla) ? `<path class="lk ok sea-r" pathLength="100" d="${marD()}"/>` : "";
   $("#mapa .links").innerHTML = mar + ultimas.join("");
@@ -209,14 +210,17 @@ function siguiente(c) {
   if (c !== MAPA.cadena) return;
   if (!MAPA.vis || MAPA.pausa || quieto()) { MAPA.esperando = true; return; }
   MAPA.esperando = false;
-  const zs = MAPA.e.zonas.filter((z) => z[1] !== "base");
-  if (!zs.length) return;
-  conducir(zs[MAPA.k++ % zs.length][0], () => setTimeout(() => siguiente(c), 900));
+  const zs = MAPA.e.zonas;
+  if (zs.length < 2) return;
+  let t = zs[MAPA.k++ % zs.length][0];
+  if (t === MAPA.pos) t = zs[MAPA.k++ % zs.length][0];
+  conducir(t, () => setTimeout(() => siguiente(c), 80));
 }
 
 const curva = ([x1, y1], [x2, y2]) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.18; return `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
-function marD() {
-  const [x1, y1] = xy(PUEBLOS["Cumaná"].ll), [x2, y2] = xy(PUEBLOS["Punta de Piedras"].ll), [ax, ay] = xy([-64.36, 10.5]), [bx, by] = xy([-64.30, 10.80]);
+function marD(rev) {
+  let [x1, y1] = xy(PUEBLOS["Cumaná"].ll), [x2, y2] = xy(PUEBLOS["Punta de Piedras"].ll), [ax, ay] = xy([-64.36, 10.5]), [bx, by] = xy([-64.30, 10.80]);
+  if (rev) { [x1, y1, x2, y2, ax, ay, bx, by] = [x2, y2, x1, y1, bx, by, ax, ay]; }
   return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${ax.toFixed(1)} ${ay.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
 }
 /* Tramos: a la isla siempre en ferry Cumaná → Punta de Piedras; en tierra, en camión. */
@@ -231,18 +235,34 @@ function rutas(t) {
   return !b || b === t ? [] : [{ d: curva(xy(PUEBLOS[b].ll), xy(p.ll)) }];
 }
 
+/* Ruta del vehículo desde donde está ahora hasta el próximo pueblo: en tierra va en camión;
+   para cruzar a Margarita (o volver) pasa por Cumaná y toma el ferry hasta Punta de Piedras. */
+function rutaDesde(de, a) {
+  if (!de || de === a) return [];
+  const P1 = PUEBLOS[de], P2 = PUEBLOS[a], L = [];
+  const c = (x, y) => { if (x !== y) L.push({ d: curva(xy(PUEBLOS[x].ll), xy(PUEBLOS[y].ll)) }); };
+  if (!!P1.isla === !!P2.isla) { c(de, a); return L; }
+  if (!P1.isla) { c(de, "Cumaná"); L.push({ d: marD(false), barco: true }); c("Punta de Piedras", a); }
+  else { c(de, "Punta de Piedras"); L.push({ d: marD(true), barco: true }); c("Cumaná", a); }
+  return L;
+}
+
 function conducir(t, fin) {
   const m = $("#mapa"), trips = m.querySelector(".trips"), truck = m.querySelector(".truck"), tk = m.querySelector(".tk");
-  const id = ++viaje, legs = rutas(t);
+  const id = ++viaje, legs = rutaDesde(MAPA.pos, t);
+  /* Si el vehículo quedó a mitad de camino (la persona eligió otro pueblo), sale desde donde está. */
+  if (MAPA.cur && !quieto()) {
+    const ini = legs.length ? legs[0].d.match(/^M([\d.-]+) ([\d.-]+)/).slice(1).map(Number) : xy(PUEBLOS[t].ll);
+    if (Math.hypot(ini[0] - MAPA.cur[0], ini[1] - MAPA.cur[1]) > 4) legs.unshift({ d: curva(MAPA.cur, ini), barco: MAPA.enBarco });
+  }
   m.querySelectorAll(".tw").forEach((g) => g.classList.remove("llega"));
   trips.innerHTML = legs.map((l) => `<path class="trip" pathLength="100" d="${l.d}"/>`).join("");
-  truck.setAttribute("opacity", "0");
-  if (!legs.length || quieto()) { trips.querySelectorAll(".trip").forEach((p) => p.style.strokeDashoffset = 0); pulso(t); if (fin) setTimeout(() => { if (id === viaje) fin(); }, 1200); return; }
+  if (!legs.length || quieto()) { if (quieto()) truck.setAttribute("opacity", "0"); MAPA.pos = t; trips.querySelectorAll(".trip").forEach((p) => p.style.strokeDashoffset = 0); pulso(t); if (fin) setTimeout(() => { if (id === viaje) fin(); }, 1200); return; }
   const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const tramo = (i) => {
     if (id !== viaje) return;
     const trip = trips.children[i], barco = !!legs[i].barco, L = trip.getTotalLength();
-    const dur = Math.min(2600, 800 + L * (barco ? 5.5 : 4.2)), t0 = performance.now();
+    const dur = Math.max(1700, Math.min(3000, 900 + L * (barco ? 6 : 4.6))), t0 = performance.now();
     trip.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: dur, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
     truck.classList.toggle("boat", barco);
     truck.setAttribute("opacity", "1");
@@ -255,12 +275,13 @@ function conducir(t, fin) {
       const salto = barco ? Math.sin(now / 160) * 1.4 : Math.sin(k * Math.PI) * -6;
       if (barco) ang = Math.sin(now / 230) * 4;
       truck.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + salto).toFixed(1)})`);
+      MAPA.cur = [p.x, p.y]; MAPA.enBarco = barco;
       tk.setAttribute("transform", `scale(${izq ? -1 : 1} 1) rotate(${(izq ? -ang : ang).toFixed(1)})`);
       if (k < 1) return requestAnimationFrame(paso);
-      if (i + 1 < legs.length) return setTimeout(() => tramo(i + 1), 250);
+      if (i + 1 < legs.length) return setTimeout(() => tramo(i + 1), 60);
+      MAPA.pos = t;
       pulso(t);
-      truck.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 900, fill: "forwards" });
-      setTimeout(() => { if (id !== viaje) return; truck.setAttribute("opacity", "0"); if (fin) fin(); }, 1400);
+      setTimeout(() => { if (id === viaje && fin) fin(); }, 200);
     };
     requestAnimationFrame(paso);
   };
@@ -412,6 +433,18 @@ document.addEventListener("DOMContentLoaded", () => {
   op.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarOp(false); });
   document.addEventListener("click", (e) => { if (!op.hidden && !op.contains(e.target)) cerrarOp(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !op.hidden) cerrarOp(true); });
+  /* Fotos del encabezado: cambian solas cada 6 s; se pueden pausar. */
+  const sl = [...document.querySelectorAll("#heroSlides img")], sp = $("#slidePausa");
+  let si = 0, sOn = !quieto();
+  const slideTick = () => { if (!sOn || document.hidden) return; sl[si].classList.remove("on"); si = (si + 1) % sl.length; sl[si].loading = "eager"; sl[si].classList.add("on"); };
+  setInterval(slideTick, 6000);
+  if (quieto()) sp.hidden = true;
+  setTimeout(() => sl.forEach((i) => { i.loading = "eager"; }), 2500);
+  sp.addEventListener("click", () => {
+    sOn = !sOn; sp.setAttribute("aria-pressed", String(!sOn));
+    sp.setAttribute("aria-label", sOn ? "Pausar el cambio de fotos" : "Reanudar el cambio de fotos");
+    sp.innerHTML = sOn ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  });
   $("#mapaPausa").addEventListener("click", (ev) => {
     MAPA.pausa = !MAPA.pausa;
     ev.currentTarget.setAttribute("aria-pressed", String(MAPA.pausa));
