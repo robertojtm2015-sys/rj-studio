@@ -10,6 +10,8 @@ const EMPRESAS = {
     sobre: "Comercializadora JLV es una distribuidora con sede en Carúpano que atiende comercios del Estado Sucre.",
     rif: "",
     logo: "img/logo-jlv-wide.webp", logoW: 82,
+    promo: { id: "p0", usd: 24.9, post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
+    destacados: ["p0", "p1", "p3", "p13"], zonaDemo: "Carúpano",
     marcas: ["Coca-Cola", "Parmalat", "Treo", "Tu Cereal", "Del Corral"],
     datos: [["Sede", "Carúpano, Estado Sucre"], ["Presencia confirmada", "Carúpano y Cumaná", "Según sus publicaciones públicas"], ["Instagram", "@comercializadorajlv"], ["Dirección, RIF y teléfono", "Por confirmar con la empresa"]],
     zonas: [
@@ -21,12 +23,14 @@ const EMPRESAS = {
   },
   milano: {
     nombre: "Productos Milano", nombreCorto: "Productos Milano", sigla: "M",
-    h1: "Distribución mayorista desde Carúpano y Cumaná",
+    h1: "Compra al mayor para tu negocio",
     zona: "Mayorista · Oriente de Venezuela",
-    linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios de Sucre y Margarita.",
+    linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, con despacho desde Carúpano y Cumaná y presencia en Margarita (zonas y días de muestra).",
     sobre: "Productos Milano (Promilca C.A.) distribuye desde Carúpano y Cumaná y tiene presencia en la Isla de Margarita. Se presenta como «Distribuidor #1 en el Oriente del país».",
     rif: "Promilca C.A. · RIF J-30110502-8",
     logo: "img/logo-milano.webp", logoW: 42,
+    promo: { id: "p2", usd: 20.4, post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
+    destacados: ["p2", "p15", "p1", "p20"], zonaDemo: "Cumaná",
     marcas: ["Maggi", "Savoy", "Toronto", "Parmalat", "Coca-Cola"],
     datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
     zonas: [
@@ -108,8 +112,15 @@ const P = [
   ["Jabón de tocador", "Caja 48 × 110 g", "Cuidado personal", 19.2, "jabon"],
   ["Crema dental", "Caja 24 × 100 ml", "Cuidado personal", 26.4, "crema"],
 ].map(([n, p, c, usd, f], i) => ({ id: "p" + i, n, p: p.replace(/^(Caja|Bulto|Paquete) (\d+)/, "$1 de $2"), c, usd, f }));
-/* Una sola promoción de muestra, usada en el ejemplo de Instagram. */
-P[0].antes = P[0].usd; P[0].usd = 24.9; P[0].promo = true;
+/* Cada marca tiene su propia promoción de muestra (la del ejemplo de Instagram). */
+P.forEach((p) => { p.base = p.usd; });
+function aplicarPromo(e) {
+  P.forEach((p) => { p.usd = p.base; delete p.antes; delete p.promo; });
+  const p = P.find((x) => x.id === e.promo.id); p.antes = p.base; p.usd = e.promo.usd; p.promo = true;
+  return p;
+}
+const UNIDAD = { Caja: ["caja", "cajas"], Bulto: ["bulto", "bultos"], Paquete: ["paquete", "paquetes"] };
+const unidad = (p, n = 1) => { const u = UNIDAD[p.p.split(" ")[0]] || ["unidad", "unidades"]; return n === 1 ? u[0] : u[1]; };
 
 const FORMAS = {
   bolsa: '<path d="M30 22h60l8 82a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="var(--a)"/><path d="M30 22l6-10h48l6 10" fill="none" stroke="var(--b)" stroke-width="5"/><rect x="36" y="50" width="48" height="30" rx="6" fill="#fff" opacity=".85"/>',
@@ -133,7 +144,13 @@ function empresa() { return EMPRESAS[estado.empresa]; }
 function aplicarEmpresa(id) {
   estado.empresa = EMPRESAS[id] ? id : "jlv";
   const e = empresa();
+  const pr = aplicarPromo(e);
   document.body.dataset.empresa = estado.empresa;
+  $("#promoImg").src = `img/p/${pr.f}.webp`; $("#t-promo").textContent = pr.n; $("#promoPres").textContent = pr.p;
+  $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`; $("#promoAntes").textContent = usd(pr.antes);
+  $("#igProd").innerHTML = e.promo.post; $("#igFicha").textContent = e.promo.ficha;
+  $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
+  document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
   document.title = e.nombre + " · Distribución mayorista (demo)";
   $("#titulo").textContent = e.h1;
   const li = $("#logoImg"); li.src = e.logo; li.width = e.logoW; li.alt = e.nombre + ", inicio";
@@ -146,7 +163,8 @@ function aplicarEmpresa(id) {
   $("#heroRes").innerHTML = "";
   $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<tr><td>${z}${s === "tbc" ? '<span class="tbc">por confirmar</span>' : ""}</td><td>${diasTxt(d)}</td></tr>`).join("");
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
-  $("#heroProds").innerHTML = P.slice(0, 4).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b></button></li>`).join("");
+  $("#heroProds").innerHTML = e.destacados.map((i) => P.find((x) => x.id === i)).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b><small>por ${unidad(p)}</small></button></li>`).join("");
+  $("#heroZona").value = e.zonaDemo;
   $("#marcas").innerHTML = e.marcas.map((m) => `<li>${m}</li>`).join("");
   $("#minimoTxt").textContent = usd(e.minimo); $("#minimoPaso").textContent = usd(e.minimo);
   pintarMapa(e);
@@ -191,7 +209,7 @@ function pintarMapa(e) {
   $("#zonas").innerHTML = e.zonas.map(([t, s, d]) => `<li><button type="button" data-z="${t}" aria-pressed="false"><b>${t}</b><span>${diasTxt(d)}</span><i class="st ${s}">${ESTADOS[s]}</i></button></li>`).join("");
   $("#mapa .supply")?.remove();
   encuadre();
-  elegirZona(e.zonas[0][0], false);
+  elegirZona(e.zonaDemo || e.zonas[0][0], false);
   MAPA.visto = false; intro();
 }
 
@@ -395,7 +413,7 @@ function pintarCategorias() {
 }
 
 function precioHTML(p) {
-  return `<b>${usd(p.usd)}</b>${p.antes ? `<s>${usd(p.antes)}</s>` : ""}<span>${estado.tasa ? bs(p.usd * estado.tasa) : ""}</span>`;
+  return `<b>${usd(p.usd)} <small>por ${unidad(p)}</small></b>${p.antes ? `<s>${usd(p.antes)}</s>` : ""}<span>${estado.tasa ? "≈ " + bs(p.usd * estado.tasa) : ""}</span>`;
 }
 function accionHTML(p) {
   const n = estado.carrito.get(p.id) || 0;
@@ -404,11 +422,11 @@ function accionHTML(p) {
 }
 function subHTML(p) {
   const n = estado.carrito.get(p.id) || 0;
-  return n ? `<p class="sub"><span>En tu pedido</span><b>${usd(p.usd * n)}</b><small>${n} × ${usd(p.usd)}</small></p>` : "";
+  return `<p class="sub"${n ? "" : " hidden"}><span>Subtotal de este producto</span><b>${usd(p.usd * n)}</b><small>${n} ${unidad(p, n)} × ${usd(p.usd)} · en tu pedido</small></p>`;
 }
 function pintarProductos() {
   const q = sinTilde(estado.q.trim());
-  const lista = P.filter((p) => (estado.cat === "Todo" || p.c === estado.cat) && (!q || sinTilde(p.n + " " + p.p + " " + p.c).includes(q)));
+  const lista = [...P].sort((x, y) => (y.promo ? 1 : 0) - (x.promo ? 1 : 0)).filter((p) => (estado.cat === "Todo" || p.c === estado.cat) && (!q || sinTilde(p.n + " " + p.p + " " + p.c).includes(q)));
   $("#vacio").hidden = lista.length > 0;
   $("#vacioQ").textContent = estado.q.trim() ? `«${estado.q.trim()}»` : "productos en esta categoría";
   $("#conteo").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "producto" : "productos"}${estado.cat !== "Todo" ? " en " + estado.cat : ""} · precios de muestra` : "";
@@ -429,7 +447,7 @@ function pintarPedido() {
   const unidades = items.reduce((s, [, n]) => s + n, 0);
   $("#badge").textContent = unidades;
   $("#abrirPedido").setAttribute("aria-label", `Pedido: ${unidades} ${unidades === 1 ? "producto" : "productos"}`);
-  $("#lineas").innerHTML = items.map(([id, n]) => { const p = P.find((x) => x.id === id); return `<li><span class="n">${p.n}</span><span class="t">${usd(p.usd * n)}</span><span class="s">${p.p} · ${usd(p.usd)} c/u</span>${accionHTML(p)}</li>`; }).join("");
+  $("#lineas").innerHTML = items.map(([id, n]) => { const p = P.find((x) => x.id === id); return `<li><span class="n">${p.n}</span><span class="t">${usd(p.usd * n)}</span><span class="s">${n} ${unidad(p, n)} · ${p.p} · ${usd(p.usd)} por ${unidad(p)}</span>${accionHTML(p)}</li>`; }).join("");
   $("#pedidoVacio").hidden = items.length > 0;
   $("#formPedido").hidden = !items.length;
   const t = total(), m = empresa().minimo, pct = Math.min(100, (t / m) * 100);
@@ -441,7 +459,10 @@ function pintarPedido() {
 function cambiar(id, d) {
   const n = Math.max(0, (estado.carrito.get(id) || 0) + d);
   if (n) estado.carrito.set(id, n); else estado.carrito.delete(id);
-  pintarProductos(); pintarPedido();
+  const c = document.getElementById("prod-" + id);
+  if (c) c.querySelector(".act").innerHTML = accionHTML(P.find((x) => x.id === id)) + subHTML(P.find((x) => x.id === id));
+  else pintarProductos();
+  pintarPedido();
   const b = $("#badge"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
 }
 
@@ -548,8 +569,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#buscar").addEventListener("input", (e) => { estado.q = e.target.value; pintarProductos(); });
   $("#productos").addEventListener("click", (e) => {
     const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
-    if (mas) { cambiar(mas.dataset.mas, 1); document.querySelector(`[data-mas="${mas.dataset.mas}"]`)?.focus(); }
-    if (menos) { cambiar(menos.dataset.menos, -1); document.querySelector(`[data-menos="${menos.dataset.menos}"]`)?.focus(); }
+    const id = mas ? mas.dataset.mas : menos ? menos.dataset.menos : null; if (!id) return;
+    cambiar(id, mas ? 1 : -1);
+    const c = document.getElementById("prod-" + id);
+    (c?.querySelector(mas ? "[data-mas]" : "[data-menos]") || c?.querySelector("[data-mas]"))?.focus();
   });
   $("#abrirPedido").addEventListener("click", abrir);
   $("#cerrarPedido").addEventListener("click", () => cerrar());

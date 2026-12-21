@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3.4">
+<link rel="stylesheet" href="styles.css?v=3.5">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -83,15 +83,15 @@
     </div>
 
     <article class="promo" id="promo" aria-labelledby="t-promo">
-      <img src="img/p/aceite.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+      <img id="promoImg" src="img/p/aceite.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
       <div class="promo-txt">
         <span class="tag">Promoción de muestra</span>
         <h3 id="t-promo">Aceite vegetal</h3>
-        <p class="pres">Caja de 12 × 1 L</p>
+        <p class="pres" id="promoPres">Caja de 12 × 1 L</p>
         <p class="promo-price"><b id="promoPrecio">$24,90</b> <s id="promoAntes">$26,40</s></p>
       </div>
       <div class="promo-act">
-        <button type="button" class="btn primary" data-ver="p0">Ver producto</button>
+        <button type="button" class="btn primary" data-ver="p0" data-promo>Ver producto</button>
         <a class="link" href="#propuesta">Ver cómo llega desde Instagram</a>
       </div>
     </article>
@@ -262,9 +262,9 @@
     <div class="ig-grid" id="redes">
       <div class="device ig-phone">
         <div class="ig-top"><img id="igAv" src="img/logo-jlv.webp" alt="" width="32" height="32"><b id="igUser">comercializadorajlv</b><span class="tag tag-sim">Simulación</span></div>
-        <div class="ig-post" role="img" aria-label="Publicación de muestra: promoción de aceite vegetal">
+        <div class="ig-post" role="img" id="igPost" aria-label="Publicación de muestra: promoción de aceite vegetal">
           <span class="ig-tag">Promoción de muestra</span>
-          <b>Aceite vegetal<br>caja de 12</b>
+          <b id="igProd">Aceite vegetal<br>caja de 12</b>
           <span class="ig-cta">Comenta <em>PRECIO</em> y te enviamos el enlace</span>
         </div>
         <div class="ig-com" id="igCom"></div>
@@ -273,8 +273,8 @@
       <ol class="flow">
         <li><b>1. Promoción en Instagram</b><span>La publicación invita a comentar «PRECIO».</span></li>
         <li><b>2. Respuesta automática (simulada)</b><span>Quien comenta recibe por mensaje directo el precio y el enlace a la ficha del producto.</span></li>
-        <li><b>3. Ficha del producto</b><span>Abre el aceite vegetal en el catálogo, con su precio de muestra.</span><button type="button" class="btn secondary sm" data-ver="p0">Abrir la ficha</button></li>
-        <li><b>4. Solicitud de pedido</b><span>Agrega cajas y prepara el mensaje de WhatsApp. Nada se envía ni se guarda en esta demo.</span></li>
+        <li><b>3. Ficha del producto</b><span>Abre <span id="igFicha">el aceite vegetal</span> en el catálogo, con su precio de muestra.</span><button type="button" class="btn secondary sm" data-ver="p0" data-promo>Abrir la ficha</button></li>
+        <li><b>4. Solicitud de pedido</b><span>Agrega cajas o bultos y prepara el mensaje de WhatsApp. Nada se envía ni se guarda en esta demo.</span></li>
         <li class="flow-replay"><button type="button" class="btn secondary sm" id="igReplay">Ver la simulación de nuevo</button></li>
       </ol>
     </div>
@@ -341,7 +341,7 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=3.4" defer></script>
-<script src="auto.js?v=3.4" defer></script>
+<script src="app.js?v=3.5" defer></script>
+<script src="auto.js?v=3.5" defer></script>
 </body>
 </html>

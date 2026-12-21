@@ -86,7 +86,7 @@
     c.innerHTML = ""; dm.hidden = true; dm.innerHTML = "";
     const user = id() === "milano" ? "productosmilano.ve" : "comercializadorajlv";
     q("#igUser").textContent = user;
-    const p = P[0];
+    const p = P.find((x) => x.promo) || P[0];
     await sleep(900, r);
     bubble(c, "com", "<b>bodega_lamaria</b> PRECIO");
     await sleep(1200, r);
