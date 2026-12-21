@@ -4,7 +4,15 @@
 const EMPRESAS = {
   jlv: {
     nombre: "Comercializadora JLV", nombreCorto: "Comercializadora JLV", sigla: "JLV",
-    h1: "Distribución mayorista desde Carúpano",
+    h1: "Distribución mayorista|desde Carúpano",
+    /* Marcas que aparecen claramente en publicaciones propias de @comercializadorajlv (revisado el 21/12/2026).
+       Sin logos: no hay archivos oficiales autorizados. Coca-Cola queda pendiente: no se pudo abrir la publicación. */
+    redes: [
+      { n: "Parmalat", post: "https://www.instagram.com/p/Ddlm9eukSLh/", prod: "Chichero Parmalat Deslactosado" },
+      { n: "Nevada", post: "https://www.instagram.com/p/Ddln1gYRhuM/", prod: "Aguas saborizadas gasificadas Nevada" },
+      { n: "Tang", post: "https://www.instagram.com/reel/DZw95pixfdx/", prod: "Tang Té de Durazno" },
+      { n: "Vaseline", post: "https://www.instagram.com/reel/DbBFo6DO_ja/", prod: "Crema Vaseline" },
+    ],
     zona: "Mayorista · Carúpano, Estado Sucre",
     linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios del Estado Sucre.",
     sobre: "Comercializadora JLV es una distribuidora con sede en Carúpano que atiende comercios del Estado Sucre.",
@@ -27,7 +35,9 @@ const EMPRESAS = {
   },
   milano: {
     nombre: "Productos Milano", nombreCorto: "Productos Milano", sigla: "M",
-    h1: "Compra al mayor para tu negocio",
+    h1: "Compra al mayor|para tu negocio",
+    /* Pendiente: no se pudieron abrir las publicaciones de @productosmilano.ve para comprobar marcas. */
+    redes: [],
     zona: "Mayorista · Oriente de Venezuela",
     linea: "Víveres, bebidas, lácteos y limpieza por caja y por bulto, con despacho desde Carúpano y Cumaná y presencia en Margarita (zonas y días de muestra).",
     sobre: "Productos Milano (Promilca C.A.) distribuye desde Carúpano y Cumaná y tiene presencia en la Isla de Margarita. Se presenta como «Distribuidor #1 en el Oriente del país».",
@@ -154,12 +164,15 @@ function aplicarEmpresa(id) {
   const pr = aplicarPromo(e);
   document.body.dataset.empresa = estado.empresa;
   $("#promoImg").src = `img/p/${pr.f}.webp`; $("#t-promo").textContent = pr.n; $("#promoPres").textContent = pr.p;
-  $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`; $("#promoAntes").textContent = usd(pr.antes);
+  $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`;
+  $("#hoName").textContent = `${pr.n} · ${pr.p}`; $("#hoPrice").textContent = `${usd(pr.usd)} por ${unidad(pr)}`; $("#promoAntes").textContent = usd(pr.antes);
   $("#igProd").innerHTML = e.promo.post; $("#igFicha").textContent = e.promo.ficha;
   $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
   document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
   document.title = e.nombre + " · Distribución mayorista (demo)";
-  $("#titulo").textContent = e.h1;
+  $("#titulo").innerHTML = e.h1.split("|").map((l) => `<span class="l">${l}</span>`).join(" ");
+  $("#redesMarcas").hidden = !e.redes.length;
+  $("#redesLista").innerHTML = e.redes.map((m) => `<li><a href="${m.post}" target="_blank" rel="noopener" title="${m.prod} (publicación en Instagram)">${m.n}<span class="visually-hidden">: ${m.prod}, abre la publicación en Instagram</span></a></li>`).join("");
   const li = $("#logoImg"); li.src = e.logo; li.width = e.logoW; li.alt = e.nombre + ", inicio";
   const fl = $("#ftLogo"); fl.src = e.logo; fl.width = estado.empresa === "jlv" ? 98 : 48;
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
