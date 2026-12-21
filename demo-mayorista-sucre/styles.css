@@ -466,3 +466,8 @@ select:focus,input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 
 .tg-top{color:#fff}
 .ig-grid{grid-template-columns:minmax(0,1fr);margin-top:28px}
 @media (min-width:860px){.ig-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}}
+/* Montos: cifras alineadas y subtotal por producto */
+.price b,.price s,.price span,.sub,.lines .t,.totals b,.promo b{font-variant-numeric:lining-nums tabular-nums}
+.price b{display:flex;align-items:baseline}
+.sub{margin:8px 0 0;font-size:14px;color:var(--ink2);text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.sub b{color:var(--navy);font-weight:700}

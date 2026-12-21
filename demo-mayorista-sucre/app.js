@@ -357,6 +357,10 @@ function accionHTML(p) {
   if (!n) return `<button type="button" class="btn primary add" data-mas="${p.id}" aria-label="Agregar ${p.n}, ${p.p}">Agregar</button>`;
   return `<div class="stepper"><button type="button" data-menos="${p.id}" aria-label="Quitar uno: ${p.n}">−</button><output aria-label="Cantidad de ${p.n}">${n}</output><button type="button" data-mas="${p.id}" aria-label="Agregar otro: ${p.n}">+</button></div>`;
 }
+function subHTML(p) {
+  const n = estado.carrito.get(p.id) || 0;
+  return n ? `<p class="sub">${n} × ${usd(p.usd)} = <b>${usd(p.usd * n)}</b></p>` : "";
+}
 function pintarProductos() {
   const q = sinTilde(estado.q.trim());
   const lista = P.filter((p) => (estado.cat === "Todo" || p.c === estado.cat) && (!q || sinTilde(p.n + " " + p.p + " " + p.c).includes(q)));
@@ -369,7 +373,7 @@ function pintarProductos() {
       <div class="card-body">
         <h3>${p.n}</h3><span class="pres">${p.p}</span>
         <div class="price">${precioHTML(p)}</div>
-        <div class="act">${accionHTML(p)}</div>
+        <div class="act">${accionHTML(p)}${subHTML(p)}</div>
       </div></li>`).join("");
 }
 
