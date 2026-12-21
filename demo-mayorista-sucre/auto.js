@@ -1,127 +1,53 @@
 "use strict";
-/* Simulaciones de automatización. Todos los clientes, pedidos y cifras son de muestra. */
+/* Demo de Instagram: una conversación simulada, iniciada por la bodega. No hay cuentas conectadas
+   ni mensajes reales; los precios son de muestra. */
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const q = (s) => document.querySelector(s);
-  const runs = { a: 0, b: 0 };
-
-  const sleep = (ms, r) => new Promise((res, rej) => setTimeout(() => (r.n === runs[r.k] ? res() : rej("stop")), reduce ? 0 : ms));
+  let run = 0;
+  const sleep = (ms, n) => new Promise((res, rej) => setTimeout(() => (n === run ? res() : rej("stop")), reduce ? 0 : ms));
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const precio = (nombre) => {
-    const p = P.find((x) => (x.n || x[0] || "").startsWith(nombre));
-    return p ? (p.usd != null ? p.usd : p[3]) : 0;
-  };
-  const tasa = () => (typeof estado !== "undefined" && estado.tasa) || 260;
-  const emp = () => (typeof empresa === "function" ? empresa() : { nombre: "Comercializadora JLV", nombreCorto: "JLV", zonas: [["Carúpano"]] });
   const id = () => (typeof estado !== "undefined" ? estado.empresa : "jlv");
-  const hora = (min) => { const d = new Date(); d.setHours(19, 42 + min, 0); return d.toLocaleTimeString("es-VE", { hour: "numeric", minute: "2-digit" }); };
 
-  function bubble(box, who, html, t) {
+  function bubble(box, who, html) {
     const d = document.createElement("div");
     d.className = "msg " + who;
-    d.innerHTML = html + (t ? `<time>${t}</time>` : "");
+    d.innerHTML = html;
     box.appendChild(d);
     box.scrollTop = box.scrollHeight;
     return d;
   }
-  function typing(box) { const d = document.createElement("div"); d.className = "msg bot typing"; d.innerHTML = "<i></i><i></i><i></i>"; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
+  function typing(box) { const d = document.createElement("div"); d.className = "msg bot typing"; d.innerHTML = "<i></i><i></i><i></i>"; box.appendChild(d); return d; }
 
-  /* ---------- Panel ---------- */
-  const zonasBase = () => emp().zonas.slice(0, 4).map(([z], i) => [z, [7, 5, 3, 2][i]]);
-  let zonas = [];
-  function pintarBarras() {
-    const max = Math.max(...zonas.map((z) => z[1]));
-    q("#pnBars").innerHTML = zonas.map(([z, n]) => `<li><span>${esc(z)}</span><i style="--w:${(n / max) * 100}%"></i><b>${n}</b></li>`).join("");
-  }
-  function resetPanel() {
-    zonas = zonasBase();
-    q("#kPed").textContent = "17"; q("#kVen").textContent = "$2.940"; q("#kRes").textContent = "1 min"; q("#kNew").textContent = "3";
-    q("#pnLast").textContent = "—";
-    q("#pnFecha").textContent = new Date().toLocaleDateString("es-VE", { weekday: "long", day: "numeric", month: "long" });
-    pintarBarras();
-  }
-  function bump(el, v) { const e = q(el); e.textContent = v; e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump"); }
+  const PREGUNTA = {
+    jlv: "Hola, buenas. ¿A cuánto está la caja de aceite de la oferta?",
+    milano: "Buenas, ¿cuánto cuesta el bulto de harina de maíz en oferta?",
+  };
 
-  /* ---------- Escena WhatsApp → Telegram → Panel ---------- */
-  async function escenaPedido(r) {
-    const wa = q("#waBody"), tg = q("#tgBody");
-    wa.innerHTML = ""; tg.innerHTML = '<p class="tg-empty">Aquí llegan los pedidos nuevos.</p>';
-    resetPanel();
-    const e = emp(), zona = e.zonas[0][0], pref = id() === "milano" ? "PM" : "JLV";
-    const ph = precio("Arroz blanco"), pa = precio("Aceite vegetal");
-    const total = ph * 5 + pa * 2;
-    const nro = pref + "-0" + (142 + Math.floor(Math.random() * 40));
-
-    await sleep(700, r);
-    bubble(wa, "me", "Buenas. ¿Tienen arroz? ¿A cuánto el bulto?", hora(0));
-    await sleep(900, r); let t = typing(wa); await sleep(1300, r); t.remove();
-    bubble(wa, "bot", `¡Hola! Sí hay 🙌<br><b>Arroz blanco</b> · bulto 24 × 1 kg<br>${usd(ph)} · ${bs(ph * tasa())} al BCV de hoy.<br>¿Cuántos bultos le mando?`, hora(0));
-    await sleep(1500, r);
-    bubble(wa, "me", "Mándame 5. Y 2 cajas de aceite.", hora(1));
-    await sleep(800, r); t = typing(wa); await sleep(1400, r); t.remove();
-    bubble(wa, "bot", `Perfecto. Su pedido:<br>• 5 bultos de arroz · ${usd(ph * 5)}<br>• 2 cajas de aceite 12 × 1 L · ${usd(pa * 2)}<br><b>Total: ${usd(total)}</b> · ${bs(total * tasa())}<br>Despacho a <b>${esc(zona)}</b>: mañana.<div class="qr-btns"><span class="on">Confirmar</span><span>Agregar algo</span></div>`, hora(1));
-    await sleep(1600, r);
-    bubble(wa, "me", "Confirmar", hora(2));
-    await sleep(700, r); t = typing(wa); await sleep(1000, r); t.remove();
-    bubble(wa, "bot", `Listo ✅ Pedido <b>${nro}</b> confirmado.<br>El vendedor de ${esc(zona)} le escribe para el pago.`, hora(2));
-
-    await sleep(900, r);
-    tg.innerHTML = "";
-    const card = bubble(tg, "tg", `<b>🧾 Pedido nuevo ${nro}</b><br>Bodega La Esquina (muestra) · ${esc(zona)}<br>5 bultos arroz · 2 cajas aceite<br><b>Total ${usd(total)}</b><div class="tg-btn">Tomar pedido</div>`, hora(2));
-    card.classList.add("flash");
-    await sleep(1400, r);
-    bubble(tg, "tg small", `✔ Tomado por el vendedor de ${esc(zona)}`, hora(3));
-    await sleep(500, r);
-    bubble(tg, "tg small", "📦 Almacén: pedido preparado para la ruta de mañana", hora(4));
-
-    bump("#kPed", "18");
-    bump("#kVen", usd(2940 + total).replace(/,\d\d$/, ""));
-    zonas[0][1] += 1; pintarBarras();
-    q("#pnLast").innerHTML = `<b>${nro}</b> · ${esc(zona)} · ${usd(total)} · vía WhatsApp`;
-  }
-
-  /* ---------- Escena Instagram ---------- */
-  async function escenaIG(r) {
-    const c = q("#igCom"), dm = q("#igDm");
-    c.innerHTML = ""; dm.hidden = true; dm.innerHTML = "";
+  async function escena() {
+    const n = ++run, dm = q("#igDm");
+    dm.innerHTML = "";
     const user = id() === "milano" ? "productosmilano.ve" : "comercializadorajlv";
     q("#igUser").textContent = user;
+    q("#igAv").src = "img/logo-" + id() + ".webp";
     const p = P.find((x) => x.promo) || P[0];
-    await sleep(900, r);
-    bubble(c, "com", "<b>bodega_lamaria</b> PRECIO");
-    await sleep(1200, r);
-    bubble(c, "com reply", `<b>${user}</b> Te lo enviamos por mensaje directo.`);
-    await sleep(1100, r);
-    dm.hidden = false;
-    bubble(dm, "dm-head", "Mensaje directo · respuesta simulada");
-    await sleep(400, r);
-    bubble(dm, "bot", `Hola. Este es el precio de la promoción (muestra):<br><b>${esc(p.n)}</b> · ${esc(p.p)}<br><b>${usd(p.usd)}</b> · antes ${usd(p.antes)}<br><button type="button" class="btn primary sm" data-ver="${p.id}">Ver ficha del producto</button>`);
+    bubble(dm, "dm-head", "Mensaje directo · conversación simulada");
+    await sleep(700, n);
+    bubble(dm, "me", `<b>bodega_lamaria</b> (cliente ficticio)<br>${esc(PREGUNTA[id()] || PREGUNTA.jlv)}`);
+    await sleep(600, n);
+    const t = typing(dm); await sleep(1100, n); t.remove();
+    const href = `?empresa=${id()}&producto=${p.id}&origen=instagram`;
+    bubble(dm, "bot", `Respuesta simulada del asistente:<br><b>${esc(p.n)}</b> · ${esc(p.p)}<br><b>${usd(p.usd)} por ${unidad(p)}</b> (precio de muestra)${p.antes ? ` · antes ${usd(p.antes)}` : ""}<br>Disponibilidad y despacho los confirma ventas.<br><a class="btn primary sm" href="${href}" data-ver="${p.id}" data-origen="instagram">Ver ${esc(p.n.toLowerCase())} en la web</a>`);
   }
-
-  async function play(k) {
-    const r = { k, n: ++runs[k] };
-    try { await (k === "a" ? escenaPedido(r) : escenaIG(r)); } catch (_) {}
-  }
-
-  function setAvatars() {
-    const src = "img/logo-" + id() + ".webp";
-    ["#waAv", "#igAv"].forEach((s) => { const i = q(s); if (i) i.src = src; });
-  }
+  const play = () => { escena().catch(() => {}); };
 
   function init() {
-    if (!q("#waBody")) return;
-    setAvatars(); resetPanel();
-    const started = { a: false, b: false };
-    q("#simReplay").addEventListener("click", () => { setAvatars(); play("a"); });
-    document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.addEventListener("click", () => setTimeout(() => {
-      setAvatars(); resetPanel();
-      if (started.a) play("a"); if (started.b) play("b");
-    }, 30)));
-    [["#automatizacion", "a"], ["#redes", "b"]].forEach(([sel, k]) => {
-      const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { started[k] = true; play(k); io.disconnect(); } }, { threshold: 0.3 });
-      io.observe(q(sel));
-    });
-    const igR = q("#igReplay"); if (igR) igR.addEventListener("click", () => play("b"));
+    if (!q("#igDm")) return;
+    let visto = false;
+    const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { visto = true; play(); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(q("#redes"));
+    document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.addEventListener("click", () => setTimeout(() => { if (visto) play(); }, 30)));
+    q("#igReplay").addEventListener("click", play);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

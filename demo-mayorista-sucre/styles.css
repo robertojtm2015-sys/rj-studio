@@ -648,3 +648,122 @@ body[data-empresa="milano"] .hero-img img{object-position:50% 55%}
 }
 @media (max-width:599px){.ho-short{white-space:normal;overflow:visible;text-overflow:clip;font-size:13.5px;line-height:1.25}}
 .nw{white-space:nowrap}
+/* ===== Pasada comercial: fotos, próximos despachos, solicitud, bandeja ===== */
+.hero-img picture{display:block}
+.hero-img img,body[data-empresa="milano"] .hero-img img{object-position:50% 50%}
+@media (max-width:959px){.hero-img img,body[data-empresa="milano"] .hero-img img{object-position:50% 50%}}
+.hero-img .sample-flag{max-width:calc(100% - 16px)}
+/* Etiquetas: horario de muestra (neutra) y zona por confirmar (ámbar, con borde) */
+.tag.t-sample{background:#EEF1F5;color:#3A475C}
+.tag.t-tbc{background:#FFF4DC;color:#7A4A00;border:1px dashed #C98A16}
+.tag.t-ig{background:#FBE7F1;color:#8A1F55}
+.ship-week{padding-top:8px}
+.week-head{margin-bottom:10px}
+.week-head h2:focus{outline:none}
+.prox-sel{padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--act);border-radius:var(--r);background:#fff;margin-bottom:16px}
+.ps-zona{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font:700 22px/1.15 var(--display);color:var(--navy)}
+.ps-tags{display:inline-flex;flex-wrap:wrap;gap:6px}
+.ps-tags .tag{font-family:var(--sans);font-size:12px}
+.ps-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:0}
+.ps-dl dt{font-size:13px;color:var(--muted)}
+.ps-dl dd{margin:0;font-weight:700;color:var(--navy)}
+.ps-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.pr-grupo{margin-top:12px}
+.pr-grupo h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px}
+.week-list li{padding:0}
+.week-list button{width:100%;height:100%;display:grid;gap:2px;justify-items:start;text-align:left;padding:10px 12px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:var(--r)}
+.week-list button:hover{background:var(--soft)}
+.week-list .tag{font-size:11.5px;margin-top:2px}
+@media (max-width:759px){.week-list li{padding:0}.week-list button{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.week-list button span{text-align:right}.week-list button .tag{grid-column:1/-1;justify-self:start}}
+.prox-key{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.8}
+.prox-key .tag{font-size:12px}
+/* Cómo se automatizaría */
+.auto-flow{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.auto-flow h3{font-size:24px}
+.af-lead{color:var(--muted);max-width:62ch;margin:6px 0 16px}
+.af{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;counter-reset:af}
+@media (min-width:960px){.af{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.af li{counter-increment:af;display:grid;gap:6px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;position:relative}
+.af li b{color:var(--navy);font-size:16px}
+.af li b::before{content:counter(af) ". "}
+.af li span{font-size:14px}
+.af .st{font-style:normal;font-size:12.5px;line-height:1.35;padding:4px 8px;border-radius:4px}
+.st.ok{background:#E5F5EC;color:#14532D}
+.st.sim{background:#EEF1F5;color:#3A475C}
+.st.prod{background:#FFF4DC;color:#6B4100}
+/* Instagram: conversación */
+.ig-dm{display:flex;flex-direction:column;gap:8px;padding:10px;min-height:220px}
+.ig-dm .msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:14px;line-height:1.4}
+.ig-dm .msg.me{align-self:flex-end;background:#EFE7FF;color:#231942}
+.ig-dm .msg.bot{align-self:flex-start;background:#F1F3F6;color:#16202E}
+.ig-dm .msg.bot .btn{margin-top:8px}
+.ig-dm .dm-head{align-self:center;background:none;font-size:12px;color:var(--muted);padding:0}
+/* Pedido: pasos */
+.link-btn{background:none;border:0;padding:6px 0;color:var(--blue);font:600 15px var(--sans);text-decoration:underline;cursor:pointer;min-height:32px}
+.of-h{font-family:var(--sans);font-size:18px;font-weight:700;color:var(--navy);margin:4px 0}
+.order-form{display:grid;gap:10px}
+.order-form input,.order-form select{width:100%}
+.of-z{margin:0;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.of-err{margin:0;color:#B42318;font-weight:600;min-height:0}
+.of-err:empty{display:none}
+#aSolicitud{margin-top:12px}
+.order-sum{display:grid;gap:10px}
+.sum-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sum-l li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sum-l small{display:block;color:var(--muted);font-size:12.5px}
+.sum-t{display:flex;justify-content:space-between;margin:0;font-weight:600}
+.sum-t b{font-size:20px;color:var(--navy)}
+.sum-d{display:grid;gap:4px;margin:0}
+.sum-d div{display:grid;grid-template-columns:90px 1fr;gap:8px}
+.sum-d dt{color:var(--muted);font-size:14px}.sum-d dd{margin:0;font-weight:600}
+.order-done{display:grid;gap:10px;justify-items:start;padding-top:6px}
+.order-done:focus{outline:none}
+.order-done h3{font-size:26px}
+.ok-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#E5F5EC;color:#14532D;font-size:24px;font-weight:700;margin:0}
+.ref b{font-variant-numeric:tabular-nums}
+.demo-note{background:#FFF4DC;color:#5A3A00;padding:10px 12px;border-radius:6px;font-size:14px;margin:0}
+/* Barra fija con el total */
+.cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(10,35,102,.08)}
+.cart-bar[hidden]{display:none}
+.cb-txt{font-size:15px;color:var(--navy)}
+.cb-txt b{font-size:18px;font-variant-numeric:tabular-nums}
+body.con-barra{padding-bottom:72px}
+/* Bandeja de ventas */
+body.modo-ventas main>section:not(#ventas),body.modo-ventas .foot{display:none}
+.sales{max-width:var(--max);margin:0 auto;padding:24px var(--pad) 48px;min-height:70vh}
+.sales-head{display:grid;gap:10px;margin-bottom:18px}
+.sales-head h1{display:flex;align-items:center;gap:10px;font-size:clamp(30px,6vw,44px)}
+.sales-head h1:focus{outline:none}
+.sales-warn{margin:0;padding:10px 12px;border-radius:6px;background:#FFF4DC;color:#5A3A00;max-width:72ch}
+.sales-list{display:grid;gap:12px;margin-bottom:18px}
+@media (min-width:860px){.sales-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sol{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.sol header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sol-ref{font-size:18px;color:var(--navy);font-variant-numeric:tabular-nums}
+.est{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:12px}
+.est-nueva{background:#E3F0FF;color:#0B3D91}.est-rev{background:#FFF4DC;color:#6B4100}.est-ok{background:#E5F5EC;color:#14532D}
+.sol p{margin:0}.sol small{color:var(--muted)}
+.sol ul{margin:0;padding-left:18px}
+.sol li b{float:right}
+.sol-t b{font-size:19px;color:var(--navy)}
+.sol .btn{justify-self:start}
+.empty-sales{padding:18px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+#pedido [hidden]{display:none!important}
+@media (min-width:600px){body[data-empresa="milano"] .hero-offer{left:auto;right:16px}}
+body.modo-ventas .main-nav a[aria-current="true"]{box-shadow:none;background:none}
+/* Globo flotante de atención al cliente */
+.contact-fab{position:fixed;right:16px;bottom:16px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .2s}
+body.con-barra .contact-fab{bottom:84px}
+body.modo-ventas .contact-fab{display:none}
+.cf-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px 10px 14px;border:0;border-radius:24px 24px 6px 24px;background:var(--navy);color:#fff;font:600 15px var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(10,35,102,.28)}
+.cf-btn svg{width:20px;height:20px;fill:var(--act);flex:none}
+.cf-btn:hover{background:var(--blue)}
+.cf-panel{width:min(300px,calc(100vw - 32px));display:grid;gap:6px;padding:14px;border:1px solid var(--line);border-radius:12px 12px 4px 12px;background:#fff;box-shadow:0 8px 24px rgba(10,35,102,.18)}
+.cf-panel[hidden]{display:none}
+.cf-t{margin:0;font:700 20px/1.1 var(--display);color:var(--navy)}
+.cf-sub{margin:0 0 4px;font-size:14px;color:var(--muted)}
+.cf-op{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:600 15px var(--sans);text-decoration:none;text-align:left;cursor:pointer}
+.cf-op:hover{border-color:var(--blue);background:var(--soft)}
+.cf-note{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+/* En móvil aparece al bajar de la portada, para no tapar «Consultar despacho». */
+.contact-fab.oculto{opacity:0;pointer-events:none;transform:translateY(8px)}.contact-fab{transition:opacity .2s,transform .2s,bottom .2s}

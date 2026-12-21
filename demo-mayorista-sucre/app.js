@@ -21,7 +21,7 @@ const EMPRESAS = {
     lineaCorta: "Víveres, bebidas y limpieza por caja y por bulto.",
     promo: { id: "p0", usd: 24.9, corto: "Aceite vegetal · 12 × 1 L", post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
     destacados: ["p1", "p3", "p13"], zonaDemo: "Carúpano",
-    escena: { img: "escena-jlv", alt: "Ilustración de muestra: cajas de mercancía en la acera, listas para cargar en la carretilla" },
+    foto: { img: "portada-jlv", w: 1440, alt: "Imagen de muestra generada con IA: estanterías con cajas de despacho y muelles de carga" },
     fotoEmpresa: null,
     /* Lista de referencia para validar con la empresa. Solo se publica una marca cuando
        la relación está confirmada (confirmada: true); con logo solo si hay archivo oficial autorizado. */
@@ -47,8 +47,8 @@ const EMPRESAS = {
     lineaCorta: "Víveres por caja y por bulto: Carúpano, Cumaná y Margarita (zonas de muestra).",
     promo: { id: "p2", usd: 20.4, corto: "Harina de maíz · 20 × 1 kg", post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
     destacados: ["p15", "p0", "p20"], zonaDemo: "Cumaná",
-    escena: { img: "escena-milano", alt: "Ilustración de muestra: productos en el mostrador y un pedido en cajas listo para salir" },
-    fotoEmpresa: null,
+    foto: { img: "portada-milano", w: 1600, alt: "Imagen de muestra generada con IA: bulto de harina de maíz abierto entre cajas y surtido de víveres" },
+    fotoEmpresa: { src: "img/surtido-milano-800.webp", srcset: "img/surtido-milano-800.webp 800w, img/surtido-milano-1200.webp 1200w", alt: "Imagen de muestra generada con IA: estanterías altas con paletas de víveres", pie: "Imagen de muestra generada con IA para ilustrar el surtido. No muestra instalaciones reales de la empresa." },
     marcas: [["Nestlé"], ["Maggi"], ["Savoy"], ["Rosal"], ["Ronco"], ["La Campiña"]].map(([n]) => ({ n, confirmada: false, logo: null })),
     datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
     zonas: [
@@ -180,16 +180,17 @@ function aplicarEmpresa(id) {
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = e[el.dataset.t] ?? el.textContent; });
   document.querySelectorAll(".switch [data-empresa]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.empresa === estado.empresa)));
   const opts = e.zonas.map(([z]) => `<option>${z}</option>`).join("");
-  $("#zonaAliado").innerHTML = opts; $("#zonaPedido").innerHTML = opts; $("#etaZona").innerHTML = opts;
+  $("#zonaAliado").innerHTML = opts; $("#etaZona").innerHTML = opts;
   $("#heroZona").innerHTML = opts + '<option value="otra">Otra zona</option>';
-  $("#heroRes").innerHTML = "";
-  $("#semana").innerHTML = e.zonas.slice(0, 6).map(([z, s, d]) => `<li><b>${z}</b><span>${diasTxt(d)}</span>${s === "tbc" ? '<i class="tbc">por confirmar</i>' : ""}</li>`).join("");
-  const hi = $("#heroImg"); hi.src = `img/${e.escena.img}-800.webp`; hi.srcset = `img/${e.escena.img}-800.webp 800w, img/${e.escena.img}-1600.webp 1600w`; hi.alt = e.escena.alt;
+  estado.zona = e.zonaDemo; estado.origen = "Web"; borrador = null;
+  const hi = $("#heroImg"); hi.src = `img/${e.foto.img}-800.webp`; hi.srcset = `img/${e.foto.img}-800.webp 800w, img/${e.foto.img}-${e.foto.w}.webp ${e.foto.w}w`; hi.alt = e.foto.alt;
+  $("#heroSrcM").srcset = `img/${e.foto.img}-movil-720.webp 720w, img/${e.foto.img}-movil-1080.webp 1080w`;
   const cf = $("#coFoto"); cf.hidden = !e.fotoEmpresa;
-  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" alt="${e.fotoEmpresa.alt}" width="1200" height="800" loading="lazy"><figcaption>${e.fotoEmpresa.pie}</figcaption>` : "";
+  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" srcset="${e.fotoEmpresa.srcset}" sizes="(min-width: 960px) 560px, 100vw" alt="${e.fotoEmpresa.alt}" width="1200" height="900" loading="lazy"><figcaption>${e.fotoEmpresa.pie}</figcaption>` : "";
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
   $("#destacados").innerHTML = e.destacados.map((i) => P.find((x) => x.id === i)).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b><small>por ${unidad(p)}</small></button></li>`).join("");
   $("#heroZona").value = e.zonaDemo;
+  pintarProximos();
   const conf = e.marcas.filter((m) => m.confirmada);
   $("#marcasSec").hidden = !conf.length;
   $("#marcas").innerHTML = conf.map((m) => m.logo ? `<li class="logo-m"><img src="${m.logo}" alt="${m.n}" height="36" loading="lazy"></li>` : `<li>${m.n}</li>`).join("");
@@ -199,15 +200,33 @@ function aplicarEmpresa(id) {
   pintarPedido();
 }
 
-/* Respuesta en texto para la consulta de despacho de la portada. */
-function respuestaZona(t) {
-  if (t === "otra") return `<div class="zr no"><p class="zr-h">Esa zona no está en esta demo.</p><p>En la versión real, un vendedor te confirma si despachan a tu zona y qué día.</p><p class="small"><a href="#aliados">Preparar un mensaje para ventas</a></p></div>`;
-  const z = empresa().zonas.find((x) => x[0] === t); if (!z) return "";
-  const [, s, d] = z, r = proximaEntrega(d);
-  return `<div class="zr"><p class="zr-h">${t}${s === "tbc" ? " · zona por confirmar con la empresa" : ""}</p><dl>
-    <dt>Días de despacho</dt><dd>${diasTxt(d)}</dd>
-    ${r ? `<dt>Próximo despacho</dt><dd>${fecha(r.d)}</dd><dt>Hora límite</dt><dd>${fecha(r.cierre)}, 3:00 p. m.</dd>` : ""}</dl>
-    <p class="small">Días y horas de muestra. <a href="#despacho">Ver todas las zonas</a></p></div>`;
+/* «Próximos despachos»: primero la zona elegida, luego las demás rutas (continente e isla por separado). */
+const TAG_MUESTRA = '<span class="tag t-sample">Horario de muestra</span>';
+const TAG_TBC = '<span class="tag t-tbc">Zona por confirmar</span>';
+function pintarProximos() {
+  const e = empresa(), t = estado.zona;
+  let h;
+  if (t === "otra") {
+    h = `<p class="ps-zona">Otra zona</p><p>Esa zona no está en esta demo. Envía tu solicitud y ventas te dice si pueden despachar y qué día.</p>`;
+  } else {
+    const z = e.zonas.find((x) => x[0] === t);
+    const [, s, d] = z, r = proximaEntrega(d);
+    h = `<p class="ps-zona">${t} <span class="ps-tags">${TAG_MUESTRA}${s === "tbc" ? TAG_TBC : ""}</span></p>
+      <dl class="ps-dl">${r ? `<div><dt>Próximo despacho</dt><dd>${fecha(r.d)}</dd></div><div><dt>Hora límite para pedir</dt><dd>${fecha(r.cierre)}, 3:00 p. m.</dd></div>` : `<div><dt>Próximo despacho</dt><dd>Consúltalo con ventas</dd></div>`}<div><dt>Días de ruta</dt><dd>${diasTxt(d)}</dd></div></dl>
+      <p class="ps-note">${s === "tbc" ? "La empresa todavía no confirmó esta zona: ventas te dirá si llega y cuándo. " : ""}No es una entrega garantizada: ventas confirma cada despacho.</p>`;
+  }
+  $("#proxSel").innerHTML = h;
+  const otras = e.zonas.filter((z) => z[0] !== t);
+  const grupo = (titulo, lista) => lista.length ? `<div class="pr-grupo"><h3>${titulo}</h3><ul class="week-list">${lista.map(([z, s, d]) => `<li><button type="button" data-zona="${z}"><b>${z}</b><span>${diasTxt(d)}</span>${s === "tbc" ? TAG_TBC : ""}</button></li>`).join("")}</ul></div>` : "";
+  const isla = otras.filter((z) => PUEBLOS[z[0]].isla), tierra = otras.filter((z) => !PUEBLOS[z[0]].isla);
+  $("#proxRutas").innerHTML = isla.length ? grupo("Otras rutas · Estado Sucre", tierra) + grupo("Isla de Margarita (ferry desde Cumaná)", isla) : grupo("Otras rutas", tierra);
+}
+function fijarZona(t, mover) {
+  estado.zona = t;
+  $("#heroZona").value = t;
+  pintarProximos();
+  if (t !== "otra") elegirZona(t, !!mover);
+  pintarZonaPedido();
 }
 
 function diasTxt(d) {
@@ -433,6 +452,7 @@ function elegirZona(t, mover = true) {
   document.querySelectorAll("#mapa .mu").forEach((g) => g.classList.toggle("on", g.dataset.n === p.mun));
   document.querySelectorAll("#zonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === t)));
   if (mover) { MAPA.cadena++; conducir(t, () => arrancarTour(2200)); }
+  estado.zona = t; $("#heroZona").value = t; pintarProximos(); pintarZonaPedido();
 }
 
 function pintarCategorias() {
@@ -469,18 +489,105 @@ function pintarProductos() {
 
 function total() { let t = 0; for (const [id, n] of estado.carrito) t += P.find((p) => p.id === id).usd * n; return t; }
 
+function itemsPedido() { return [...estado.carrito].filter(([, n]) => n > 0).map(([id, n]) => ({ p: P.find((x) => x.id === id), n })); }
 function pintarPedido() {
-  const items = [...estado.carrito].filter(([, n]) => n > 0);
-  const unidades = items.reduce((s, [, n]) => s + n, 0);
+  const items = itemsPedido();
+  const unidades = items.reduce((s, x) => s + x.n, 0);
   $("#badge").textContent = unidades;
   $("#abrirPedido").setAttribute("aria-label", `Pedido: ${unidades} ${unidades === 1 ? "producto" : "productos"}`);
-  $("#lineas").innerHTML = items.map(([id, n]) => { const p = P.find((x) => x.id === id); return `<li><span class="n">${p.n}</span><span class="t">${usd(p.usd * n)}</span><span class="s">${n} ${unidad(p, n)} · ${p.p} · ${usd(p.usd)} por ${unidad(p)}</span>${accionHTML(p)}</li>`; }).join("");
-  $("#pedidoVacio").hidden = items.length > 0;
-  $("#formPedido").hidden = !items.length;
+  $("#lineas").innerHTML = items.map(({ p, n }) => `<li><span class="n">${p.n}</span><span class="t">${usd(p.usd * n)}</span><span class="s">${n} ${unidad(p, n)} · ${p.p} · ${usd(p.usd)} por ${unidad(p)}</span>${accionHTML(p)}</li>`).join("");
+  $("#pedidoVacio").hidden = items.length > 0 || paso === "recibida";
   const t = total(), m = empresa().minimo, pct = Math.min(100, (t / m) * 100);
-  $("#minimo").innerHTML = items.length ? (t >= m ? `<b>Pedido mínimo alcanzado.</b>` : `Te faltan <b>${usd(m - t)}</b> para el pedido mínimo de ${usd(m)} (muestra).`) + `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : "";
-  $("#totales").innerHTML = items.length ? `<span>Total de muestra</span><span><b>${usd(t)}</b>${estado.tasa ? `<br><span class="small">${bs(t * estado.tasa)}</span>` : ""}</span>` : "";
-  $("#enviarPedido").disabled = !items.length || t < m;
+  $("#minimo").innerHTML = items.length ? (t >= m ? `<b>Pedido mínimo de muestra alcanzado.</b>` : `Te faltan <b>${usd(m - t)}</b> para el pedido mínimo de muestra (${usd(m)}). Puedes enviar la solicitud igual: ventas te dirá si se puede despachar.`) + `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : "";
+  $("#totales").innerHTML = items.length ? `<span>Total de la solicitud</span><span><b>${usd(t)}</b>${estado.tasa ? `<br><span class="small">≈ ${bs(t * estado.tasa)}</span>` : ""}</span>` : "";
+  if (!items.length && paso !== "recibida") paso = "carrito";
+  mostrarPaso();
+  /* Barra fija con el total, para revisar el pedido sin buscar el carrito. */
+  const bar = $("#barraPedido");
+  bar.hidden = !items.length || !$("#pedido").hidden || document.body.classList.contains("modo-ventas");
+  document.body.classList.toggle("con-barra", !bar.hidden);
+  $("#cbTxt").innerHTML = `${unidades} ${unidades === 1 ? "unidad" : "unidades"} · <b>${usd(t)}</b>`;
+}
+
+/* ---------- Solicitud (sin cuenta) ---------- */
+let paso = "carrito", borrador = null, enviando = false;
+function mostrarPaso() {
+  const hay = itemsPedido().length > 0;
+  $("#lineas").hidden = paso !== "carrito";
+  $("#minimo").hidden = $("#totales").hidden = !(paso === "carrito" || paso === "datos");
+  $("#aSolicitud").hidden = !(paso === "carrito" && hay);
+  $("#formPedido").hidden = paso !== "datos";
+  $("#resumen").hidden = paso !== "resumen";
+  $("#recibida").hidden = paso !== "recibida";
+  $("#t-pedido").textContent = { carrito: "Tu pedido", datos: "Tu solicitud", resumen: "Revisa tu solicitud", recibida: "Solicitud recibida" }[paso];
+}
+function irPaso(p, foco) { paso = p; pintarPedido(); const el = foco && $(foco); if (el) el.focus(); }
+function pintarZonaPedido() {
+  const e = empresa(), z = estado.zona, el = $("#ofZona");
+  if (!el) return;
+  if (z && z !== "otra") el.innerHTML = `<p class="of-z">Zona de despacho: <b>${z}</b>${e.zonas.find((x) => x[0] === z)[1] === "tbc" ? " " + TAG_TBC : ""} <button type="button" class="link-btn" id="cambiarZona">Cambiar</button></p>`;
+  else el.innerHTML = `<label>Zona de despacho<select name="zona" required><option value="">Elige tu zona</option>${e.zonas.map(([n]) => `<option>${n}</option>`).join("")}</select></label>`;
+}
+const CLAVE = () => "rjdemo-solicitudes-" + estado.empresa;
+let memoria = {};
+function leerSolicitudes() { try { return JSON.parse(localStorage.getItem(CLAVE()) || "[]"); } catch (_) { return memoria[CLAVE()] || []; } }
+function guardarSolicitudes(l) { memoria[CLAVE()] = l; try { localStorage.setItem(CLAVE(), JSON.stringify(l)); return true; } catch (_) { return false; } }
+const PREFIJO = { jlv: "JLV", milano: "MIL" };
+function pintarResumen() {
+  const b = borrador, e = empresa();
+  $("#resumen").innerHTML = `<h3 class="of-h">Resumen antes de enviar</h3>
+    <ul class="sum-l">${b.items.map((x) => `<li><span>${x.n} ${x.u} · ${x.nombre}<small>${x.pres} · ${usd(x.usd)} por ${x.u1}</small></span><b>${usd(x.usd * x.n)}</b></li>`).join("")}</ul>
+    <p class="sum-t"><span>Total de la solicitud (muestra)</span><b>${usd(b.total)}</b></p>
+    <dl class="sum-d"><div><dt>Negocio</dt><dd>${esc(b.negocio)}</dd></div><div><dt>Contacto</dt><dd>${esc(b.contacto)} · ${esc(b.tel)}</dd></div><div><dt>Zona</dt><dd>${b.zona}${b.tbc ? " " + TAG_TBC : ""}</dd></div><div><dt>Origen</dt><dd>${b.origen}</dd></div></dl>
+    <p class="small">Esto es una <b>solicitud</b>, no un pedido confirmado: ventas revisa disponibilidad, precio y despacho, y te confirma. En esta demo no se envía a nadie.</p>
+    <button type="button" class="btn primary wide" id="enviarSolicitud">Enviar solicitud</button>
+    <button type="button" class="link-btn" id="editarSolicitud">Editar datos</button>`;
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function enviarSolicitud() {
+  if (enviando || !borrador) return;
+  enviando = true;
+  const btn = $("#enviarSolicitud"); if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
+  const lista = leerSolicitudes();
+  let s = lista.find((x) => x.borrador === borrador.id);
+  if (!s) {
+    const n = lista.reduce((m, x) => Math.max(m, x.num || 0), 0) + 1;
+    s = { ...borrador, borrador: borrador.id, num: n, ref: `${PREFIJO[estado.empresa]}-${String(n).padStart(4, "0")}`, estado: "Nueva", fecha: new Date().toISOString() };
+    lista.unshift(s);
+  }
+  const persistio = guardarSolicitudes(lista);
+  estado.carrito.clear(); estado.origen = "Web";
+  pintarProductos();
+  $("#recibida").innerHTML = `<p class="ok-ic" aria-hidden="true">✓</p><h3>Solicitud recibida</h3>
+    <p class="ref">Referencia <b>${s.ref}</b> · ${usd(s.total)}</p>
+    <p>Aún <b>no es un pedido confirmado</b>. Ventas revisa disponibilidad y despacho para ${s.zona} y te confirma.</p>
+    <p class="demo-note"><b>Modo demo:</b> la solicitud se guardó ${persistio ? "solo en este navegador" : "solo mientras esta página esté abierta"}. Ningún vendedor ni otro dispositivo la recibió.</p>
+    <a class="btn secondary wide" href="#ventas" id="irVentas">Ver cómo la recibe ventas (demo)</a>
+    <button type="button" class="link-btn" id="seguir">Seguir comprando</button>`;
+  borrador = null;
+  setTimeout(() => { enviando = false; }, 400);
+  irPaso("recibida", "#recibida");
+}
+
+/* ---------- Bandeja de ventas (demo, solo este navegador) ---------- */
+const SIG = { "Nueva": ["En revisión", "Pasar a «En revisión»"], "En revisión": ["Confirmada", "Confirmar pedido"] };
+function pintarBandeja() {
+  const l = leerSolicitudes();
+  $("#bandeja").innerHTML = l.length ? l.map((s) => `<article class="sol" data-ref="${s.ref}">
+      <header><b class="sol-ref">${s.ref}</b><span class="est est-${s.estado === "Nueva" ? "nueva" : s.estado === "En revisión" ? "rev" : "ok"}">${s.estado}</span>${s.origen === "Instagram" ? '<span class="tag t-ig">Origen: Instagram</span>' : '<span class="tag">Origen: web</span>'}</header>
+      <p class="sol-neg">${esc(s.negocio)} <small>· ${esc(s.contacto)} · ${esc(s.tel)} · datos ficticios</small></p>
+      <p class="sol-z">Zona: <b>${s.zona}</b>${s.tbc ? " " + TAG_TBC : ""}</p>
+      <ul>${s.items.map((x) => `<li>${x.n} ${x.u} · ${x.nombre} (${x.pres}) <b>${usd(x.usd * x.n)}</b></li>`).join("")}</ul>
+      <p class="sol-t">Total: <b>${usd(s.total)}</b></p>
+      ${SIG[s.estado] ? `<button type="button" class="btn ${s.estado === "Nueva" ? "secondary" : "primary"} sm" data-avanzar="${s.ref}">${SIG[s.estado][1]}</button>` : '<p class="small">Confirmada por ventas en la demo. En producción, aquí se avisaría al cliente.</p>'}
+    </article>`).join("") : `<p class="empty-sales">Todavía no hay solicitudes de prueba en este navegador. Agrega productos y envía una solicitud desde «Tu pedido».</p>`;
+}
+function modoVentas() {
+  const on = location.hash === "#ventas";
+  document.body.classList.toggle("modo-ventas", on);
+  $("#ventas").hidden = !on;
+  if (on) { pintarBandeja(); cerrar(false); scrollTo(0, 0); $("#t-ventas").focus(); }
+  pintarPedido();
 }
 
 function cambiar(id, d) {
@@ -493,8 +600,18 @@ function cambiar(id, d) {
   const b = $("#badge"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
 }
 
-function abrir() { $("#pedido").hidden = false; $("#scrim").hidden = false; $("#abrirPedido").setAttribute("aria-expanded", "true"); $("#cerrarPedido").focus(); }
-function cerrar(foco = true) { $("#pedido").hidden = true; $("#scrim").hidden = true; $("#abrirPedido").setAttribute("aria-expanded", "false"); if (foco) $("#abrirPedido").focus(); }
+function abrir() { if (paso === "recibida") paso = "carrito"; $("#pedido").hidden = false; $("#scrim").hidden = false; $("#abrirPedido").setAttribute("aria-expanded", "true"); pintarPedido(); $("#cerrarPedido").focus(); }
+function cerrar(foco = true) { $("#pedido").hidden = true; $("#scrim").hidden = true; $("#abrirPedido").setAttribute("aria-expanded", "false"); if (paso === "recibida") paso = "carrito"; pintarPedido(); if (foco) $("#abrirPedido").focus(); }
+
+function verProducto(id, desdeIG) {
+  if (desdeIG) estado.origen = "Instagram";
+  if (location.hash === "#ventas") history.pushState(null, "", location.pathname + location.search), modoVentas();
+  estado.cat = "Todo"; estado.q = ""; $("#buscar").value = ""; pintarCategorias(); pintarProductos();
+  const c = document.getElementById("prod-" + id); if (!c) return;
+  c.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "center" });
+  c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+  setTimeout(() => c.querySelector("[data-mas]")?.focus({ preventScroll: true }), quieto() ? 0 : 600);
+}
 
 function whatsapp(texto) { window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener"); }
 
@@ -540,16 +657,18 @@ document.addEventListener("DOMContentLoaded", () => {
   nl.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) io2.observe(s); });
 
   /* Consulta de despacho de la portada. */
-  $("#consulta").addEventListener("submit", (ev) => { ev.preventDefault(); const z = $("#heroZona").value; $("#heroRes").innerHTML = respuestaZona(z); if (z !== "otra") elegirZona(z, false); });
+  $("#consulta").addEventListener("submit", (ev) => {
+    ev.preventDefault(); fijarZona($("#heroZona").value, false);
+    $("#proximos").scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" });
+    $("#t-semana").focus({ preventScroll: true });
+  });
+  $("#proxRutas").addEventListener("click", (e) => { const b = e.target.closest("[data-zona]"); if (!b) return; fijarZona(b.dataset.zona, false); $("#proxSel").scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "nearest" }); });
 
-  /* Ir a la ficha de un producto (desde la promoción o la demo de Instagram). */
+  /* Ir a la ficha exacta de un producto (oferta, destacados o enlace de la conversación de Instagram). */
   document.addEventListener("click", (ev) => {
     const v = ev.target.closest("[data-ver]"); if (!v) return;
-    estado.cat = "Todo"; estado.q = ""; $("#buscar").value = ""; pintarCategorias(); pintarProductos();
-    const c = document.getElementById("prod-" + v.dataset.ver); if (!c) return;
-    c.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "center" });
-    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
-    setTimeout(() => c.querySelector("[data-mas]")?.focus({ preventScroll: true }), quieto() ? 0 : 600);
+    ev.preventDefault();
+    verProducto(v.dataset.ver, v.dataset.origen === "instagram");
   });
   $("#verTodos").addEventListener("click", () => { estado.cat = "Todo"; estado.q = ""; $("#buscar").value = ""; pintarCategorias(); pintarProductos(); $("#buscar").focus(); });
   $("#verPedido").addEventListener("click", abrir);
@@ -606,14 +725,64 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#scrim").addEventListener("click", () => cerrar());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#pedido").hidden) cerrar(); });
 
+  $("#aSolicitud").addEventListener("click", () => { pintarZonaPedido(); irPaso("datos", "#formPedido [name=negocio]"); });
+  $("#datosEjemplo").addEventListener("click", () => {
+    const f = $("#formPedido");
+    f.negocio.value = estado.empresa === "jlv" ? "Bodega La Esquina (ficticia)" : "Abasto El Mercadito (ficticio)";
+    f.contacto.value = estado.empresa === "jlv" ? "María Pérez (ficticia)" : "José Rodríguez (ficticio)";
+    f.tel.value = "0414-000-0000";
+    $("#ofErr").textContent = "";
+  });
   $("#formPedido").addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = new FormData(e.target), em = empresa(), t = total();
-    if (!f.get("negocio")) { e.target.negocio.focus(); return; }
-    const lineas = [...estado.carrito].map(([id, n]) => { const p = P.find((x) => x.id === id); return `• ${n} × ${p.n} (${p.p}): ${usd(p.usd * n)}`; });
-    const tasaTxt = estado.tasa ? `\nEquivale a ${bs(t * estado.tasa)} (${estado.tasaReal ? "tasa BCV" : "tasa de ejemplo"} ${bs(estado.tasa)})` : "";
-    whatsapp(`Hola ${em.nombre}, quiero hacer este pedido:\n\n${lineas.join("\n")}\n\nTotal: ${usd(t)}${tasaTxt}\n\nNegocio: ${f.get("negocio")}\nZona: ${f.get("zona")}\nPago: ${f.get("pago")}`);
+    const f = e.target, err = $("#ofErr");
+    const zonaSel = f.querySelector("[name=zona]");
+    const falta = ["negocio", "contacto", "tel"].find((k) => !f[k].value.trim()) || (zonaSel && !zonaSel.value ? "zona" : null);
+    if (falta) { err.textContent = { negocio: "Escribe el nombre del negocio.", contacto: "Escribe un nombre de contacto.", tel: "Escribe un teléfono.", zona: "Elige tu zona de despacho." }[falta]; (f[falta] || zonaSel).focus(); return; }
+    err.textContent = "";
+    if (zonaSel) { estado.zona = zonaSel.value; $("#heroZona").value = estado.zona; pintarProximos(); }
+    const z = empresa().zonas.find((x) => x[0] === estado.zona);
+    borrador = {
+      id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      negocio: f.negocio.value.trim(), contacto: f.contacto.value.trim(), tel: f.tel.value.trim(),
+      zona: estado.zona, tbc: !!z && z[1] === "tbc", origen: estado.origen,
+      items: itemsPedido().map(({ p, n }) => ({ id: p.id, nombre: p.n, pres: p.p, n, u: unidad(p, n), u1: unidad(p), usd: p.usd })),
+    };
+    borrador.total = Math.round(borrador.items.reduce((s, x) => s + x.usd * x.n, 0) * 100) / 100;
+    pintarResumen();
+    irPaso("resumen", "#enviarSolicitud");
   });
+  $("#pedido").addEventListener("click", (e) => {
+    const id = e.target.id;
+    if (id === "volverCarrito") irPaso("carrito", "#cerrarPedido");
+    else if (id === "cambiarZona") { estado.zona = null; pintarZonaPedido(); $("#formPedido [name=zona]").focus(); }
+    else if (id === "enviarSolicitud") enviarSolicitud();
+    else if (id === "editarSolicitud") irPaso("datos", "#formPedido [name=negocio]");
+    else if (id === "seguir") { paso = "carrito"; cerrar(false); }
+    else if (id === "irVentas") { paso = "carrito"; }
+  });
+  $("#cbBtn").addEventListener("click", abrir);
+  $("#borrarDemo").addEventListener("click", () => { guardarSolicitudes([]); pintarBandeja(); });
+  $("#bandeja").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-avanzar]"); if (!b) return;
+    const l = leerSolicitudes(), s = l.find((x) => x.ref === b.dataset.avanzar);
+    if (s && SIG[s.estado]) { s.estado = SIG[s.estado][0]; guardarSolicitudes(l); pintarBandeja(); const nb = document.querySelector(`.sol[data-ref="${s.ref}"] [data-avanzar]`) || document.querySelector(`.sol[data-ref="${s.ref}"]`); nb?.focus?.(); }
+  });
+  /* Globo de atención al cliente */
+  const cf = $("#contacto"), cfb = $("#cfBtn"), cfp = $("#cfPanel");
+  const cfCerrar = (foco) => { cfp.hidden = true; cfb.setAttribute("aria-expanded", "false"); if (foco) cfb.focus(); };
+  cfb.addEventListener("click", (e) => { e.stopPropagation(); const ab = cfp.hidden; cfp.hidden = !ab; cfb.setAttribute("aria-expanded", String(ab)); if (ab) cfp.querySelector(".cf-op").focus(); });
+  cfp.addEventListener("click", (e) => { const op = e.target.closest(".cf-op"); if (!op) return; cfCerrar(false); if (op.dataset.cf === "pedido") abrir(); });
+  document.addEventListener("click", (e) => { if (!cfp.hidden && !cf.contains(e.target)) cfCerrar(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cfp.hidden) cfCerrar(true); });
+  /* Si el globo taparía un botón de la portada, se aparta hasta que el botón deja de estar debajo. */
+  const choca = () => { const r = cfb.getBoundingClientRect(); return [...document.querySelectorAll("#consulta button, #heroZona, .hero .btn.secondary, #redesLista a")].some((el) => { const q = el.getBoundingClientRect(); return q.width && q.left < r.right + 6 && q.right > r.left - 6 && q.top < r.bottom + 6 && q.bottom > r.top - 6; }); };
+  let cfRaf = 0; const cfRevisar = () => { cancelAnimationFrame(cfRaf); cfRaf = requestAnimationFrame(() => { cf.classList.remove("oculto"); if (cfp.hidden && choca()) cf.classList.add("oculto"); }); };
+  addEventListener("scroll", cfRevisar, { passive: true }); addEventListener("resize", cfRevisar); cfRevisar();
+  addEventListener("hashchange", modoVentas);
+  modoVentas();
+  /* Enlace directo a un producto: ?producto=p0 (y &origen=instagram desde la conversación simulada). */
+  try { const u = new URL(location.href), pid = u.searchParams.get("producto"); if (pid) setTimeout(() => verProducto(pid, u.searchParams.get("origen") === "instagram"), 300); } catch (_) {}
 
   $("#formAliado").addEventListener("submit", (e) => {
     e.preventDefault();
