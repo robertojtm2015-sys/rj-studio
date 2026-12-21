@@ -48,7 +48,7 @@ const EMPRESAS = {
     promo: { id: "p2", usd: 20.4, corto: "Harina de maíz · 20 × 1 kg", post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
     destacados: ["p15", "p0", "p20"], zonaDemo: "Cumaná",
     foto: { img: "galpon-milano", alt: "Imagen de muestra generada con IA: galpón con estanterías altas, montacargas y surtido de víveres en paletas" },
-    fotoEmpresa: { src: "img/surtido-milano-800.webp", srcset: "img/surtido-milano-800.webp 800w, img/surtido-milano-1200.webp 1200w", alt: "Imagen de muestra generada con IA: estanterías altas con paletas de víveres", pie: "Imagen de muestra generada con IA para ilustrar el surtido. No muestra instalaciones reales de la empresa." },
+    fotoEmpresa: { src: "img/surtido-milano-800.webp", srcset: "img/surtido-milano-800.webp 800w, img/surtido-milano-1200.webp 1200w", alt: "Imagen de muestra generada con IA: estanterías altas con paletas de víveres", pie: "" },
     marcas: [["Nestlé"], ["Maggi"], ["Savoy"], ["Rosal"], ["Ronco"], ["La Campiña"]].map(([n]) => ({ n, confirmada: false, logo: null })),
     datos: [["Razón social", "Promilca C.A. · RIF J-30110502-8"], ["Almacén en Carúpano", "Calle Monagas, edificio Promilca, sector Mercado Principal"], ["Presencia", "Carúpano, Cumaná e Isla de Margarita", "Según sus perfiles públicos"], ["Instagram", "@productosmilano.ve · @productosmilanomargarita"]],
     zonas: [
@@ -168,7 +168,8 @@ function aplicarEmpresa(id) {
   $("#promoImg").src = `img/p/${pr.f}.webp`; $("#t-promo").textContent = pr.n; $("#promoPres").textContent = pr.p;
   $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`;
   $("#promoAntes").textContent = usd(pr.antes);
-  $("#igProd").innerHTML = e.promo.post; $("#igFicha").textContent = e.promo.ficha;
+  $("#igProd").innerHTML = e.promo.post;
+  $("#igImg").src = `img/p/${pr.f}.webp`; $("#igPrecio").textContent = usd(pr.usd); $("#igUnidad").textContent = "por " + unidad(pr); $("#igAntes").textContent = usd(pr.antes); $("#igFicha").textContent = e.promo.ficha;
   $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
   document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
   document.title = e.nombre + " · Distribución mayorista (demo)";
@@ -186,7 +187,7 @@ function aplicarEmpresa(id) {
   const hi = $("#heroImg"); hi.src = `img/${e.foto.img}-1280.webp`; hi.srcset = `img/${e.foto.img}-1280.webp 1280w, img/${e.foto.img}-1920.webp 1920w`; hi.alt = e.foto.alt;
   $("#heroSrcM").srcset = `img/${e.foto.img}-v-720.webp 720w, img/${e.foto.img}-v-1080.webp 1080w`;
   const cf = $("#coFoto"); cf.hidden = !e.fotoEmpresa;
-  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" srcset="${e.fotoEmpresa.srcset}" sizes="(min-width: 960px) 560px, 100vw" alt="${e.fotoEmpresa.alt}" width="1200" height="900" loading="lazy"><figcaption>${e.fotoEmpresa.pie}</figcaption>` : "";
+  cf.innerHTML = e.fotoEmpresa ? `<img src="${e.fotoEmpresa.src}" srcset="${e.fotoEmpresa.srcset}" sizes="(min-width: 960px) 560px, 100vw" alt="${e.fotoEmpresa.alt}" width="1200" height="900" loading="lazy">${e.fotoEmpresa.pie ? `<figcaption>${e.fotoEmpresa.pie}</figcaption>` : ""}` : "";
   $("#coDatos").innerHTML = e.datos.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}${n ? `<small>${n}</small>` : ""}</dd></div>`).join("");
   $("#destacados").innerHTML = e.destacados.map((i) => P.find((x) => x.id === i)).map((p) => `<li><button type="button" data-ver="${p.id}"><img src="img/p/${p.f}.webp" width="160" height="160" alt=""><span>${p.n}</span><b>${usd(p.usd)}</b><small>por ${unidad(p)}</small></button></li>`).join("");
   $("#heroZona").value = e.zonaDemo;
