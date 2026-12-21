@@ -628,3 +628,23 @@ body[data-empresa="milano"] .hero-img img{object-position:50% 55%}
 .hero-brands a:hover{border-color:var(--blue)}
 .hero-brands[hidden]{display:none}
 @media (max-width:959px){.hero-img img{object-position:72% 42%}body[data-empresa="milano"] .hero-img img{object-position:50% 52%}}
+/* Ajustes móvil: oferta debajo de la imagen (no tapa el producto), descripción corta */
+.hl-short{display:none}
+.ho-short{display:none}
+@media (max-width:599px){
+  .hl-full{display:none}.hl-short{display:inline}
+  .hero-line{margin:8px 0 14px;font-size:16px}
+  .hero .eyebrow{display:none}
+  .hero-img{aspect-ratio:auto;display:flex;flex-direction:column;overflow:hidden}
+  .hero-img img{aspect-ratio:16/5.6;height:auto}
+  .hero-offer{position:static;max-width:none;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 12px;border-radius:0;box-shadow:none;background:var(--act-soft);border-top:1px solid var(--line)}
+  .ho-tag{grid-column:1;grid-row:1}
+  .ho-short{display:block;grid-column:1;grid-row:2;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ho-price{grid-column:2;grid-row:1;justify-self:end;font-size:17px}
+  .ho-cta{grid-column:2;grid-row:2;justify-self:end}
+  .hero-img .sample-flag{top:6px;left:6px;bottom:auto;font-size:11px;padding:2px 6px}
+  .hero{gap:14px;padding-top:12px}
+  .hero-brands{margin-top:12px}
+}
+@media (max-width:599px){.ho-short{white-space:normal;overflow:visible;text-overflow:clip;font-size:13.5px;line-height:1.25}}
+.nw{white-space:nowrap}

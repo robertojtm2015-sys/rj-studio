@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A2366">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3.7">
+<link rel="stylesheet" href="styles.css?v=3.8">
 <style id="nopan">html{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}@supports not (overflow:clip){body{overflow-x:hidden}}html,body{max-width:100%;overscroll-behavior-x:none}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <div class="hero-main">
       <p class="eyebrow" data-t="zona">Carúpano · Estado Sucre</p>
       <h1 id="titulo">Distribución mayorista desde Carúpano</h1>
-      <p class="hero-line" data-t="linea">Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios.</p>
+      <p class="hero-line"><span class="hl-full" data-t="linea">Víveres, bebidas, lácteos y limpieza por caja y por bulto, para bodegas, abastos y comercios.</span><span class="hl-short" data-t="lineaCorta"></span></p>
       <form class="zone-form" id="consulta">
         <label for="heroZona">¿Dónde está tu negocio?</label>
         <div class="zf-row">
@@ -61,17 +61,18 @@
         </div>
       </form>
       <div class="zone-out" id="heroRes" aria-live="polite"></div>
+      <a class="btn secondary" href="#catalogo">Ver productos y precios</a>
       <div class="hero-brands" id="redesMarcas" hidden>
         <p>Marcas que mostramos en redes</p>
         <ul id="redesLista"></ul>
       </div>
-      <a class="btn secondary" href="#catalogo">Ver productos y precios</a>
     </div>
     <figure class="hero-img">
       <img id="heroImg" src="img/escena-jlv-800.webp" srcset="img/escena-jlv-800.webp 800w, img/escena-jlv-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 100vw" width="1600" height="1200" alt="Ilustración de muestra: cajas de mercancía en la acera, listas para cargar" fetchpriority="high">
       <button type="button" class="hero-offer" data-ver="p0" data-promo>
         <span class="ho-tag">Oferta de muestra</span>
         <span class="ho-name" id="hoName">Aceite vegetal · Caja de 12 × 1 L</span>
+        <span class="ho-short" id="hoShort">Aceite vegetal · 12 × 1 L</span>
         <span class="ho-price" id="hoPrice">$24,90 por caja</span>
         <span class="ho-cta">Ver oferta</span>
       </button>
@@ -362,7 +363,7 @@
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<script src="app.js?v=3.7" defer></script>
-<script src="auto.js?v=3.7" defer></script>
+<script src="app.js?v=3.8" defer></script>
+<script src="auto.js?v=3.8" defer></script>
 </body>
 </html>

@@ -18,7 +18,8 @@ const EMPRESAS = {
     sobre: "Comercializadora JLV es una distribuidora con sede en Carúpano que atiende comercios del Estado Sucre.",
     rif: "",
     logo: "img/logo-jlv-wide.webp", logoW: 82,
-    promo: { id: "p0", usd: 24.9, post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
+    lineaCorta: "Víveres, bebidas y limpieza por caja y por bulto.",
+    promo: { id: "p0", usd: 24.9, corto: "Aceite vegetal · 12 × 1 L", post: "Aceite vegetal<br>caja de 12", ficha: "el aceite vegetal" },
     destacados: ["p1", "p3", "p13"], zonaDemo: "Carúpano",
     escena: { img: "escena-jlv", alt: "Ilustración de muestra: cajas de mercancía en la acera, listas para cargar en la carretilla" },
     fotoEmpresa: null,
@@ -43,7 +44,8 @@ const EMPRESAS = {
     sobre: "Productos Milano (Promilca C.A.) distribuye desde Carúpano y Cumaná y tiene presencia en la Isla de Margarita. Se presenta como «Distribuidor #1 en el Oriente del país».",
     rif: "Promilca C.A. · RIF J-30110502-8",
     logo: "img/logo-milano.webp", logoW: 42,
-    promo: { id: "p2", usd: 20.4, post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
+    lineaCorta: "Víveres por caja y por bulto: Carúpano, Cumaná y Margarita (zonas de muestra).",
+    promo: { id: "p2", usd: 20.4, corto: "Harina de maíz · 20 × 1 kg", post: "Harina de maíz<br>bulto de 20", ficha: "la harina de maíz precocida" },
     destacados: ["p15", "p0", "p20"], zonaDemo: "Cumaná",
     escena: { img: "escena-milano", alt: "Ilustración de muestra: productos en el mostrador y un pedido en cajas listo para salir" },
     fotoEmpresa: null,
@@ -165,7 +167,7 @@ function aplicarEmpresa(id) {
   document.body.dataset.empresa = estado.empresa;
   $("#promoImg").src = `img/p/${pr.f}.webp`; $("#t-promo").textContent = pr.n; $("#promoPres").textContent = pr.p;
   $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`;
-  $("#hoName").textContent = `${pr.n} · ${pr.p}`; $("#hoPrice").textContent = `${usd(pr.usd)} por ${unidad(pr)}`; $("#promoAntes").textContent = usd(pr.antes);
+  $("#hoName").textContent = `${pr.n} · ${pr.p}`; $("#hoShort").innerHTML = e.promo.corto.split(" · ").map((x) => `<span class="nw">${x}</span>`).join(" · "); $("#hoPrice").textContent = `${usd(pr.usd)} por ${unidad(pr)}`; $("#promoAntes").textContent = usd(pr.antes);
   $("#igProd").innerHTML = e.promo.post; $("#igFicha").textContent = e.promo.ficha;
   $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
   document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
