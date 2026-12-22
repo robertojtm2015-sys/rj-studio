@@ -58,19 +58,19 @@ nx1M:'Pulsas «Solicitar llamada» y se abre un borrador en tu programa de corre
 nxT:'Qué pasa después',
 typeL:'Tipo de trabajo',
 slotM:'Mañana',slotT:'Tarde',
-navL:'Secciones',homeL:'RJ Studio, inicio',dayL:'Día',hourL:'Hora',msgL:'Mensaje',sendL:'Enviar',hvAltPC:'Vista previa de CAEX Recommerce en computadora, con datos de ejemplo',hvAltM:'Vista previa de CAEX Recommerce en celular',
+navL:'Secciones',homeL:'RJ Studio, inicio',dayL:'Día',hourL:'Hora',msgL:'Mensaje',sendL:'Enviar',hvAltPC:'Web de suministros industriales para el sector petrolero, en computadora',hvAltM:'Web de suministros industriales para el sector petrolero, en celular',
 draft:'',bookC:'Agendar llamada',bookS:'Agendar',t1:'Inicio',t2:'Proyectos',t3:'Servicios',t4:'Precios',t5:'Agenda',
-kick:'Estudio digital · Leipzig',h1:'Webs, redes con IA, automatizaciones y apps para <em>negocios, emprendedores y profesionales</em> de todo el mundo.',lead:'RJ Studio crea webs y tiendas en línea, contenido y reels con IA para redes sociales, y automatizaciones con WhatsApp, agenda y recordatorios. También desarrolla apps a medida, como sistemas de entradas con QR, y ofrece marca, perfil de Google, anuncios y mantenimiento.',seeP:'Ver proyectos',tryB:'Probar la demo',quoteB:'Pedir presupuesto',quoteS:'Presupuesto',
+kick:'Estudio digital · Leipzig',h1:'Webs y automatización para negocios de <em>todo el mundo</em>.',lead:'Tiendas en línea, reels con IA, WhatsApp, agenda y apps a medida para negocios, emprendedores y profesionales.',seeP:'Ver proyectos',tryB:'Probar la demo',quoteB:'Pedir presupuesto',quoteS:'Presupuesto',
 facts:[['3','idiomas: español, alemán e inglés'],['Online','atención a clientes de todo el mundo'],['24/7','respuesta automática configurable (demo)']],
 ecoT:'Cómo se conectan las herramientas de un negocio',ecoL:'simulación · datos de ejemplo',cA:'tareas de ejemplo',cB:'horas de ejemplo',ecoN:'Simulación con datos de ejemplo: los números y eventos son ficticios y no son resultados de clientes. Muestra cómo se conectan los módulos que construye RJ Studio: web, WhatsApp, agenda, registro y redes.',hub:'Tu negocio',hubS:'con IA',
-N:{spark:['Contenido con IA','{n} reels listos'],phone:['Tu celular','{n} aprobados'],share:['Redes','{n} publicados'],web:['Web','{n} visitas hoy'],wa:['WhatsApp','{n} mensajes'],bot:['Bot de IA','{n} respuestas'],cal:['Agenda','{n} citas hoy'],bell:['Recordatorios','{n} enviados'],sheet:['Registro','{n} clientes'],ticket:['Entradas QR','{n} vendidas'],bag:['Tienda','{n} pedidos'],chart:['Informe','+{n} % este mes']},Z:['Atraer','Atender','Vender y medir'],hubB:'con inteligencia artificial',ecoS:['Revisando mensajes…','Preparando contenido…','Ordenando la agenda…','Enviando recordatorios…','Preparando el informe…'],ecoBu:'Cargando la demo…',ecoH:'Toca un módulo o el centro para ver un ejemplo.',
+N:{spark:['Contenido con IA','{n} reels listos'],phone:['Tu celular','{n} aprobados'],share:['Redes','{n} publicados'],web:['Web','{n} visitas hoy'],wa:['WhatsApp','{n} mensajes'],bot:['Bot de IA','{n} respuestas'],cal:['Agenda','{n} citas hoy'],bell:['Recordatorios','{n} enviados'],sheet:['Registro','{n} clientes'],ticket:['Entradas QR','{n} vendidas'],bag:['Tienda','{n} pedidos'],chart:['Informe','+{n} % este mes']},Z:['Atraer','Atender','Vender y medir'],hubB:'con inteligencia artificial',ecoH:'Toca una herramienta para saber qué hace, o el planeta para enviar todo a la vez.',ecoAll:'Todas tus herramientas reciben la información a la vez y trabajan con los mismos datos.',ecoAllS:'Así no tienes que copiar nada a mano',exm:'(ejemplo)',ecoPast:'Antes',help:{web:'Tu web recibe visitas y manda cada consulta, reserva o pedido al lugar correcto.',spark:'La IA prepara reels y publicaciones con tu marca y te los envía para revisar.',share:'Lo que apruebas se publica a su hora en Instagram, TikTok y Facebook.',phone:'Aquí apruebas el contenido y recibes los avisos importantes.',wa:'Tus clientes te escriben como siempre y cada mensaje llega al sistema.',bot:'Responde preguntas al momento y te pasa las que necesitan una persona.',cal:'Guarda las citas que llegan por la web o por WhatsApp.',bell:'Avisa a cada cliente antes de su cita.',bag:'Recibe los pedidos de tu catálogo, listos para preparar.',ticket:'Vende entradas y envía a cada persona su código QR.',sheet:'Reúne a tus clientes y su historial en un solo lugar.',chart:'Resume cada mes los mensajes, las citas y las ventas.'},
 EV:[['Consultorio (ejemplo)','wa','cal','Un paciente reservó una cita de odontología para el viernes a las 10:00'],['Consultorio (ejemplo)','cal','sheet','La cita quedó anotada en el historial del paciente'],['Consultorio (ejemplo)','sheet','bell','Recordatorio enviado por WhatsApp un día antes'],['Fábrica de reels','spark','phone','La IA terminó un reel: «3 mitos sobre la ortodoncia»'],['Fábrica de reels','phone','share','El cliente lo aprobó desde su celular y se publicó en Instagram'],['CAEX Latin Party','web','ticket','Se vendió una entrada y se envió el QR por correo'],['Academia en línea (ejemplo)','web','cal','Reservaron el módulo de resonancia desde Chile'],['Comunidad Hub','spark','share','Noticia del día publicada en 4 comunidades'],['Tienda en línea','wa','bag','Nuevo pedido desde el catálogo de WhatsApp'],['Bot de IA','wa','bot','«¿Cuánto cuesta la limpieza?» Respuesta enviada en 2 segundos'],['Informe mensual','sheet','chart','Informe listo: +38 % de mensajes este mes (ejemplo)'],['Academia en línea (ejemplo)','bot','sheet','Nuevo alumno registrado; su certificado quedó listo']],
 bK:'Pruébalo tú',bT:'Escríbele al bot como si fueras un cliente',bS:'Esta es una simulación de la respuesta automática que RJ Studio puede configurar para tu negocio: responde precios, agenda citas y manda ejemplos. Toca una opción o escribe lo que quieras.',bTicks:['Puede responder en segundos, también fuera del horario laboral','Conoce los servicios y precios del negocio','Agenda citas y las registra automáticamente','Si la consulta es compleja, pasa la conversación a una persona'],online:'en línea · responde al instante',ph:'Escribe un mensaje',
 fK:'Proyectos destacados',fT:'Algunos trabajos recientes',allP:'Ver todos los proyectos',
-aK:'Quién está detrás',aT:'Roberto <span class="jn">J.</span>',a1:'Mi experiencia combina la compraventa online de productos de segunda mano y reacondicionados con el trabajo práctico en bicicletas: compraventa, reparación, restauración y modificación. Esa experiencia me ayuda a entender los retos cotidianos de los pequeños negocios. En RJ Studio creo sitios web, automatizaciones y contenido para redes sociales con apoyo de IA. RJ Studio es una marca de CAEX Groups.',a2:'',
+aK:'Quién está detrás',aT:'Roberto J.',a1:'Mi experiencia combina la compraventa online de productos de segunda mano y reacondicionados con el trabajo práctico en bicicletas: compraventa, reparación, restauración y modificación. Esa experiencia me ayuda a entender los retos cotidianos de los pequeños negocios. En RJ Studio creo sitios web, automatizaciones y contenido para redes sociales con apoyo de IA. RJ Studio es una marca de CAEX Groups.',a2:'',
 kv:[['Marca de','CAEX Groups'],['Actividad','Recommerce: comercio electrónico de productos de segunda mano y reacondicionados'],['Bicicletas de segunda mano','Experiencia en compraventa, reparación, restauración y modificación'],['Especialidad','Webs, redes sociales con IA y automatización'],['Mercados','Todo el mundo, a distancia'],['Idiomas de atención','Español, alemán e inglés'],['Forma de trabajo','A distancia']],
 pK:'Proyectos',pT:'Proyectos de RJ Studio',pS:'Trabajos para clientes, webs, automatizaciones, contenido y aplicaciones propias. Cada ficha describe el trabajo y el estado del proyecto.',
-f:{all:'Todos',client:'Para clientes',own:'Propios',demo:'Demos',dev:'En desarrollo',web:'Webs',auto:'Automatización',app:'Apps y sistemas',cont:'Contenido y redes'},pCount:'Mostrando {n} de {t} proyectos',fL:'Filtrar proyectos',legT:'Cómo leer las fichas',leg:'«Trabajo para cliente»: proyecto realizado para otra persona o negocio y mostrado con su autorización. «Proyecto propio»: creado por RJ Studio o Roberto. «Demo»: simulación con datos de ejemplo. El estado indica si está en línea, en vista previa, en desarrollo o entregado; «Imagen conceptual» identifica una ilustración, no una captura real.',st:{live:'En línea',prev:'Vista previa',dev:'En desarrollo',per:'Proyecto personal',del:'Entregado'},kind:{client:'Trabajo para cliente',own:'Proyecto propio',demo:'Demo'},mockL:'Imagen conceptual, no es captura real',needL:'Necesidad',didL:'Qué hizo RJ Studio',resL:'Resultado',fnote:'24/7 se refiere a la respuesta automática por WhatsApp, una función que RJ Studio configura si el cliente la pide. Puedes probarla aquí, en la demo. Las consultas a RJ Studio las responde una persona.',hvSt:'Vista previa',heroCap:'CAEX Groups · vista previa de la tienda (proyecto propio, con datos de ejemplo)',see:'Ver la web',onPC:' en computadora',onM:' en celular',webOf:'Web de ',mockAlt:'Imagen conceptual de ',shotOf:'Captura real de ',
+f:{all:'Todos',client:'Para clientes',own:'Propios',demo:'Demos',dev:'En desarrollo',web:'Webs',auto:'Automatización',app:'Apps y sistemas',cont:'Contenido y redes'},pCount:'Mostrando {n} de {t} proyectos',fL:'Filtrar proyectos',legT:'Cómo leer las fichas',leg:'«Trabajo para cliente»: proyecto realizado para otra persona o negocio y mostrado con su autorización. «Proyecto propio»: creado por RJ Studio o Roberto. «Demo»: simulación con datos de ejemplo. El estado indica si está en línea, en vista previa, en desarrollo o entregado; «Imagen conceptual» identifica una ilustración, no una captura real.',st:{live:'En línea',prev:'Vista previa',dev:'En desarrollo',per:'Proyecto personal',del:'Entregado'},kind:{client:'Trabajo para cliente',own:'Proyecto propio',demo:'Demo'},mockL:'Imagen conceptual, no es captura real',needL:'Necesidad',didL:'Qué hizo RJ Studio',resL:'Resultado',fnote:'24/7 es la respuesta automática por WhatsApp. A RJ Studio te responde una persona.',hvSt:'En desarrollo',heroCap:'Suministros industriales · proyecto insignia del sector petrolero',see:'Ver la web',onPC:' en computadora',onM:' en celular',webOf:'Web de ',mockAlt:'Imagen conceptual de ',shotOf:'Captura real de ',
 sK:'Servicios',sT:'Lo que RJ Studio puede hacer por tu negocio en internet',sS:'Puedes contratar un solo servicio o combinar varios. Solicita una cotización personalizada.',from:'desde',quote:'A cotizar',
 rK:'Redes con IA, paso a paso',rT:'Tus publicaciones salen a la hora programada. Tú las apruebas desde el celular.',seePr:'Ver precios',
 prK:'Cotización',prT:'Solicita una cotización personalizada',prS:'Cada proyecto se cotiza según lo que necesita tu negocio. Elige un plan o marca los servicios que te interesan y envía tu solicitud.',caK:'Arma tu solicitud',caT:'Marca lo que necesitas',once:'Pago único',month:'Mensual',calcB:'Solicitar cotización',lT:'Lista de precios de referencia',want:'Solicitar cotización',mo:'/mes',svc:'Servicio',fromC:'Desde',
@@ -129,19 +129,19 @@ nx1M:'Du klickst auf „Gespräch anfragen“ und in deinem E-Mail-Programm öff
 nxT:'So geht es weiter',
 typeL:'Art des Projekts',
 slotM:'Vormittag',slotT:'Nachmittag',
-navL:'Bereiche',homeL:'RJ Studio, Startseite',dayL:'Tag',hourL:'Uhrzeit',msgL:'Nachricht',sendL:'Senden',hvAltPC:'Vorschau von CAEX Recommerce am Computer, mit Beispieldaten',hvAltM:'Vorschau von CAEX Recommerce am Handy',
+navL:'Bereiche',homeL:'RJ Studio, Startseite',dayL:'Tag',hourL:'Uhrzeit',msgL:'Nachricht',sendL:'Senden',hvAltPC:'Website für Industriebedarf in der Ölbranche, am Computer',hvAltM:'Website für Industriebedarf in der Ölbranche, am Handy',
 draft:'',bookC:'Gespräch buchen',bookS:'Buchen',t1:'Start',t2:'Projekte',t3:'Leistungen',t4:'Preise',t5:'Termin',
-kick:'Digitalstudio · Leipzig',h1:'Websites, Social Media mit KI, Automatisierungen und Apps für <em>Unternehmen, Gründer und Selbstständige</em> auf der ganzen Welt.',lead:'RJ Studio erstellt Websites und Online-Shops, Inhalte und Reels mit KI für Social Media sowie Automatisierungen mit WhatsApp, Terminbuchung und Erinnerungen. Dazu kommen Apps nach Maß, etwa Ticketsysteme mit QR-Code, sowie Markenauftritt, Google-Profil, Anzeigen und Wartung.',seeP:'Projekte ansehen',tryB:'Demo testen',quoteB:'Angebot anfragen',quoteS:'Angebot',
+kick:'Digitalstudio · Leipzig',h1:'Websites und Automatisierung für Unternehmen <em>weltweit</em>.',lead:'Online-Shops, Reels mit KI, WhatsApp, Terminbuchung und Apps nach Maß für Unternehmen, Gründer und Selbstständige.',seeP:'Projekte ansehen',tryB:'Demo testen',quoteB:'Angebot anfragen',quoteS:'Angebot',
 facts:[['3','Sprachen: Spanisch, Deutsch und Englisch'],['Online','Betreuung für Kunden weltweit'],['24/7','automatische Antwort, konfigurierbar (Demo)']],
 ecoT:'So greifen die Werkzeuge eines Unternehmens ineinander',ecoL:'Simulation · Beispieldaten',cA:'Beispiel-Aufgaben',cB:'Beispiel-Stunden',ecoN:'Simulation mit Beispieldaten: Zahlen und Ereignisse sind erfunden und keine Kundenergebnisse. Sie zeigt, wie die Module zusammenspielen, die RJ Studio baut: Website, WhatsApp, Kalender, Register und Social Media.',hub:'Dein Unternehmen',hubS:'mit KI',
-N:{spark:['Inhalte mit KI','{n} Reels fertig'],phone:['Dein Handy','{n} freigegeben'],share:['Social Media','{n} veröffentlicht'],web:['Website','{n} Besuche heute'],wa:['WhatsApp','{n} Nachrichten'],bot:['KI-Bot','{n} Antworten'],cal:['Kalender','{n} Termine heute'],bell:['Erinnerungen','{n} gesendet'],sheet:['Register','{n} Kunden'],ticket:['QR-Tickets','{n} verkauft'],bag:['Shop','{n} Bestellungen'],chart:['Bericht','+{n} % diesen Monat']},Z:['Gewinnen','Betreuen','Verkaufen & messen'],hubB:'mit künstlicher Intelligenz',ecoS:['Nachrichten werden geprüft…','Inhalte werden vorbereitet…','Kalender wird sortiert…','Erinnerungen werden gesendet…','Bericht wird vorbereitet…'],ecoBu:'Demo wird geladen…',ecoH:'Tippe auf ein Modul oder die Mitte, um ein Beispiel zu sehen.',
+N:{spark:['Inhalte mit KI','{n} Reels fertig'],phone:['Dein Handy','{n} freigegeben'],share:['Social Media','{n} veröffentlicht'],web:['Website','{n} Besuche heute'],wa:['WhatsApp','{n} Nachrichten'],bot:['KI-Bot','{n} Antworten'],cal:['Kalender','{n} Termine heute'],bell:['Erinnerungen','{n} gesendet'],sheet:['Register','{n} Kunden'],ticket:['QR-Tickets','{n} verkauft'],bag:['Shop','{n} Bestellungen'],chart:['Bericht','+{n} % diesen Monat']},Z:['Gewinnen','Betreuen','Verkaufen & messen'],hubB:'mit künstlicher Intelligenz',ecoH:'Tippe auf ein Werkzeug, um zu sehen, was es macht, oder auf den Planeten, um alles zu senden.',ecoAll:'Alle Werkzeuge erhalten die Informationen gleichzeitig und arbeiten mit denselben Daten.',ecoAllS:'So musst du nichts von Hand übertragen',exm:'(Beispiel)',ecoPast:'Zuvor',help:{web:'Deine Website leitet jede Anfrage, Buchung und Bestellung an die richtige Stelle weiter.',spark:'Die KI erstellt Reels und Beiträge in deinem Design und schickt sie dir zur Prüfung.',share:'Was du freigibst, erscheint pünktlich auf Instagram, TikTok und Facebook.',phone:'Hier gibst du Inhalte frei und bekommst wichtige Meldungen.',wa:'Deine Kunden schreiben wie gewohnt, und jede Nachricht landet im System.',bot:'Beantwortet Fragen sofort und gibt schwierige an einen Menschen weiter.',cal:'Speichert Termine von der Website und aus WhatsApp.',bell:'Erinnert jeden Kunden vor seinem Termin.',bag:'Nimmt Bestellungen aus deinem Katalog entgegen.',ticket:'Verkauft Tickets und schickt jedem seinen QR-Code.',sheet:'Sammelt deine Kunden und ihren Verlauf an einem Ort.',chart:'Fasst jeden Monat Nachrichten, Termine und Verkäufe zusammen.'},
 EV:[['Praxis (Beispiel)','wa','cal','Ein Patient hat für Freitag um 10:00 einen Zahnarzttermin gebucht'],['Praxis (Beispiel)','cal','sheet','Der Termin wurde in der Patientenakte gespeichert'],['Praxis (Beispiel)','sheet','bell','Erinnerung einen Tag vorher per WhatsApp gesendet'],['Reel-Fabrik','spark','phone','Die KI hat ein Reel fertiggestellt: „3 Mythen über Zahnspangen“'],['Reel-Fabrik','phone','share','Der Kunde hat es am Handy freigegeben; es ist jetzt auf Instagram'],['CAEX Latin Party','web','ticket','Ticket verkauft, QR-Code per E-Mail verschickt'],['Online-Akademie (Beispiel)','web','cal','MRT-Modul aus Chile gebucht'],['Comunidad Hub','spark','share','Tagesmeldung in 4 Communities veröffentlicht'],['Online-Shop','wa','bag','Neue Bestellung über den WhatsApp-Katalog'],['KI-Bot','wa','bot','„Was kostet die Reinigung?“ In 2 Sekunden beantwortet'],['Monatsbericht','sheet','chart','Bericht fertig: +38 % Nachrichten diesen Monat (Beispiel)'],['Online-Akademie (Beispiel)','bot','sheet','Neuer Teilnehmer registriert, Bescheinigung erstellt']],
 bK:'Probier es aus',bT:'Schreib dem Bot, als wärst du ein Kunde',bS:'Das ist eine Simulation der automatischen Antwort, die RJ Studio für dein Unternehmen einrichten kann: Preise, Termine, Beispiele. Tippe eine Option an oder schreib, was du willst.',bTicks:['Kann in Sekunden antworten, auch außerhalb der Geschäftszeiten','Kennt die Leistungen und Preise des Unternehmens','Bucht Termine und trägt sie automatisch ein','Bei komplexen Anfragen übernimmt ein Mensch'],online:'online · antwortet sofort',ph:'Nachricht schreiben',
 fK:'Ausgewählte Projekte',fT:'Einige aktuelle Arbeiten',allP:'Alle Projekte ansehen',
-aK:'Wer dahinter steht',aT:'Roberto <span class="jn">J.</span>',a1:'Meine Erfahrung verbindet den Online-An- und -Verkauf gebrauchter und wiederaufbereiteter Produkte mit praktischer Arbeit an Fahrrädern: An- und Verkauf, Reparatur, Restaurierung und Umbau. Diese Erfahrung hilft mir, die alltäglichen Herausforderungen kleiner Unternehmen zu verstehen. Bei RJ Studio erstelle ich Websites, Automatisierungen und KI-gestützte Inhalte für Social Media. RJ Studio ist eine Marke von CAEX Groups.',a2:'',
+aK:'Wer dahinter steht',aT:'Roberto J.',a1:'Meine Erfahrung verbindet den Online-An- und -Verkauf gebrauchter und wiederaufbereiteter Produkte mit praktischer Arbeit an Fahrrädern: An- und Verkauf, Reparatur, Restaurierung und Umbau. Diese Erfahrung hilft mir, die alltäglichen Herausforderungen kleiner Unternehmen zu verstehen. Bei RJ Studio erstelle ich Websites, Automatisierungen und KI-gestützte Inhalte für Social Media. RJ Studio ist eine Marke von CAEX Groups.',a2:'',
 kv:[['Marke von','CAEX Groups'],['Tätigkeit','Recommerce: Online-Handel mit gebrauchten und aufbereiteten Produkten'],['Gebrauchte Fahrräder','Erfahrung mit An- und Verkauf, Reparatur, Restaurierung und Umbau'],['Schwerpunkt','Websites, Social Media mit KI, Automatisierung'],['Märkte','Weltweit, aus der Ferne'],['Sprachen','Spanisch, Deutsch und Englisch'],['Arbeitsweise','Aus der Ferne']],
 pK:'Projekte',pT:'Projekte von RJ Studio',pS:'Kundenprojekte, Websites, Automatisierungen, Inhalte und eigene Apps. Jede Karte beschreibt die Arbeit und den aktuellen Projektstatus.',
-f:{all:'Alle',client:'Für Kunden',own:'Eigene',demo:'Demos',dev:'In Entwicklung',web:'Websites',auto:'Automatisierung',app:'Apps und Systeme',cont:'Inhalte und Social Media'},pCount:'{n} von {t} Projekten',fL:'Projekte filtern',legT:'So liest du die Karten',leg:'„Kundenprojekt“: ein mit Zustimmung gezeigtes Projekt für eine andere Person oder ein Unternehmen. „Eigenes Projekt“: von RJ Studio oder Roberto erstellt. „Demo“: Simulation mit Beispieldaten. Der Status zeigt, ob es online, in der Vorschau, in Entwicklung oder übergeben ist; „Konzeptbild“ kennzeichnet eine Illustration statt eines echten Screenshots.',st:{live:'Online',prev:'Vorschau',dev:'In Entwicklung',per:'Privates Projekt',del:'Geliefert'},kind:{client:'Kundenprojekt',own:'Eigenes Projekt',demo:'Demo'},mockL:'Konzeptbild, kein echter Screenshot',needL:'Ausgangslage',didL:'Was RJ Studio gemacht hat',resL:'Ergebnis',fnote:'24/7 bezieht sich auf die automatische WhatsApp-Antwort, eine Funktion, die RJ Studio auf Wunsch einrichtet. Hier kannst du sie in der Demo testen. Anfragen an RJ Studio beantwortet ein Mensch.',hvSt:'Vorschau',heroCap:'CAEX Groups · Vorschau des Shops (eigenes Projekt, mit Beispieldaten)',see:'Website ansehen',onPC:' am Computer',onM:' am Handy',webOf:'Website von ',mockAlt:'Konzeptbild von ',shotOf:'Screenshot: ',
+f:{all:'Alle',client:'Für Kunden',own:'Eigene',demo:'Demos',dev:'In Entwicklung',web:'Websites',auto:'Automatisierung',app:'Apps und Systeme',cont:'Inhalte und Social Media'},pCount:'{n} von {t} Projekten',fL:'Projekte filtern',legT:'So liest du die Karten',leg:'„Kundenprojekt“: ein mit Zustimmung gezeigtes Projekt für eine andere Person oder ein Unternehmen. „Eigenes Projekt“: von RJ Studio oder Roberto erstellt. „Demo“: Simulation mit Beispieldaten. Der Status zeigt, ob es online, in der Vorschau, in Entwicklung oder übergeben ist; „Konzeptbild“ kennzeichnet eine Illustration statt eines echten Screenshots.',st:{live:'Online',prev:'Vorschau',dev:'In Entwicklung',per:'Privates Projekt',del:'Geliefert'},kind:{client:'Kundenprojekt',own:'Eigenes Projekt',demo:'Demo'},mockL:'Konzeptbild, kein echter Screenshot',needL:'Ausgangslage',didL:'Was RJ Studio gemacht hat',resL:'Ergebnis',fnote:'24/7 ist die automatische WhatsApp-Antwort. Bei RJ Studio antwortet dir ein Mensch.',hvSt:'In Entwicklung',heroCap:'Industriebedarf · Vorzeigeprojekt der Ölbranche',see:'Website ansehen',onPC:' am Computer',onM:' am Handy',webOf:'Website von ',mockAlt:'Konzeptbild von ',shotOf:'Screenshot: ',
 sK:'Leistungen',sT:'Was RJ Studio online für dein Unternehmen tun kann',sS:'Du kannst eine einzelne Leistung buchen oder mehrere kombinieren. Fordere ein individuelles Angebot an.',from:'ab',quote:'Auf Anfrage',
 rK:'Social Media mit KI, Schritt für Schritt',rT:'Deine Beiträge erscheinen zur geplanten Zeit. Du gibst sie am Handy frei.',seePr:'Preise ansehen',
 prK:'Angebot',prT:'Fordere ein individuelles Angebot an',prS:'Jedes Projekt wird nach dem Bedarf deines Unternehmens kalkuliert. Wähle ein Paket oder markiere die Leistungen, die dich interessieren, und sende deine Anfrage.',caK:'Anfrage zusammenstellen',caT:'Wähle, was du brauchst',once:'Einmalig',month:'Monatlich',calcB:'Angebot anfordern',lT:'Liste der Richtpreise',want:'Angebot anfordern',mo:'/Monat',svc:'Leistung',fromC:'Ab',
@@ -200,19 +200,19 @@ nx1M:'You click “Request a call” and a draft opens in your email app. Check 
 nxT:'What happens next',
 typeL:'Type of work',
 slotM:'Morning',slotT:'Afternoon',
-navL:'Sections',homeL:'RJ Studio, home',dayL:'Day',hourL:'Time',msgL:'Message',sendL:'Send',hvAltPC:'Preview of CAEX Recommerce on desktop, with sample data',hvAltM:'Preview of CAEX Recommerce on mobile',
+navL:'Sections',homeL:'RJ Studio, home',dayL:'Day',hourL:'Time',msgL:'Message',sendL:'Send',hvAltPC:'Industrial supplies website for oil and gas, on desktop',hvAltM:'Industrial supplies website for oil and gas, on mobile',
 draft:'',bookC:'Book call',bookS:'Book',t1:'Home',t2:'Projects',t3:'Services',t4:'Pricing',t5:'Booking',
-kick:'Digital studio · Leipzig',h1:'Websites, AI social media, automation and apps for <em>businesses, entrepreneurs and professionals</em> all over the world.',lead:'RJ Studio builds websites and online shops, AI-made content and reels for social media, and automation with WhatsApp, booking and reminders. It also develops custom apps, such as QR ticketing systems, and offers branding, Google profiles, ads and maintenance.',seeP:'View projects',tryB:'Try the demo',quoteB:'Request a quote',quoteS:'Quote',
+kick:'Digital studio · Leipzig',h1:'Websites and automation for businesses <em>all over the world</em>.',lead:'Online shops, AI reels, WhatsApp, booking and custom apps for businesses, entrepreneurs and professionals.',seeP:'View projects',tryB:'Try the demo',quoteB:'Request a quote',quoteS:'Quote',
 facts:[['3','languages: Spanish, German and English'],['Online','support for clients worldwide'],['24/7','configurable auto-reply (demo)']],
 ecoT:'How a business’s tools connect',ecoL:'simulation · sample data',cA:'sample tasks',cB:'sample hours',ecoN:'Simulation with sample data: the numbers and events are made up and are not client results. It shows how the modules RJ Studio builds connect: website, WhatsApp, booking, records and social media.',hub:'Your business',hubS:'with AI',
-N:{spark:['AI content','{n} reels ready'],phone:['Your phone','{n} approved'],share:['Social media','{n} published'],web:['Website','{n} visits today'],wa:['WhatsApp','{n} messages'],bot:['AI bot','{n} replies'],cal:['Calendar','{n} bookings today'],bell:['Reminders','{n} sent'],sheet:['Records','{n} clients'],ticket:['QR tickets','{n} sold'],bag:['Shop','{n} orders'],chart:['Report','+{n} % this month']},Z:['Attract','Serve','Sell & measure'],hubB:'with artificial intelligence',ecoS:['Checking messages…','Preparing content…','Sorting the calendar…','Sending reminders…','Preparing the report…'],ecoBu:'Loading the demo…',ecoH:'Tap a module or the centre to see an example.',
+N:{spark:['AI content','{n} reels ready'],phone:['Your phone','{n} approved'],share:['Social media','{n} published'],web:['Website','{n} visits today'],wa:['WhatsApp','{n} messages'],bot:['AI bot','{n} replies'],cal:['Calendar','{n} bookings today'],bell:['Reminders','{n} sent'],sheet:['Records','{n} clients'],ticket:['QR tickets','{n} sold'],bag:['Shop','{n} orders'],chart:['Report','+{n} % this month']},Z:['Attract','Serve','Sell & measure'],hubB:'with artificial intelligence',ecoH:'Tap a tool to see what it does, or the planet to send everything at once.',ecoAll:'All your tools get the information at once and work with the same data.',ecoAllS:'So you never copy anything by hand',exm:'(sample)',ecoPast:'Before',help:{web:'Your website sends every enquiry, booking or order to the right place.',spark:'AI prepares reels and posts with your branding and sends them to you for review.',share:'What you approve goes out on time on Instagram, TikTok and Facebook.',phone:'Here you approve content and get the important alerts.',wa:'Your customers write as usual and every message reaches the system.',bot:'Answers questions right away and passes on those that need a person.',cal:'Saves bookings from your website and WhatsApp.',bell:'Reminds each customer before their appointment.',bag:'Receives orders from your catalogue, ready to prepare.',ticket:'Sells tickets and sends each person their QR code.',sheet:'Keeps your customers and their history in one place.',chart:'Sums up messages, bookings and sales every month.'},
 EV:[['Clinic (sample)','wa','cal','A patient booked a dental appointment for Friday at 10:00'],['Clinic (sample)','cal','sheet','The appointment was added to the patient record'],['Clinic (sample)','sheet','bell','WhatsApp reminder sent one day before'],['Reel factory','spark','phone','The AI finished a reel: “3 myths about braces”'],['Reel factory','phone','share','The client approved it on their phone and it went live on Instagram'],['CAEX Latin Party','web','ticket','Ticket sold and QR code sent by email'],['Online academy (sample)','web','cal','MRI module booked from Chile'],['Comunidad Hub','spark','share','Daily news published in 4 communities'],['Online shop','wa','bag','New order from the WhatsApp catalogue'],['AI bot','wa','bot','“How much is a cleaning?” Answered in 2 seconds'],['Monthly report','sheet','chart','Report ready: +38 % messages this month (sample)'],['Online academy (sample)','bot','sheet','New student registered and certificate issued']],
 bK:'Try it yourself',bT:'Message the bot as if you were a customer',bS:'This is a simulation of the auto-reply RJ Studio can set up for your business: it answers prices, books appointments and shows examples. Tap an option or type anything.',bTicks:['Can reply in seconds, even outside business hours','Knows the business’s services and prices','Books appointments and records them automatically','Hands complex questions over to a person'],online:'online · replies instantly',ph:'Type a message',
 fK:'Featured projects',fT:'Some recent work',allP:'See all projects',
-aK:'Who is behind it',aT:'Roberto <span class="jn">J.</span>',a1:'My experience combines buying and selling second-hand and refurbished products online with hands-on work on bicycles: buying, selling, repairing, restoring and modifying them. This experience helps me understand the everyday challenges of small businesses. At RJ Studio, I build websites, automations and AI-assisted social media content. RJ Studio is a brand of CAEX Groups.',a2:'',
+aK:'Who is behind it',aT:'Roberto J.',a1:'My experience combines buying and selling second-hand and refurbished products online with hands-on work on bicycles: buying, selling, repairing, restoring and modifying them. This experience helps me understand the everyday challenges of small businesses. At RJ Studio, I build websites, automations and AI-assisted social media content. RJ Studio is a brand of CAEX Groups.',a2:'',
 kv:[['A brand of','CAEX Groups'],['Activity','Recommerce: online trade in second-hand and refurbished products'],['Second-hand bicycles','Experience in buying, selling, repair, restoration and custom builds'],['Focus','Websites, AI social media and automation'],['Markets','Worldwide, remotely'],['Languages','Spanish, German and English'],['Way of working','Remotely']],
 pK:'Projects',pT:'RJ Studio projects',pS:'Client websites, automations, content and own apps. Each card describes the work and the project status.',
-f:{all:'All',client:'For clients',own:'Own',demo:'Demos',dev:'In development',web:'Websites',auto:'Automation',app:'Apps and systems',cont:'Content and social media'},pCount:'Showing {n} of {t} projects',fL:'Filter projects',legT:'How to read the cards',leg:'“Client work”: a project for another person or business, shown with their permission. “Own project”: created by RJ Studio or Roberto. “Demo”: a simulation with sample data. The status indicates whether it is live, a preview, in development or delivered; “Concept image” marks an illustration rather than a real screenshot.',st:{live:'Live',prev:'Preview',dev:'In development',per:'Personal project',del:'Delivered'},kind:{client:'Client work',own:'Own project',demo:'Demo'},mockL:'Concept image, not a real screenshot',needL:'The need',didL:'What RJ Studio did',resL:'Result',fnote:'24/7 refers to the automatic WhatsApp reply, a feature RJ Studio sets up if the client wants it. You can try it here in the demo. Enquiries to RJ Studio are answered by a person.',hvSt:'Preview',heroCap:'CAEX Groups · shop preview (own project, with sample data)',see:'Visit website',onPC:' on desktop',onM:' on mobile',webOf:'Website of ',mockAlt:'Concept image of ',shotOf:'Screenshot of ',
+f:{all:'All',client:'For clients',own:'Own',demo:'Demos',dev:'In development',web:'Websites',auto:'Automation',app:'Apps and systems',cont:'Content and social media'},pCount:'Showing {n} of {t} projects',fL:'Filter projects',legT:'How to read the cards',leg:'“Client work”: a project for another person or business, shown with their permission. “Own project”: created by RJ Studio or Roberto. “Demo”: a simulation with sample data. The status indicates whether it is live, a preview, in development or delivered; “Concept image” marks an illustration rather than a real screenshot.',st:{live:'Live',prev:'Preview',dev:'In development',per:'Personal project',del:'Delivered'},kind:{client:'Client work',own:'Own project',demo:'Demo'},mockL:'Concept image, not a real screenshot',needL:'The need',didL:'What RJ Studio did',resL:'Result',fnote:'24/7 is the automatic WhatsApp reply. At RJ Studio, a person answers you.',hvSt:'In development',heroCap:'Industrial supplies · flagship oil and gas project',see:'Visit website',onPC:' on desktop',onM:' on mobile',webOf:'Website of ',mockAlt:'Concept image of ',shotOf:'Screenshot of ',
 sK:'Services',sT:'What RJ Studio can do for your business online',sS:'Hire a single service or combine several. Request a personalised quote.',from:'from',quote:'On request',
 rK:'AI social media, step by step',rT:'Your posts go out at the scheduled time. You approve them from your phone.',seePr:'See pricing',
 prK:'Quote',prT:'Request a personalised quote',prS:'Each project is quoted according to what your business needs. Choose a plan or tick the services you are interested in, and send your request.',caK:'Build your request',caT:'Tick what you need',once:'One-time',month:'Monthly',calcB:'Request a quote',lT:'Reference price list',want:'Request a quote',mo:'/mo',svc:'Service',fromC:'From',
@@ -331,7 +331,6 @@ function render(){
   $('feat').innerHTML=P.filter(p=>p.feat).map((p,i)=>card(p,i,3)).join('');
   renderProjects();
   renderVH();
-  fixRJ();
   $('cats').innerHTML=CATS[L].map(([ic,n,d,items])=>`<div class="cat"><div><h2><span class="cap">${svg(ic)}</span>${n}</h2><p>${d}</p></div><div class="items">${items.map(([a,b,p,m])=>`<div class="item"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`).join('');
   $('flow5').innerHTML=FLOW[L].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
   $('packs').innerHTML=PACKS[L].map(([n,d,p,m,its,b],i)=>`<div class="pack${b?' best':''}" style="animation-delay:${.06*i}s">${b?`<span class="tg">${t('best')}</span>`:''}<h2>${n}</h2><p class="pd">${d}</p><ul>${its.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${b?'':' o'}" href="${wa(t('waPlan')+n)}" target="_blank" rel="noopener">${t('want')}</a></div>`).join('');
@@ -346,125 +345,125 @@ function render(){
 function calc(){const it=allItems();const sel=[...document.querySelectorAll('#opts input:checked')].map(i=>it[+i.value]);$('calcWa').href=wa(t('waCalc')+(sel.length?sel.map(x=>x[0]).join(', '):'…'),t('prT'));}
 document.addEventListener('change',e=>{if(e.target.closest('#opts'))calc();});
 
-/* ecosistema en vivo */
-const NODES=['spark','phone','share','web','wa','bot','cal','bell','sheet','ticket','bag','chart'];
-const ZC=['#1B4D3E','#3E6A8A','#9A6B2F'];
+/* ecosistema en vivo: un planeta recibe la información de una herramienta y la envía a otra */
+const NODES=['web','spark','share','phone','wa','bot','cal','bell','bag','ticket','sheet','chart'];
+const ZC=['#1B4D3E','#2F6285','#8A5A1F'];
 const zone=k=>Math.floor(NODES.indexOf(k)/4);
 const VAL={spark:3,phone:2,share:5,web:148,wa:23,bot:41,cal:6,bell:6,sheet:212,ticket:37,bag:4,chart:38};
-let SM=false,VW=780,VH=560,CX=390,CY=280,NW=152,NH=58,HS=1,GEN=0,VIS=true;
-function geo(){SM=$('eco').clientWidth<600;if(SM){VW=360;VH=740;CX=180;CY=370;NW=164;NH=62;HS=.92;}else{VW=780;VH=560;CX=390;CY=280;NW=152;NH=58;HS=1;}}
-const pos=k=>{const i=NODES.indexOf(k);if(SM){const r=Math.floor(i/2),c=i%2;const Y=[50,138,226,514,602,690][r];return [c?273:87,Y];}const a=-Math.PI/2+i*Math.PI/6;return [CX+312*Math.cos(a),CY+222*Math.sin(a)];};
-let evI=0,evT,cA=0,stT;
+/* tierra firme cada 4 grados de latitud (Natural Earth, dominio público), en bits por fila */
+const LAND='1c00,03000,0060900,6fdc47f8,ffd68dfff8,3fc903ffff8,03f3011fffe4,01fdc04fffff40,00ffc007fffff00,003ff801ff7fff00,003ff000c66fffc00,001ff000227bffe800,0007f8000f07fffe400,0001f80007ffffff8000,0000e00007ff77ffe0000,0000610003fffe7df0000,00001c8001fff70e300000,0000060001fffe021c0000,00000038007fff810200000,0000003e003bff800200000,0000007f0001ff000040000,0000007fc001fe000243000,0000007ff000fe000100e00,0000007ff000fc000000400,0000007fc003f900001000,0000003fc003f20000fc04,0000007f0007d8000ff00,0000007c000f00003fe00,000000f0001c0000ff00,000001c000400004380,000007000000000182,00000800000000004,0000300000000000,000040000000000,00008000000000,000000000000'.split(',');
+let SM=false,VW=800,VH=430,CX=400,CY=180,R=118,NW=178,NH=58,GEN=0,VIS=true;
 const fmt=n=>n.toLocaleString(LOC());
-const val=k=>t('N')[k][1].replace('{n}',fmt(VAL[k]));
+const val=k=>SM?(k==='chart'?'+'+VAL[k]+' %':fmt(VAL[k])):t('N')[k][1].replace('{n}',fmt(VAL[k]));
 const paused=()=>document.body.classList.contains('still')||document.hidden||!VIS;
-const arc=(r,a0,a1)=>{const p=a=>[(r*Math.cos(a*Math.PI/180)).toFixed(1),(r*Math.sin(a*Math.PI/180)).toFixed(1)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M0 0L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z`;};
+function geo(){const w=$('eco').clientWidth;SM=w<700;
+  if(SM){VW=Math.max(250,w);NW=(VW-16)/3;NH=56;R=Math.min(76,VW*.23);CX=VW/2;CY=172+R;VH=CY+R+30+NH*2+8;}
+  else{VW=800;VH=502;CX=400;CY=202;R=134;NW=178;NH=58;}}
+const pos=k=>{const i=NODES.indexOf(k),z=zone(k),r=i%4;
+  if(SM)return [NW/2+z*(NW+8),r<2?52+r*(NH+8):CY+R+30+NH/2+(r-2)*(NH+8)];
+  if(z<2){const o=r===0||r===3?16:0;return [z?VW-NW/2-1-o:NW/2+1+o,66+r*90];}
+  return [NW/2+1+r*((VW-NW-2)/3),VH-NH/2-2];};
+/* línea desde el borde del planeta hasta el módulo */
+function route(k){const [x,y]=pos(k);let ex=x,ey=y;
+  if(SM)ey+=y<CY?NH/2:-NH/2;else if(zone(k)<2)ex+=x<CX?NW/2:-NW/2;else ey-=NH/2;
+  const a=Math.atan2(ey-CY,ex-CX),q=R*1.04,sx=CX+Math.cos(a)*q,sy=CY+Math.sin(a)*q;
+  if(!SM&&zone(k)===2&&k!=='ticket'&&k!=='sheet'){const d=x<CX?1:-1;ex+=d*(NW/2-14);const b=Math.PI/2+d*.62;return `M${(CX+Math.cos(b)*q).toFixed(1)} ${(CY+Math.sin(b)*q).toFixed(1)}C${(CX-d*120).toFixed(1)} ${ey-22} ${(ex+d*6).toFixed(1)} ${ey-34} ${ex.toFixed(1)} ${ey.toFixed(1)}`;}
+  const c=SM||zone(k)===2?[ex,(ey+sy)/2]:[(ex+sx)/2,ey];
+  return `M${sx.toFixed(1)} ${sy.toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;}
+let evI=0,evT,cA=0,taps=0;
+const wait=(ms,fn,g=GEN)=>{let left=ms,last=null;const s=ts=>{if(g!==GEN)return;if(last!==null&&!paused())left-=Math.min(100,ts-last);last=ts;left<=0?fn():requestAnimationFrame(s);};requestAnimationFrame(s);};
+const icoS=(k,x,y,s)=>`<svg class="ic" x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24">${IC[k]}</svg>`;
 function buildEco(){
-  geo();GEN++;clearTimeout(stT);
-  const N=t('N');
-  let s=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${t('ecoT')}"><defs><pattern id="dp" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2C352C"/></pattern><radialGradient id="hg"><stop offset="0" stop-color="#8FC1A9" stop-opacity=".35"/><stop offset="1" stop-color="#1F6B4E" stop-opacity="0"/></radialGradient><radialGradient id="spot"><stop offset="0" stop-color="#1B4D3E" stop-opacity=".06"/><stop offset="1" stop-color="#6FD3A4" stop-opacity="0"/></radialGradient><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6FD3A4" stop-opacity="0"/><stop offset="1" stop-color="#6FD3A4" stop-opacity=".38"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E7A55"/><stop offset=".55" stop-color="#14523A"/><stop offset="1" stop-color="#0E3826"/></linearGradient><pattern id="hx" width="14" height="24" patternUnits="userSpaceOnUse"><path d="M7 0l7 4v8l-7 4-7-4V4z" fill="none" stroke="#6FD3A4" stroke-width=".6"/></pattern><clipPath id="cc"><rect x="-114" y="-64" width="228" height="128" rx="22"/></clipPath></defs><rect width="${VW}" height="${VH}" fill="url(#dp)"/><circle id="spotc" cx="${CX}" cy="${CY}" r="170" fill="url(#spot)"/><circle cx="${CX}" cy="${CY}" r="${SM?160:210}" fill="url(#hg)"/><g id="pt"></g>`;
-  NODES.forEach((k,i)=>{const [x,y]=pos(k);const dx=CX-x,dy=CY-y,sg=i%2?1:-1;const mx=(x+CX)/2-dy*.12*sg,my=(y+CY)/2+dx*.12*sg;s+=`<path class="spoke" id="s-${k}" style="--z:${ZC[zone(k)]}" d="M${x.toFixed(1)} ${y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${CX} ${CY}"/>`;});
-  s+=`<g id="pk"></g><g transform="translate(${CX} ${CY}) scale(${HS})"><g class="hub" id="hub">
-<circle class="rA" r="146"/><circle class="rL" r="124"/>
-<g class="orb o1"><circle cx="146" cy="0" r="3.2"/></g><g class="orb o2"><circle cx="0" cy="130" r="2.6"/></g><g class="orb o3"><circle cx="-114" cy="0" r="2.2"/></g>
-<g id="pulse"></g>
-<circle class="hitA" r="120"/>
-<text class="ht" y="${SM?90:102}">${t('hub')}</text>
-<text class="hst" y="${SM?107:121}"><tspan id="hSt">${t('ecoS')[0]}</tspan></text>
-`;
-s+=`</g></g>`;
-  NODES.forEach(k=>{const [x,y]=pos(k),x0=x-NW/2,y0=y-NH/2,z=zone(k);s+=`<g class="en" id="n-${k}" data-n="${k}" style="color:${ZC[z]}" transform="translate(${x0.toFixed(1)} ${y0.toFixed(1)})"><rect class="bx" width="${NW}" height="${NH}" rx="13"/><text class="tt" x="${NW/2}" y="${NH/2-3}" text-anchor="middle">${N[k][0]}</text><text class="tv" x="${NW/2}" y="${NH/2+15}" text-anchor="middle" id="v-${k}">${val(k)}</text><circle class="dot" cx="${NW-12}" cy="12" r="3.5"/><g id="p-${k}"></g></g>`;});
-  s+=`</svg><canvas id="orb" aria-hidden="true"></canvas><div class="lg">${t('Z').map((z,i)=>`<span><i style="background:${ZC[i]}"></i>${z}</span>`).join('')}<span class="hint">${t('ecoH')}</span></div>`;
-  $('eco').innerHTML=s;$('eco').classList.toggle('sm',SM);$('feed').innerHTML='';evI=0;clearTimeout(evT);
-  particles(GEN);orb(GEN);statusLoop(0);metrics(GEN);nextEv();
+  geo();GEN++;clearTimeout(evT);
+  const N=t('N'),name=k=>SM?N[k][0].replace(/ (con|mit) (IA|KI)$/,' $2'):N[k][0];
+  let s=`<svg viewBox="0 0 ${VW} ${VH.toFixed(0)}" role="group" aria-label="${t('ecoT')}">`;
+  t('Z').forEach((z,i)=>{const n=SM?z.split(' ')[0]:z;const [x,y]=pos(NODES[i*4]);s+=SM?`<text class="zn" x="${x}" y="14" text-anchor="middle" style="fill:${ZC[i]}">${n}</text>`:`<text class="zn" x="${i===1?VW-NW-1:i?3:3}" y="${i===2?VH-NH-14:20}" style="fill:${ZC[i]}">${n}</text>`;});
+  NODES.forEach(k=>{const d=route(k);s+=`<g class="spoke" id="s-${k}" style="--z:${ZC[zone(k)]}"><path class="ln" d="${d}"/><path class="fl" d="${d}"/></g>`;});
+  if(!SM)s+='<g id="pk"></g>';
+  NODES.forEach(k=>{const [x,y]=pos(k);s+=`<g class="en" id="n-${k}" data-n="${k}" role="button" tabindex="0" aria-label="${N[k][0]}. ${t('help')[k]}" style="color:${ZC[zone(k)]}" transform="translate(${(x-NW/2).toFixed(1)} ${(y-NH/2).toFixed(1)})"><rect class="bx" x=".75" y=".75" width="${NW-1.5}" height="${NH-1.5}" rx="14"/>`+
+    (SM?`${icoS(k,10,8,20)}<text class="tv" x="${NW-10}" y="23" text-anchor="end" id="v-${k}">${val(k)}</text><text class="tt" x="${NW/2}" y="46" text-anchor="middle">${name(k)}</text>`
+       :`<rect class="tile" x="10" y="11" width="36" height="36" rx="10"/>${icoS(k,18,19,20)}<text class="tt" x="55" y="26">${name(k)}</text><text class="tv" x="55" y="44" id="v-${k}">${val(k)}</text>`)+'</g>';});
+  if(SM)s+='<g id="pk"></g>';
+  s+=`</svg><canvas id="orb" aria-hidden="true"></canvas><button type="button" class="plb" id="hub"><span>${t('hub').replace(' ',L==='es'?' ':'<br>')}</span></button>`;
+  $('eco').innerHTML=s;$('eco').classList.toggle('sm',SM);
+  document.querySelectorAll('#eco .en .tt,#eco .en .tv').forEach(e=>{const room=e.classList.contains('tt')?(SM?NW-10:NW-62):(SM?NW-42:NW-62);if(e.getComputedTextLength()>room){e.setAttribute('textLength',room.toFixed(0));e.setAttribute('lengthAdjust','spacingAndGlyphs');}});
+  $('feed').innerHTML='';evI=0;fitCard();planet(GEN);
+  const E=t('EV');[E[10],E[8]].forEach(([p,,b,x])=>past(b,x,p));explain(E[0][1],E[0][2],E[0][3],E[0][0],0);
+  wait(900,()=>nextEv());
 }
-
-/* núcleo 3D: esfera de datos que gira, respira y reacciona */
-let ORB={p:0,w:-1,tx:0,ty:0};
-function orb(g){
-  const cv=$('orb'),sv=$('eco').querySelector('svg');if(!cv||!sv)return;
-  const ctx=cv.getContext('2d');const R0=88,OY=-22;let W=0,k=1,dpr=1;
-  const place=()=>{k=sv.clientWidth/VW;const sz=(R0+44)*2*HS*k;dpr=Math.min(2,devicePixelRatio||1);cv.width=sz*dpr;cv.height=sz*dpr;cv.style.width=sz+'px';cv.style.height=sz+'px';cv.style.left=(CX*k-sz/2)+'px';cv.style.top=((CY+OY*HS)*k-sz/2)+'px';W=sz;};
-  place();addEventListener('resize',place);
-  const n=SM?300:480,P=[],G=2.39996;
-  for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*G;P.push([Math.cos(a)*r,y,Math.sin(a)*r,i%9===0?(i%2?1:2):0]);}
-  const E=[];for(let i=0;i<n;i++)for(let j=i+1;j<Math.min(n,i+40);j++){const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],dz=P[i][2]-P[j][2];if(dx*dx+dy*dy+dz*dz<(SM?.06:.04))E.push([i,j]);}
-  
-  let rot=0,tilt=.35,last=0;const Q=new Array(n);
-  const draw=ts=>{if(g!==GEN)return;const dt=Math.min(50,ts-(last||ts));last=ts;
-    if(!paused()||!last){
-    rot+=dt*.00035*(1+ORB.p*3);tilt+=(.35+ORB.ty*.5-tilt)*.05;const ry=rot+ORB.tx*.6;
-    ORB.p*=.965;if(ORB.w>=0){ORB.w+=dt*.0022;if(ORB.w>2.2)ORB.w=-1;}
-    const s=W*dpr/2,R=R0*HS*k*dpr*(1+ORB.p*.07),cy=Math.cos(tilt),sy=Math.sin(tilt),cr=Math.cos(ry),sr=Math.sin(ry);
-    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W*dpr,W*dpr);ctx.translate(s,s);
-    const gl=ctx.createRadialGradient(0,0,R*.1,0,0,R*1.45);gl.addColorStop(0,`rgba(27,77,62,${.28+ORB.p*.3})`);gl.addColorStop(.55,'rgba(27,77,62,.06)');gl.addColorStop(1,'rgba(31,107,78,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,R*1.45,0,7);ctx.fill();
-    for(let i=0;i<n;i++){const [x,y,z]=P[i];const x1=x*cr+z*sr,z1=-x*sr+z*cr;const y2=y*cy-z1*sy,z2=y*sy+z1*cy;const f=2.6/(2.6+z2);Q[i]=[x1*R*f,y2*R*f,z2,f];}
-    ctx.lineWidth=.7*dpr;
-    for(const [i,j] of E){const a=Q[i],b=Q[j];const d=(a[2]+b[2])/2;if(d>.35)continue;ctx.strokeStyle=`rgba(27,77,62,${(.05+(.35-d)*.22).toFixed(3)})`;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
-    for(const ang of [0,1.05,2.1]){ctx.strokeStyle='rgba(27,77,62,.2)';ctx.setLineDash([2*dpr,5*dpr]);ctx.beginPath();for(let t2=0;t2<=6.3;t2+=.12){const x=Math.cos(t2)*Math.cos(ang),z=Math.cos(t2)*Math.sin(ang),y=Math.sin(t2);const x1=x*cr+z*sr,z1=-x*sr+z*cr;const y2=y*cy-z1*sy,z2=y*sy+z1*cy;const f=2.6/(2.6+z2);t2?ctx.lineTo(x1*R*f,y2*R*f):ctx.moveTo(x1*R*f,y2*R*f);}ctx.stroke();ctx.setLineDash([]);}
-    const wl=ORB.w>=0?1-ORB.w:9;
-    for(let i=0;i<n;i++){const q=Q[i],c=(window.ORBC||[[30,27,24],[27,77,62],[27,77,62]])[P[i][3]];let al=.25+(1-q[2])*.38,rr=(.7+(1-q[2])*.9)*dpr;const lat=P[i][1];if(Math.abs(lat-wl)<.14){al=1;rr*=2.1;}
-      ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,al).toFixed(2)})`;ctx.beginPath();ctx.arc(q[0],q[1],rr,0,7);ctx.fill();}
-    const cg=ctx.createRadialGradient(0,0,0,0,0,R*.42);cg.addColorStop(0,'rgba(252,249,244,.9)');cg.addColorStop(.25,`rgba(27,77,62,${.35+ORB.p*.4})`);cg.addColorStop(1,'rgba(31,107,78,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(0,0,R*.42*(1+Math.sin(ts/600)*.06+ORB.p*.25),0,7);ctx.fill();
-    ctx.strokeStyle='rgba(27,77,62,.4)';ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.ellipse(0,0,R*1.18,R*.34,-.35,0,7);ctx.stroke();
-    for(let m=0;m<3;m++){const a=ts/900*(1+m*.35)+m*2.1;const x=Math.cos(a)*R*1.18,y=Math.sin(a)*R*.34;const xr=x*Math.cos(-.35)-y*Math.sin(-.35),yr=x*Math.sin(-.35)+y*Math.cos(-.35);ctx.fillStyle=['#1B4D3E','#5B636B','#9A6B2F'][m];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10*dpr;ctx.beginPath();ctx.arc(xr,yr,2.6*dpr,0,7);ctx.fill();ctx.shadowBlur=0;}
-    }
-    if(!reduced)requestAnimationFrame(draw);};
-  requestAnimationFrame(draw);
+/* explicación de lo que está pasando */
+function explain(a,b,txt,proj,st){
+  const N=t('N'),chip=(k,on)=>`<span class="xc${on?' on':''}" style="--z:${ZC[zone(k)]}">${svg(k)}<b>${N[k][0]}</b></span>`;
+  $('xp').innerHTML=`<div class="xr" data-st="${st}">${chip(a,st===0)}<i class="xl l1"></i><span class="xg"></span><i class="xl l2"></i>${b?chip(b,st===2):''}</div><p class="xt">${txt}</p><p class="xs">${proj}</p>`;const r=$('xp').firstElementChild;if(r.scrollWidth>r.clientWidth)r.classList.add('tight');}
+function about(k){const N=t('N');$('xp').innerHTML=`<div class="xr"><span class="xc on" style="--z:${ZC[zone(k)]}">${svg(k)}<b>${N[k][0]}</b></span></div><p class="xt">${t('help')[k]}</p><p class="xs">${t('N')[k][1].replace('{n}',fmt(VAL[k]))} ${t('exm')}</p>`;}
+function fitCard(){const x=$('xp');x.style.minHeight='';let h=0;t('EV').forEach(([p,a,b,q])=>{explain(a,b,q,p,0);h=Math.max(h,x.offsetHeight);});NODES.forEach(k=>{about(k);h=Math.max(h,x.offsetHeight);});x.style.minHeight=h+'px';}
+const stage=n=>{const r=document.querySelector('#xp .xr');if(!r||!r.dataset.st)return;r.dataset.st=n;const c=r.querySelectorAll('.xc');c[0].classList.toggle('on',n===0);c[1]&&c[1].classList.toggle('on',n===2);};
+/* planeta: esfera iluminada con los continentes en puntos, que gira y late cuando pasa información */
+let ORB={p:0,tx:0,ty:0,rings:[]};
+const PTS=(()=>{const P=[];LAND.forEach((h,r)=>{const la=(82-4*r)*Math.PI/180,n=Math.max(6,Math.round(90*Math.cos(la)));const b=[...h].map(x=>parseInt(x,16).toString(2).padStart(4,'0')).join('');for(let i=0;i<n;i++)if(b[i]==='1'){const lo=(-180+(i+.5)*360/n)*Math.PI/180;P.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]);}});return P;})();
+function planet(g){
+  const cv=$('orb'),sv=$('eco').querySelector('svg'),lb=$('hub');if(!cv||!sv)return;
+  const ctx=cv.getContext('2d');let S=0,k=1,dpr=1,rot=-.75,last=0;const M=1.62;
+  const draw=dt=>{const r=R*k*dpr,c=S*dpr/2,tilt=.32+ORB.ty*.25,ry=rot+ORB.tx*.35;
+    const cy=Math.cos(tilt),sy=Math.sin(tilt),cr=Math.cos(ry),sr=Math.sin(ry);
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.translate(c,c);
+    let q=ctx.createRadialGradient(0,0,r*.9,0,0,r*1.5);q.addColorStop(0,`rgba(70,150,115,${.34+ORB.p*.3})`);q.addColorStop(.35,'rgba(70,150,115,.12)');q.addColorStop(1,'rgba(70,150,115,0)');ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,r*1.5,0,7);ctx.fill();
+    for(const w of ORB.rings){w.t+=dt/1100;if(w.t<1){ctx.strokeStyle=w.c;ctx.globalAlpha=(1-w.t)*.55;ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(0,0,r*(1.02+w.t*.5),0,7);ctx.stroke();ctx.globalAlpha=1;}}
+    ORB.rings=ORB.rings.filter(w=>w.t<1);
+    const ring=(f,A,B)=>{ctx.save();ctx.rotate(-.3);ctx.strokeStyle=f?'rgba(150,205,178,.75)':'rgba(27,77,62,.4)';ctx.lineWidth=1.3*dpr;ctx.beginPath();ctx.ellipse(0,0,r*A,r*B,0,f?0:Math.PI,f?Math.PI:Math.PI*2);ctx.stroke();
+      for(let m=0;m<3;m++){const a=(ORB.a||0)+m*2.094,s=Math.sin(a);if((s>0)!==f)continue;ctx.fillStyle=ZC[m];ctx.strokeStyle='#fff';ctx.lineWidth=1.6*dpr;ctx.beginPath();ctx.arc(Math.cos(a)*r*A,s*r*B,(4.4+s)*dpr,0,7);ctx.fill();ctx.stroke();}ctx.restore();};
+    ORB.a=(ORB.a||.6)+dt*.00045;
+    ring(false,1.3,.46);
+    q=ctx.createRadialGradient(-r*.42,-r*.48,r*.05,0,0,r*1.02);q.addColorStop(0,'#4E9C7B');q.addColorStop(.45,'#1F5C49');q.addColorStop(1,'#0C2F24');ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+    const d=r*.031;
+    for(const [x,y,z] of PTS){const x1=x*cr-z*sr,z1=x*sr+z*cr,y2=y*cy-z1*sy,z2=y*sy+z1*cy;if(z2<.03)continue;
+      const lit=Math.max(0,-x1*.42+y2*.5+z2*.75),e=(x1/.66)**2+(y2/.27)**2,f=e<1?.16:e<2?.16+.84*(e-1):1;
+      ctx.fillStyle=`rgba(${190+lit*50|0},${232+lit*16|0},${212+lit*28|0},${((.3+lit*.62)*f).toFixed(2)})`;ctx.beginPath();ctx.arc(x1*r,-y2*r,d*(.5+z2*.55),0,7);ctx.fill();}
+    q=ctx.createRadialGradient(0,0,r*.84,0,0,r);q.addColorStop(0,'rgba(170,230,200,0)');q.addColorStop(1,`rgba(170,230,200,${.3+ORB.p*.4})`);ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+    ring(true,1.3,.46);};
+  ORB.place=()=>{if(!sv.clientWidth)return;k=sv.clientWidth/VW;S=R*M*2*k;dpr=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(S*dpr);cv.style.width=cv.style.height=S+'px';cv.style.left=CX*k-S/2+'px';cv.style.top=CY*k-S/2+'px';
+    lb.style.width=lb.style.height=R*2*k+'px';lb.style.left=CX*k+'px';lb.style.top=CY*k+'px';draw(0);};
+  ORB.place();if(reduced)return;
+  const loop=ts=>{if(g!==GEN)return;const dt=Math.min(50,ts-(last||ts));last=ts;if(!paused()){rot-=dt*.00011;ORB.p*=.97;draw(dt);}requestAnimationFrame(loop);};
+  requestAnimationFrame(loop);
 }
-function setSt(txt){const e=$('hSt');if(e)e.textContent=txt;}
-function statusLoop(i){clearTimeout(stT);if(!paused())setSt(t('ecoS')[i%t('ecoS').length]);stT=setTimeout(()=>statusLoop(i+1),3200);}
-function metrics(g){if(g!==GEN)return;if(!paused()){const a=$('hAi'),m=$('hMs');if(a)a.textContent=96+Math.floor(Math.random()*4);if(m)m.textContent=8+Math.floor(Math.random()*9);}setTimeout(()=>metrics(g),900);}
-/* partículas de datos que viajan hacia el núcleo */
-function particles(g){
-  const G=$('pt');if(!G||reduced)return;const n=SM?26:42,P=[];
-  for(let i=0;i<n;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(Math.random()*1.4+.6).toFixed(1));c.setAttribute('fill',i%4?'#8A939B':'#1B4D3E');G.append(c);P.push({c,a:Math.random()*6.283,d:120+Math.random()*300,v:.25+Math.random()*.6});}
-  const sx=SM?.55:1,sy=SM?1:.72;let last=0;
-  const step=ts=>{if(g!==GEN)return;const dt=Math.min(50,ts-(last||ts));last=ts;if(!paused()){for(const p of P){p.d-=p.v*dt*.06;p.a+=.0006*dt;if(p.d<70*HS){p.d=260+Math.random()*160;p.a=Math.random()*6.283;}p.c.setAttribute('cx',(CX+Math.cos(p.a)*p.d*sx).toFixed(1));p.c.setAttribute('cy',(CY+Math.sin(p.a)*p.d*sy).toFixed(1));p.c.setAttribute('opacity',Math.min(.8,(p.d-70*HS)/120).toFixed(2));}}requestAnimationFrame(step);};
+function pulse(c){ORB.p=1;ORB.rings.push({t:0,c},{t:-.25,c});ORB.rings.forEach(w=>{if(w.t<0)w.t=0.001;});}
+/* un sobre con el icono de la herramienta recorre la línea hacia el planeta (in) o desde él (out) */
+function shoot(k,dir,dur,done){
+  const pk=$('pk'),sp=$('s-'+k);if(!pk||!sp)return;if(reduced){done&&done();return;}
+  const P=sp.querySelector('.ln'),c=ZC[zone(k)],T=P.getTotalLength(),my=GEN;sp.classList.add('on');
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=[1,2,3,4].map(i=>`<circle class="tr" r="${5-i*.8}" fill="${c}" opacity="${.5-i*.1}"/>`).join('')+`<g class="env" style="color:${c}"><circle r="15" fill="#fff" stroke="${c}" stroke-width="2"/>${icoS(k,-8.5,-8.5,17)}</g>`;pk.append(g);
+  const tr=[...g.querySelectorAll('.tr')],env=g.querySelector('.env');let acc=0,last=null;
+  const step=ts=>{if(my!==GEN)return;if(last!==null&&!paused())acc+=Math.min(60,ts-last);last=ts;const q=Math.min(1,acc/dur),e=q*q*(3-2*q),at=v=>P.getPointAtLength(T*(dir==='in'?1-v:v));
+    const p=at(e);env.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);tr.forEach((o,i)=>{const h=at(Math.max(0,e-(i+1)*.09));o.setAttribute('cx',h.x);o.setAttribute('cy',h.y);});
+    g.setAttribute('opacity',Math.min(1,q*8,(1-q)*8+.02).toFixed(2));
+    if(q<1)requestAnimationFrame(step);else{g.remove();sp.classList.remove('on');done&&done();}};
   requestAnimationFrame(step);
 }
-function plus(k){const g=$('p-'+k);if(!g)return;g.innerHTML=`<text class="plus" x="${NW-30}" y="2">+1</text>`;}
-function pulse(c){ORB.p=1;ORB.w=0;const g=$('pulse');if(!g)return;g.innerHTML=`<circle class="pl" r="70" style="stroke:${c}"/><circle class="pl p2" r="70" style="stroke:${c}"/>`;const h=$('hub');if(h){h.classList.remove('hit');void h.getBBox();h.classList.add('hit');}}
-/* un paquete recorre una línea: hacia el núcleo (in) o desde el núcleo (out) */
-function shoot(k,dir,col,dur,done){
-  const pk=$('pk'),P=$('s-'+k);if(!pk||!P||reduced){done&&done();return;}
-  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<circle class="glow" r="11" fill="${col}"/>`+[0,1,2,3,4].map(i=>`<circle r="${(4-i*.6).toFixed(1)}" opacity="${(.8-i*.15).toFixed(2)}" fill="${col}"/>`).join('')+`<circle r="4.5" fill="${col}"/>`;pk.append(g);
-  const els=[...g.children],hist=[],L=P.getTotalLength(),my=GEN;P.classList.add('on');let acc=0,last=null;
-  const step=ts=>{if(my!==GEN)return;if(last!==null&&!paused())acc+=ts-last;last=ts;const q=Math.min(1,acc/dur),e=q*q*(3-2*q);const pt=P.getPointAtLength(dir==='in'?L*e:L*(1-e));hist.unshift([pt.x,pt.y]);hist.length=Math.min(hist.length,12);
-    els.forEach((el,i)=>{const h=(i>=1&&i<=5)?hist[Math.min(hist.length-1,i*2)]:hist[0];el.setAttribute('cx',h[0]);el.setAttribute('cy',h[1]);});
-    if(q<1)requestAnimationFrame(step);else{g.remove();P.classList.remove('on');done&&done();}};
-  requestAnimationFrame(step);
-}
-function hit(b,txt,proj){
-  VAL[b]+=1;const v=$('v-'+b);if(v)v.textContent=val(b);plus(b);
-  const n=$('n-'+b);if(n){n.classList.add('hot');setTimeout(()=>n.classList.remove('hot'),900);}
-  cA+=1;$('cA').textContent=cA;$('cB').textContent=fmt(Math.round(cA*1.5)/10);
-  if(txt){const f=$('feed');const d=document.createElement('div');d.className='it';d.innerHTML=`<b style="color:${ZC[zone(b)]}">${proj}</b>${txt}`;f.prepend(d);while(f.children.length>4)f.lastChild.remove();}
-}
-function anim(a,b,done){const ca=ZC[zone(a)],cb=ZC[zone(b)];const n=$('n-'+a);n&&n.classList.add('hot');
-  shoot(a,'in',ca,800,()=>{pulse(ca);setSt('→ '+t('N')[b][0]);n&&n.classList.remove('hot');shoot(b,'out',cb,800,done);});}
-function nextEv(){
-  if(paused()){evT=setTimeout(nextEv,800);return;}
-  const E=t('EV'),[proj,a,b,txt]=E[evI%E.length];evI++;
-  anim(a,b,()=>hit(b,txt,proj));
-  evT=setTimeout(nextEv,reduced?4000:2800);
-}
-/* interacción: tocar un módulo o el núcleo */
-let lastTap=0;
-function burst(){const now=Date.now();if(now-lastTap<900)return;lastTap=now;setSt(t('ecoBu'));pulse('#6FD3A4');NODES.forEach((k,i)=>setTimeout(()=>shoot(k,'out',ZC[zone(k)],700,()=>hit(k)),i*60));}
-document.addEventListener('click',e=>{
-  if(!e.target.closest('#eco'))return;
-  const n=e.target.closest('.en');if(n){const k=n.dataset.n,c=ZC[zone(k)];n.classList.add('hot');setSt(t('N')[k][0]+' · '+val(k));shoot(k,'in',c,700,()=>{pulse(c);n.classList.remove('hot');const o=NODES[(NODES.indexOf(k)+4+Math.floor(Math.random()*8))%12];shoot(o,'out',ZC[zone(o)],700,()=>hit(o));});return;}
-  if(e.target.closest('#hub'))burst();
-});
-document.addEventListener('pointermove',e=>{
-  const eco=$('eco');if(!eco||reduced)return;const sv=eco.querySelector('svg');if(!sv)return;const r=sv.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)return;
-  const px=(e.clientX-r.left)/r.width*VW,py=(e.clientY-r.top)/r.height*VH;const sp=$('spotc');if(sp){sp.setAttribute('cx',px.toFixed(0));sp.setAttribute('cy',py.toFixed(0));}
-  ORB.tx=(px-CX)/VW*2;ORB.ty=(py-CY)/VH*2;
-  const ov=e.target.closest&&e.target.closest('.en');document.querySelectorAll('#eco .spoke.hv').forEach(p=>p.classList.remove('hv'));if(ov){const p=$('s-'+ov.dataset.n);p&&p.classList.add('hv');}
-},{passive:true});
+const hot=(k,on)=>{const n=$('n-'+k);n&&n.classList.toggle('hot',on);};
+function hit(b){VAL[b]+=b==='chart'?0:1;const v=$('v-'+b);if(v)v.textContent=val(b);hot(b,true);wait(1800,()=>hot(b,false));
+  cA+=1;$('cA').textContent=cA;$('cB').textContent=fmt(Math.round(cA*1.5)/10);}
+function past(b,txt,proj){const f=$('feed'),d=document.createElement('div');d.className='it';d.innerHTML=`<b style="color:${ZC[zone(b)]}">${proj}</b>${txt}`;f.prepend(d);while(f.children.length>2)f.lastChild.remove();}
+/* recorrido completo de un ejemplo: sale de A, pasa por el planeta y llega a B */
+function run([proj,a,b,txt],after){const my=++taps,ok=()=>my===taps;
+  document.querySelectorAll('.en.hot').forEach(n=>n.classList.remove('hot'));
+  explain(a,b,txt,proj,0);hot(a,true);
+  shoot(a,'in',1300,()=>{hot(a,false);if(!ok())return;pulse(ZC[zone(a)]);stage(1);
+    wait(450,()=>{if(!ok())return;shoot(b,'out',1300,()=>{if(!ok())return;stage(2);hit(b);wait(reduced?4500:2300,()=>{if(!ok())return;past(b,txt,proj);after&&after();});});});});}
+function nextEv(){if(paused()){evT=setTimeout(nextEv,600);return;}const E=t('EV');run(E[evI++%E.length],nextEv);}
+/* tocar un módulo explica qué hace; tocar el planeta envía la información a todo */
+function tapNode(k){const my=++taps;document.querySelectorAll('.en.hot').forEach(n=>n.classList.remove('hot'));hot(k,true);about(k);shoot(k,'in',1100,()=>{pulse(ZC[zone(k)]);});wait(6000,()=>{if(my===taps){hot(k,false);nextEv();}});}
+function burst(){const my=++taps;document.querySelectorAll('.en.hot').forEach(n=>n.classList.remove('hot'));pulse('#1B4D3E');
+  $('xp').innerHTML=`<div class="xr"><span class="xg big"></span><b>${t('hub')}</b></div><p class="xt">${t('ecoAll')}</p><p class="xs">${t('ecoAllS')}</p>`;
+  NODES.forEach((k,i)=>wait(i*70+10,()=>shoot(k,'out',1100,()=>{hot(k,true);wait(900,()=>hot(k,false));})));wait(6000,()=>{if(my===taps)nextEv();});}
+document.addEventListener('click',e=>{const n=e.target.closest('#eco .en');if(n){tapNode(n.dataset.n);return;}if(e.target.closest('#hub'))burst();});
+document.addEventListener('keydown',e=>{const n=(e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('#eco .en');if(n){e.preventDefault();tapNode(n.dataset.n);}});
+document.addEventListener('pointermove',e=>{const c=$('eco');if(!c||reduced||e.pointerType==='touch')return;const r=c.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)return;ORB.tx=(e.clientX-r.left)/r.width-.5;ORB.ty=(e.clientY-r.top)/r.height-.5;},{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{VIS=es[0].isIntersecting;}).observe(document.querySelector('.eco'));
-let lastSM=null;addEventListener('resize',()=>{const v=$('eco').clientWidth<600;if(lastSM!==null&&v!==lastSM)buildEco();lastSM=v;});
+/* se recalcula solo cuando el diagrama es visible: al volver a Inicio, girar el celular o cambiar de idioma en otra sección */
+let ecoW=0;
+if('ResizeObserver' in window)new ResizeObserver(()=>{const w=$('eco').clientWidth;if(w===ecoW)return;ecoW=w;if(!w)return;if(w<700!==SM||(SM&&Math.abs(w-VW)>1))buildEco();else{if(ORB.place)ORB.place();fitCard();const E=t('EV');explain(E[0][1],E[0][2],E[0][3],E[0][0],0);}}).observe($('eco'));
 /* bot de demostración */
 function addMsg(txt,who){const m=document.createElement('div');m.className='m '+who;m.textContent=txt;$('msgs').append(m);$('msgs').scrollTop=1e5;return m;}
 function botSay(txt,after){const ty=addMsg(BOT[L].typing,'t');setTimeout(()=>{ty.remove();addMsg(txt,'b');after&&after();},reduced?100:900);}
@@ -626,4 +625,3 @@ document.addEventListener('click',e=>{
     card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});card.classList.add('hl');setTimeout(()=>card.classList.remove('hl'),2200);
     const lnk=card.querySelector('h2');if(lnk){lnk.setAttribute('tabindex','-1');lnk.focus({preventScroll:true});}},reduced?0:450);
 },true);
-function fixRJ(){document.querySelectorAll('h1,h2,h3,.fg').forEach(el=>{if(el.querySelector('.rjn'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(/\bRJ\b/.test(w.currentNode.nodeValue))ns.push(w.currentNode);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\bRJ\b)/).forEach(p=>{if(p==='RJ'){const sp=document.createElement('span');sp.className='rjn';sp.textContent='RJ';f.appendChild(sp);}else if(p)f.appendChild(document.createTextNode(p));});n.replaceWith(f);});});}
