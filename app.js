@@ -1,5 +1,5 @@
 const PHONE='';   // WhatsApp de Roberto: código de país y número, solo dígitos
-const API='';     // URL del Apps Script de la agenda (cuando esté activo)
+const API='https://script.google.com/macros/s/AKfycbz2vJ9k0uIwNGhE0RBJH3u63VcMHFcbmLHpYjXiY4VaEgXGILNwDL-6lXS8zCf6RhM/exec';     // URL del Apps Script de la agenda (cuando esté activo)
 const GOAT='';
 const IG='';     // usuario de Instagram, sin @
 const MAIL=['robertojtm2015','gmail.com'].join('@');    // código de GoatCounter para contar visitas, p. ej. 'rjestudio'
