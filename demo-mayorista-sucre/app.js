@@ -169,7 +169,7 @@ function aplicarEmpresa(id) {
   $("#promoPrecio").textContent = `${usd(pr.usd)} por ${unidad(pr)}`;
   $("#promoAntes").textContent = usd(pr.antes);
   $("#igProd").innerHTML = e.promo.post;
-  $("#igImg").src = `img/p/${pr.f}.webp`; $("#igPrecio").textContent = usd(pr.usd); $("#igUnidad").textContent = "por " + unidad(pr); $("#igAntes").textContent = usd(pr.antes); $("#igFicha").textContent = e.promo.ficha;
+  $("#igImg").src = `img/p/ig-${pr.f}.webp`; $("#igPrecio").textContent = usd(pr.usd); $("#igUnidad").textContent = "por " + unidad(pr); $("#igAntes").textContent = usd(pr.antes); $("#igFicha").textContent = e.promo.ficha;
   $("#igPost").setAttribute("aria-label", "Publicación de muestra: promoción de " + pr.n.toLowerCase());
   document.querySelectorAll("[data-promo]").forEach((b) => { b.dataset.ver = pr.id; });
   document.title = e.nombre + " · Distribución mayorista (demo)";

@@ -860,3 +860,8 @@ body.pedido-abierto .contact-fab,body.escribiendo .contact-fab{opacity:0;pointer
 .ig-price s{font-size:14px;color:#5B6475}
 .ig-of{flex-basis:100%;font-size:11.5px;font-weight:700;color:var(--act-ink,var(--navy));text-transform:none}
 .ig-cta{position:relative}
+
+/* Promoción de Instagram: el producto se ve de cerca */
+.ig-post .ig-img{right:3%;top:-4%;width:auto;height:104%;max-width:44%;object-fit:contain;object-position:right top;transform:rotate(-3deg);transform-origin:50% 35%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+.ig-post b{max-width:54%}
+.ig-post .ig-price{max-width:56%}

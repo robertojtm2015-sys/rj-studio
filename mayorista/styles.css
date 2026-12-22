@@ -869,3 +869,8 @@ body.pedido-abierto .contact-fab,body.escribiendo .contact-fab{opacity:0;pointer
 .tour a:focus-visible{outline:2px solid #2DB4F0;outline-offset:2px}
 body.modo-ventas .tour ol{display:none}
 .ft-logo{height:32px;width:auto}
+
+/* Promoción de Instagram: el producto se ve de cerca */
+.ig-post .ig-img{right:3%;top:-4%;width:auto;height:104%;max-width:44%;object-fit:contain;object-position:right top;transform:rotate(-3deg);transform-origin:50% 35%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+.ig-post b{max-width:54%}
+.ig-post .ig-price{max-width:56%}
