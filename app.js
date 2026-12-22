@@ -3,8 +3,14 @@ const API='';     // URL del Apps Script de la agenda (cuando esté activo)
 const GOAT='';
 const IG='';     // usuario de Instagram, sin @
 const MAIL=['robertojtm2015','gmail.com'].join('@');    // código de GoatCounter para contar visitas, p. ej. 'rjestudio'
+/* datos del responsable: obligatorios antes de publicar */
+const LEGAL={nombre:'',direccion:''};
+const RESP=`${LEGAL.nombre||'[NOMBRE COMPLETO]'}, RJ Studio<br>${LEGAL.direccion||'[CALLE, NÚMERO, CÓDIGO POSTAL, CIUDAD, PAÍS]'}<br><a href="mailto:${MAIL}">${MAIL}</a>`;
 const $=id=>document.getElementById(id);
 const IC={pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',bike:'<circle cx="5.5" cy="16.5" r="3.7"/><circle cx="18.5" cy="16.5" r="3.7"/><path d="M5.5 16.5 9 8.5h6.5l3 8"/><path d="M9 8.5l3.2 8h-6.7"/><path d="M12.2 16.5l3.3-8-.8-3h2.6"/><path d="M7.4 6h3"/>',web:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.2 9.3c.3 1.9 1.6 3.4 3.5 4.2l1.1-1 1.7.8-.4 1.5c-3.4-.4-6-3-6.4-6.3l1.4-.5.8 1.7z"/>',bot:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',sheet:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',bell:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>',spark:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',share:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',ticket:'<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',bag:'<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',chart:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',pen:'<path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>',film:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',grow:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',app:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M17.5 14h.01"/>',arr:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'};
+const PRIV={es:'<h1 class="fg h2">Aviso de privacidad</h1><h2>Quién es responsable</h2><p>'+RESP+'</p><h2>Qué pasa cuando envías una solicitud</h2><p>Recibimos lo que escribes en el formulario: nombre, correo y, si los indicas, WhatsApp, negocio, fecha preferida, servicios y mensaje. Los usamos para responderte y preparar tu llamada o cotización.</p><p>La base legal es el artículo 6.1.b del RGPD (pasos previos a un contrato que tú pides) y, para otras consultas, el artículo 6.1.f (nuestro interés en responder). El nombre y el correo son necesarios para contestarte; lo demás es opcional.</p><h2>Quién recibe los datos</h2><p>El formulario funciona con Google Apps Script y la solicitud llega a nuestro buzón de Gmail, ambos servicios de Google (Google Ireland Limited, Irlanda). Google puede tratar datos en Estados Unidos y está adherida al Marco de Privacidad de Datos UE-EE. UU. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacidad de Google</a>.</p><p>No vendemos tus datos ni los usamos para publicidad.</p><h2>Alojamiento de la web</h2><p>Esta web está en GitHub Pages. GitHub registra la dirección IP de quien la visita por motivos de seguridad (artículo 6.1.f del RGPD). GitHub también está adherida al Marco de Privacidad de Datos UE-EE. UU. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Privacidad de GitHub</a>.</p><h2>Lo que se guarda en tu navegador</h2><p>Solo el idioma y el fondo que eliges, para recordarlos. No usamos cookies de publicidad ni de análisis. Lo que escribes en el bot de demostración no se envía a nadie.</p><h2>Cuánto tiempo guardamos los datos</h2><p>Borramos tu solicitud cuando está resuelta y ya no hace falta, salvo que la ley obligue a conservarla más tiempo, por ejemplo si llegamos a un contrato.</p><h2>Tus derechos</h2><p>Puedes pedirnos acceso a tus datos, corregirlos, borrarlos, limitar su uso o recibirlos en un formato portátil. También puedes oponerte a su uso cuando se base en nuestro interés. Escríbenos al correo de arriba. Además, puedes reclamar ante una autoridad de protección de datos.</p>',
+de:'<h1 class="fg h2">Datenschutzerklärung</h1><h2>Verantwortlich</h2><p>'+RESP+'</p><h2>Wenn du eine Anfrage sendest</h2><p>Wir erhalten, was du ins Formular einträgst: Name, E-Mail und, falls angegeben, WhatsApp, Unternehmen, Wunschdatum, Leistungen und Nachricht. Wir verwenden die Angaben, um dir zu antworten und dein Gespräch oder Angebot vorzubereiten.</p><p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf deine Anfrage) und bei sonstigen Anfragen Art. 6 Abs. 1 lit. f DSGVO (unser Interesse, sie zu beantworten). Name und E-Mail sind für die Antwort nötig, alles andere ist freiwillig.</p><h2>Wer die Daten erhält</h2><p>Das Formular läuft über Google Apps Script, und die Anfrage kommt in unserem Gmail-Postfach an. Beides sind Dienste von Google (Google Ireland Limited, Irland). Google kann Daten in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutz bei Google</a>.</p><p>Wir verkaufen deine Daten nicht und nutzen sie nicht für Werbung.</p><h2>Hosting</h2><p>Diese Website liegt bei GitHub Pages. GitHub speichert aus Sicherheitsgründen die IP-Adresse der Besucher (Art. 6 Abs. 1 lit. f DSGVO). Auch GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutz bei GitHub</a>.</p><h2>Was in deinem Browser gespeichert wird</h2><p>Nur die Sprache und der Hintergrund, die du auswählst, damit wir sie uns merken. Wir setzen keine Werbe- oder Analyse-Cookies ein. Was du in den Demo-Bot schreibst, wird an niemanden gesendet.</p><h2>Speicherdauer</h2><p>Wir löschen deine Anfrage, sobald sie erledigt ist und nicht mehr gebraucht wird, es sei denn, das Gesetz schreibt eine längere Aufbewahrung vor, zum Beispiel nach einem Vertragsabschluss.</p><h2>Deine Rechte</h2><p>Du kannst Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Du kannst außerdem der Verarbeitung widersprechen, soweit sie auf unserem berechtigten Interesse beruht. Schreib uns dafür an die oben genannte E-Mail-Adresse. Du hast auch das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>',
+en:'<h1 class="fg h2">Privacy notice</h1><h2>Who is responsible</h2><p>'+RESP+'</p><h2>When you send a request</h2><p>We receive what you enter in the form: name, email and, if you add them, WhatsApp, business, preferred date, services and message. We use this to reply and prepare your call or quote.</p><p>The legal basis is Art. 6(1)(b) GDPR (steps you request before a contract) and, for other enquiries, Art. 6(1)(f) GDPR (our interest in replying). We need your name and email to answer; everything else is optional.</p><h2>Who receives the data</h2><p>The form runs on Google Apps Script and the request arrives in our Gmail inbox. Both are Google services (Google Ireland Limited, Ireland). Google may process data in the United States and is certified under the EU-US Data Privacy Framework. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy</a>.</p><p>We do not sell your data or use it for advertising.</p><h2>Website hosting</h2><p>This website is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security purposes (Art. 6(1)(f) GDPR). GitHub is also certified under the EU-US Data Privacy Framework. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy</a>.</p><h2>What is stored in your browser</h2><p>Only the language and background you choose, so we can remember them. We use no advertising or analytics cookies. What you type in the demo bot is not sent to anyone.</p><h2>How long we keep the data</h2><p>We delete your request once it is resolved and no longer needed, unless the law requires us to keep it longer, for example after a contract.</p><h2>Your rights</h2><p>You can ask for access to your data, correction, deletion, restriction or a portable copy. You can also object to its use where it is based on our interest. Write to the email address above. You also have the right to complain to a data protection authority.</p>'};
 const svg=(k,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const T={es:{
 hdB:'Reservar una llamada',hdS:'Reservar',
@@ -12,6 +18,24 @@ aImg:'Roberto J., fundador de RJ Studio',
 stripL:'Proyectos con captura real: desliza y toca uno para ver su ficha',
 aD:'Webs, software y automatización para negocios',
 okRe:'Abrir el borrador otra vez',
+fE:'Correo',
+eE:'Escribe un correo válido para poder responderte.',
+sumE:'Correo',
+sumPl:'Plan',
+sumSv:'Servicios',
+plL:'Plan (opcional)',
+pl0:'Sin plan elegido',
+eSel:'Elige un plan, marca un servicio o cuéntanos qué necesitas.',
+qSubj:'Solicitud de cotización · RJ Studio',
+sending:'Enviando…',
+okTA:'Solicitud enviada',
+okQ:'RJ Studio ya tiene tu solicitud y te responderá por correo.',
+koT:'No pudimos confirmar el envío',
+koP:'Tus datos siguen en el formulario. Inténtalo otra vez o envíalos desde tu correo:',
+koB:'Enviar desde mi correo',
+pvN:'Usaremos tus datos solo para responder a tu solicitud.',
+pvL:'Privacidad',
+pvA:'Ver el aviso de privacidad',
 bkSubj:'Solicitud de llamada · RJ Studio',
 sumM:'Mensaje',
 sumI:'Interés',
@@ -51,7 +75,7 @@ dayLg:'Elige la fecha que prefieres',
 bkN:'Las fechas y franjas son preferencias, no reservas: elegir un día no confirma ninguna cita. RJ Studio confirmará la fecha y la hora por correo.',
 altL:'¿Prefieres escribir directamente?',
 nx3:'La llamada solo queda acordada cuando recibes esa confirmación.',
-nx2:'Cuando RJ Studio reciba tu correo, te responderá por correo para confirmar la fecha y la hora.',
+nx2:'RJ Studio te responderá por correo para confirmar la fecha y la hora.',
 nx1A:'Envías la solicitud desde este formulario.',
 nx1W:'Envías la solicitud: se abre WhatsApp con el mensaje listo y solo tienes que mandarlo.',
 nx1M:'Pulsas «Solicitar llamada» y se abre un borrador en tu programa de correo. Revísalo y pulsa Enviar.',
@@ -75,14 +99,32 @@ sK:'Servicios',sT:'Lo que RJ Studio puede hacer por tu negocio en internet',sS:'
 rK:'Redes con IA, paso a paso',rT:'Tus publicaciones salen a la hora programada. Tú las apruebas desde el celular.',seePr:'Ver precios',
 prK:'Cotización',prT:'Solicita una cotización personalizada',prS:'Cada proyecto se cotiza según lo que necesita tu negocio. Elige un plan o marca los servicios que te interesan y envía tu solicitud.',caK:'Arma tu solicitud',caT:'Marca lo que necesitas',once:'Pago único',month:'Mensual',calcB:'Solicitar cotización',lT:'Lista de precios de referencia',want:'Solicitar cotización',mo:'/mes',svc:'Servicio',fromC:'Desde',
 cK:'Agenda y contacto',cT:'Una conversación inicial, sin compromiso',cS:'Cuéntale a RJ Studio qué necesitas e indica la fecha y la franja que prefieres. En esa primera conversación se verá qué se podría hacer en tu negocio y cuánto costaría.',tbc:'por confirmar',tbc2:'por confirmar',tbc3:'por confirmar',mailL:'Correo',waB:'Escribir por WhatsApp',mailB:'Escribir por correo',okM:'Revísalo y pulsa Enviar; todavía no hemos recibido tu solicitud. Elegir una fecha no reserva ninguna cita: RJ Studio te responderá por correo para confirmar la fecha y la hora.',
-bkT:'Solicita una llamada',bkZ:'Franja en hora de Venezuela',fN:'Nombre',fB:'Tu negocio (opcional)',fBp:'Ej.: tienda de ropa',fI:'Área de interés (opcional)',fS:'Solicitar llamada',eDay:'Elige una fecha preferida.',eName:'Escribe tu nombre.',okA:'Los datos se transmitieron al formulario de RJ Studio. Todavía no hay ninguna cita confirmada.',okW:'Se abrió WhatsApp con la solicitud. Envía el mensaje para que llegue a RJ Studio. Todavía no es una cita reservada: la fecha y la hora se confirmarán por WhatsApp o por correo.',
-foot:'RJ Studio es una marca de CAEX Groups',fxL:['Fondo: suave','Fondo: intenso','Fondo: apagado'],pause:'Pausar animaciones',play:'Reanudar animaciones',waMsg:'Hola, RJ Studio: vi su web y quiero información.',waPlan:'Hola, RJ Studio: me interesa el plan ',waCalc:'Hola, RJ Studio: quiero una cotización personalizada para: ',waBook:'Hola, RJ Studio: quiero solicitar una llamada.'
+bkT:'Solicita una llamada',bkZ:'Franja en hora de Venezuela',fN:'Nombre',fB:'Tu negocio (opcional)',fBp:'Ej.: tienda de ropa',fI:'Área de interés (opcional)',fS:'Solicitar llamada',eDay:'Elige una fecha preferida.',eName:'Escribe tu nombre.',okA:'RJ Studio ya tiene tu solicitud. Todavía no hay ninguna cita: te responderá por correo para confirmar la fecha y la hora.',okW:'Se abrió WhatsApp con la solicitud. Envía el mensaje para que llegue a RJ Studio. Todavía no es una cita reservada: la fecha y la hora se confirmarán por WhatsApp o por correo.',
+foot:'RJ Studio es una marca de CAEX Groups',fxL:['Fondo: suave','Fondo: intenso','Fondo: apagado'],pause:'Pausar animaciones',play:'Reanudar animaciones',waMsg:'Hola, RJ Studio: vi su web y quiero información.',waPlan:'Hola, RJ Studio: me interesa el plan ',waCalc:'Hola, RJ Studio: quiero una cotización personalizada.',waBook:'Hola, RJ Studio: quiero solicitar una llamada.'
 },de:{
 hdB:'Termin buchen',hdS:'Buchen',
 aImg:'Roberto J., Gründer von RJ Studio',
 stripL:'Projekte mit echtem Screenshot: wischen und antippen, um die Karte zu sehen',
 aD:'Websites, Software und Automatisierung für Unternehmen',
 okRe:'Entwurf erneut öffnen',
+fE:'E-Mail',
+eE:'Bitte gib eine gültige E-Mail-Adresse ein, damit wir antworten können.',
+sumE:'E-Mail',
+sumPl:'Paket',
+sumSv:'Leistungen',
+plL:'Paket (optional)',
+pl0:'Kein Paket gewählt',
+eSel:'Wähle ein Paket, markiere eine Leistung oder beschreib, was du brauchst.',
+qSubj:'Angebotsanfrage · RJ Studio',
+sending:'Wird gesendet…',
+okTA:'Anfrage gesendet',
+okQ:'RJ Studio hat deine Anfrage erhalten und antwortet dir per E-Mail.',
+koT:'Wir konnten den Versand nicht bestätigen',
+koP:'Deine Angaben stehen noch im Formular. Versuch es noch einmal oder sende sie per E-Mail:',
+koB:'Per E-Mail senden',
+pvN:'Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten.',
+pvL:'Datenschutz',
+pvA:'Datenschutzerklärung lesen',
 bkSubj:'Gesprächsanfrage · RJ Studio',
 sumM:'Nachricht',
 sumI:'Interesse',
@@ -122,7 +164,7 @@ dayLg:'Wähle dein Wunschdatum',
 bkN:'Datum und Zeitfenster sind Wünsche, keine Buchung: Die Auswahl eines Tages bestätigt keinen Termin. RJ Studio bestätigt Datum und Uhrzeit per E-Mail.',
 altL:'Lieber direkt schreiben?',
 nx3:'Das Gespräch ist erst vereinbart, wenn du diese Bestätigung erhalten hast.',
-nx2:'Sobald RJ Studio deine E-Mail erhalten hat, kommt die Antwort per E-Mail, um Datum und Uhrzeit zu bestätigen.',
+nx2:'RJ Studio antwortet dir per E-Mail, um Datum und Uhrzeit zu bestätigen.',
 nx1A:'Du sendest die Anfrage über dieses Formular.',
 nx1W:'Du sendest die Anfrage: WhatsApp öffnet sich mit der fertigen Nachricht, du musst sie nur noch abschicken.',
 nx1M:'Du klickst auf „Gespräch anfragen“ und in deinem E-Mail-Programm öffnet sich ein Entwurf. Prüfe ihn und klicke auf Senden.',
@@ -146,14 +188,32 @@ sK:'Leistungen',sT:'Was RJ Studio online für dein Unternehmen tun kann',sS:'Du 
 rK:'Social Media mit KI, Schritt für Schritt',rT:'Deine Beiträge erscheinen zur geplanten Zeit. Du gibst sie am Handy frei.',seePr:'Preise ansehen',
 prK:'Angebot',prT:'Fordere ein individuelles Angebot an',prS:'Jedes Projekt wird nach dem Bedarf deines Unternehmens kalkuliert. Wähle ein Paket oder markiere die Leistungen, die dich interessieren, und sende deine Anfrage.',caK:'Anfrage zusammenstellen',caT:'Wähle, was du brauchst',once:'Einmalig',month:'Monatlich',calcB:'Angebot anfordern',lT:'Liste der Richtpreise',want:'Angebot anfordern',mo:'/Monat',svc:'Leistung',fromC:'Ab',
 cK:'Termin und Kontakt',cT:'Ein unverbindliches Erstgespräch',cS:'Erzähl RJ Studio, was du brauchst, und gib dein Wunschdatum und Zeitfenster an. Im Erstgespräch geht es darum, was für dein Unternehmen möglich wäre und was es kosten würde.',tbc:'wird bestätigt',tbc2:'wird bestätigt',tbc3:'wird bestätigt',mailL:'E-Mail',waB:'Per WhatsApp schreiben',mailB:'Per E-Mail schreiben',okM:'Prüfe ihn und klicke auf Senden; deine Anfrage ist bei uns noch nicht eingegangen. Die Auswahl eines Datums reserviert keinen Termin: RJ Studio antwortet per E-Mail, um Datum und Uhrzeit zu bestätigen.',
-bkT:'Gespräch anfragen',bkZ:'Zeitfenster in Uhrzeit Venezuela',fN:'Name',fB:'Dein Unternehmen (optional)',fBp:'z. B. Modegeschäft',fI:'Interessensbereich (optional)',fS:'Gespräch anfragen',eDay:'Wähle ein Wunschdatum.',eName:'Bitte gib deinen Namen ein.',okA:'Die Angaben wurden an das Formular von RJ Studio übermittelt. Es gibt noch keinen bestätigten Termin.',okW:'WhatsApp wurde mit der Anfrage geöffnet. Sende die Nachricht ab, damit sie bei RJ Studio ankommt. Das ist noch kein gebuchter Termin: Datum und Uhrzeit werden per WhatsApp oder E-Mail bestätigt.',
-foot:'RJ Studio ist eine Marke von CAEX Groups',fxL:['Hintergrund: sanft','Hintergrund: stark','Hintergrund: aus'],pause:'Animationen pausieren',play:'Animationen fortsetzen',waMsg:'Hallo RJ Studio, ich habe die Website von RJ Studio gesehen und möchte Informationen.',waPlan:'Hallo RJ Studio, mich interessiert das Paket ',waCalc:'Hallo RJ Studio, ich möchte ein individuelles Angebot für: ',waBook:'Hallo RJ Studio, ich möchte ein Gespräch anfragen.'
+bkT:'Gespräch anfragen',bkZ:'Zeitfenster in Uhrzeit Venezuela',fN:'Name',fB:'Dein Unternehmen (optional)',fBp:'z. B. Modegeschäft',fI:'Interessensbereich (optional)',fS:'Gespräch anfragen',eDay:'Wähle ein Wunschdatum.',eName:'Bitte gib deinen Namen ein.',okA:'RJ Studio hat deine Anfrage erhalten. Es gibt noch keinen Termin: Datum und Uhrzeit werden per E-Mail bestätigt.',okW:'WhatsApp wurde mit der Anfrage geöffnet. Sende die Nachricht ab, damit sie bei RJ Studio ankommt. Das ist noch kein gebuchter Termin: Datum und Uhrzeit werden per WhatsApp oder E-Mail bestätigt.',
+foot:'RJ Studio ist eine Marke von CAEX Groups',fxL:['Hintergrund: sanft','Hintergrund: stark','Hintergrund: aus'],pause:'Animationen pausieren',play:'Animationen fortsetzen',waMsg:'Hallo RJ Studio, ich habe die Website von RJ Studio gesehen und möchte Informationen.',waPlan:'Hallo RJ Studio, mich interessiert das Paket ',waCalc:'Hallo RJ Studio, ich möchte ein individuelles Angebot.',waBook:'Hallo RJ Studio, ich möchte ein Gespräch anfragen.'
 },en:{
 hdB:'Book a call',hdS:'Book',
 aImg:'Roberto J., founder of RJ Studio',
 stripL:'Projects with real screenshots: swipe and tap one to see its card',
 aD:'Websites, software and automation for businesses',
 okRe:'Open the draft again',
+fE:'Email',
+eE:'Enter a valid email address so we can reply.',
+sumE:'Email',
+sumPl:'Plan',
+sumSv:'Services',
+plL:'Plan (optional)',
+pl0:'No plan selected',
+eSel:'Choose a plan, tick a service or tell us what you need.',
+qSubj:'Quote request · RJ Studio',
+sending:'Sending…',
+okTA:'Request sent',
+okQ:'RJ Studio has your request and will reply by email.',
+koT:'We could not confirm it was sent',
+koP:'Your details are still in the form. Try again or send them from your email:',
+koB:'Send from my email',
+pvN:'We only use your details to reply to your request.',
+pvL:'Privacy',
+pvA:'Read the privacy notice',
 bkSubj:'Call request · RJ Studio',
 sumM:'Message',
 sumI:'Interest',
@@ -193,7 +253,7 @@ dayLg:'Choose the date you prefer',
 bkN:'Dates and time windows are preferences, not bookings: choosing a day does not confirm an appointment. RJ Studio will confirm the date and time by email.',
 altL:'Prefer to write directly?',
 nx3:'The call is only arranged once you receive that confirmation.',
-nx2:'Once RJ Studio receives your email, the reply will come by email to confirm the date and time.',
+nx2:'RJ Studio will reply by email to confirm the date and time.',
 nx1A:'You send the request from this form.',
 nx1W:'You send the request: WhatsApp opens with the message ready, and you just send it.',
 nx1M:'You click “Request a call” and a draft opens in your email app. Check it and press Send.',
@@ -217,8 +277,8 @@ sK:'Services',sT:'What RJ Studio can do for your business online',sS:'Hire a sin
 rK:'AI social media, step by step',rT:'Your posts go out at the scheduled time. You approve them from your phone.',seePr:'See pricing',
 prK:'Quote',prT:'Request a personalised quote',prS:'Each project is quoted according to what your business needs. Choose a plan or tick the services you are interested in, and send your request.',caK:'Build your request',caT:'Tick what you need',once:'One-time',month:'Monthly',calcB:'Request a quote',lT:'Reference price list',want:'Request a quote',mo:'/mo',svc:'Service',fromC:'From',
 cK:'Booking and contact',cT:'A no-obligation introductory conversation',cS:'Tell RJ Studio what you need and choose the date and time window you prefer. In this first conversation you will go through what could be done for your business and what it would cost.',tbc:'to be confirmed',tbc2:'to be confirmed',tbc3:'to be confirmed',mailL:'Email',waB:'Message on WhatsApp',mailB:'Send an email',okM:'Check it and press Send; we have not received your request yet. Choosing a date does not book an appointment: RJ Studio will reply by email to confirm the date and time.',
-bkT:'Request a call',bkZ:'Time window, Venezuela time',fN:'Name',fB:'Your business (optional)',fBp:'e.g. clothing shop',fI:'Area of interest (optional)',fS:'Request a call',eDay:'Choose a preferred date.',eName:'Enter your name.',okA:'Your details were passed to the RJ Studio form. No appointment has been confirmed yet.',okW:'WhatsApp opened with the request. Send the message so it reaches RJ Studio. This is not a booked appointment yet: the date and time will be confirmed by WhatsApp or email.',
-foot:'RJ Studio is a CAEX Groups brand',fxL:['Background: soft','Background: strong','Background: off'],pause:'Pause animations',play:'Resume animations',waMsg:'Hello RJ Studio, I saw your website and would like more information.',waPlan:'Hello RJ Studio, I am interested in the plan ',waCalc:'Hello RJ Studio, I would like a personalised quote for: ',waBook:'Hello RJ Studio, I would like to request a call.'
+bkT:'Request a call',bkZ:'Time window, Venezuela time',fN:'Name',fB:'Your business (optional)',fBp:'e.g. clothing shop',fI:'Area of interest (optional)',fS:'Request a call',eDay:'Choose a preferred date.',eName:'Enter your name.',okA:'RJ Studio has your request. Nothing is booked yet: you will get an email to confirm the date and time.',okW:'WhatsApp opened with the request. Send the message so it reaches RJ Studio. This is not a booked appointment yet: the date and time will be confirmed by WhatsApp or email.',
+foot:'RJ Studio is a CAEX Groups brand',fxL:['Background: soft','Background: strong','Background: off'],pause:'Pause animations',play:'Resume animations',waMsg:'Hello RJ Studio, I saw your website and would like more information.',waPlan:'Hello RJ Studio, I am interested in the plan ',waCalc:'Hello RJ Studio, I would like a personalised quote.',waBook:'Hello RJ Studio, I would like to request a call.'
 }};
 const P=[
 {cat:['web','auto'],st:'dev',feat:1,cap:1,img:'sum',tags:['Web','4 idiomas','Cotizaciones','Automatización'],es:['Suministros industriales','Proveedor de petróleo y gas · Proyecto insignia',['Web en inglés, español, portugués y francés','Catálogo por categoría y solicitudes de cotización (RFQ)','Portal de clientes, panel de gerencia y automatización en Google Sheets, con datos de ejemplo']],de:['Industriebedarf','Öl- und Gaszulieferer · Leitprojekt',['Website auf Englisch, Spanisch, Portugiesisch und Französisch','Katalog nach Kategorien und Angebotsanfragen (RFQ)','Kundenportal, Management-Dashboard und Automatisierung mit Google Sheets, mit Beispieldaten']],en:['Industrial supplies','Oil and gas supplier · Flagship project',['Website in English, Spanish, Portuguese and French','Catalogue by category and requests for quotation (RFQ)','Client portal, management dashboard and Google Sheets automation, with sample data']]},
@@ -334,18 +394,18 @@ function render(){
   renderVH();
   $('cats').innerHTML=CATS[L].map(([ic,n,d,items])=>`<div class="cat"><div><h2><span class="cap">${svg(ic)}</span>${n}</h2><p>${d}</p></div><div class="items">${items.map(([a,b,p,m])=>`<div class="item"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`).join('');
   $('flow5').innerHTML=FLOW[L].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
-  $('packs').innerHTML=PACKS[L].map(([n,d,p,m,its,b],i)=>`<div class="pack${b?' best':''}" style="animation-delay:${.06*i}s">${b?`<span class="tg">${t('best')}</span>`:''}<h2>${n}</h2><p class="pd">${d}</p><ul>${its.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${b?'':' o'}" href="${wa(t('waPlan')+n)}" target="_blank" rel="noopener">${t('want')}</a></div>`).join('');
+  $('packs').innerHTML=PACKS[L].map(([n,d,p,m,its,b],i)=>`<div class="pack${b?' best':''}" style="animation-delay:${.06*i}s">${b?`<span class="tg">${t('best')}</span>`:''}<h2>${n}</h2><p class="pd">${d}</p><ul>${its.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="btn${b?'':' o'}" data-plan="${esc(n)}">${t('want')}</button></div>`).join('');
   $('opts').innerHTML=allItems().map(([a,b,p,m],i)=>`<label class="opt"><input type="checkbox" value="${i}"><span><b>${a}</b><span>${b}</span></span></label>`).join('');
   {const cur=$('fI').value;$('fI').innerHTML=`<option value="">${t('fI0')}</option>`+[...PACKS[L].map(p=>p[0]),...CATS[L].map(c=>c[1])].map(x=>`<option>${x}</option>`).join('');$('fI').value=[...$('fI').options].some(o=>o.value===cur)?cur:'';}
-  calc();renderDays();buildEco();resetBot();
+  {const s=$('qP'),k=s.selectedIndex;s.innerHTML=`<option value="">${t('pl0')}</option>`+PACKS[L].map(p=>`<option>${p[0]}</option>`).join('');s.selectedIndex=Math.max(0,k);}
+  document.querySelectorAll('.ok').forEach(x=>x.hidden=true);document.querySelectorAll('.err').forEach(x=>x.hidden=true);
+  $('priv').innerHTML=PRIV[L];
+  renderDays();buildEco();resetBot();
   const w=wa(t('waMsg'));$('waFab').href=w;$('waFab').hidden=!PHONE;
   $('nx').innerHTML=[API?t('nx1A'):PHONE?t('nx1W'):t('nx1M'),t('nx2'),t('nx3')].map(x=>`<li>${x}</li>`).join('');
   $('alt').innerHTML=`${t('altL')} <a href="mailto:${MAIL}">${t('mailB')}</a>`+(PHONE?` · <a href="${w}" target="_blank" rel="noopener">WhatsApp</a>`:'')+(IG?` · <a href="https://instagram.com/${IG}" target="_blank" rel="noopener">Instagram</a>`:'')+`<small>${MAIL}</small>`;
   $('sendH').textContent=API?t('sendA'):PHONE?t('sendW'):t('sendM');
 }
-function calc(){const it=allItems();const sel=[...document.querySelectorAll('#opts input:checked')].map(i=>it[+i.value]);$('calcWa').href=wa(t('waCalc')+(sel.length?sel.map(x=>x[0]).join(', '):'…'),t('prT'));}
-document.addEventListener('change',e=>{if(e.target.closest('#opts'))calc();});
-
 /* ecosistema en vivo: un planeta recibe la información de una herramienta y la envía a otra */
 const NODES=['web','spark','share','phone','wa','bot','cal','bell','bag','ticket','sheet','chart'];
 const ZC=['#1B4D3E','#2F6285','#8A5A1F'];
@@ -474,7 +534,7 @@ function answer(k,label){
   const B=BOT[L];if(label)addMsg(label,'u');setQR([]);
   if(k==='c'){botSay(B.a.c,()=>setQR(B.t.map(x=>['t'+x,x])));return;}
   if(k.startsWith('t')){botSay(B.a.c2,()=>setQR([['w',B.end],...B.q.filter(q=>q[0]!=='c')]));return;}
-  if(k==='w'){window.open(wa(t('waMsg')),'_blank','noopener');setQR(B.q);return;}
+  if(k==='w'){if(PHONE)window.open(wa(t('waMsg')),'_blank','noopener');else go('contacto');setQR(B.q);return;}
   botSay(B.a[k]||B.a.x,()=>setQR([...B.q.filter(q=>q[0]!==k),['w',B.end]]));
 }
 $('inp').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value.trim();if(!v)return;$('txt').value='';const s=v.toLowerCase();
@@ -511,26 +571,53 @@ $('bookF').addEventListener('change',e=>{
   if(e.target.name==='slot'){SLOT=e.target.value;$('bErr').hidden=true;}
 });
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mailOk=v=>v.length<=200&&/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(v);
+/* envía una solicitud. Solo dice «enviada» si el programa de Gmail lo confirma; si no, ofrece el correo */
+async function sendReq({form,ok,data,rows,intro,subj,okText}){
+  const href=wa(intro+'\n\n'+rows.map(([a,b])=>`${a}: ${b}`).join('\n'),subj);
+  const list=`<dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+  const show=(h,html,bad)=>{ok.innerHTML=`<h3>${esc(h)}</h3>${html}`;ok.classList.toggle('bad',!!bad);ok.hidden=false;ok.focus();};
+  if(!API){window.open(href,'_blank','noopener');show(t('okT'),`<p>${esc(t(PHONE?'okW':'okM'))}</p>${list}`+(PHONE?'':`<p><a href="${esc(href)}">${esc(t('okRe'))}</a></p><p>${esc(t('okNo'))} <a href="mailto:${MAIL}">${MAIL}</a>.</p>`));return;}
+  const b=form.querySelector('[type=submit]'),l=b.querySelector('span'),k=l.dataset.i;
+  if(b.disabled)return;
+  b.disabled=true;l.textContent=t('sending');
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);let done=false;
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify(data),signal:ctl.signal});done=r.ok&&(await r.json()).ok===true;}catch(x){}
+  clearTimeout(tm);b.disabled=false;l.textContent=t(k);
+  if(done){show(t('okTA'),`<p>${esc(okText)}</p>${list}`);form.reset();return true;}
+  show(t('koT'),`<p>${esc(t('koP'))}</p><p><a href="${esc(href)}">${esc(t('koB'))}</a> · <a href="mailto:${MAIL}">${MAIL}</a></p>`,true);
+}
 $('bookF').addEventListener('submit',async e=>{
   e.preventDefault();const err=$('bErr'),ok=$('bOk');err.hidden=true;ok.hidden=true;
-  const n=$('fN').value.trim(),w=$('fW').value.trim();
+  const n=$('fN').value.trim(),m=$('fE').value.trim(),w=$('fW').value.trim();
   const fail=(k,el)=>{err.textContent=t(k);err.hidden=false;if(el)el.focus();};
   if(!DAY)return fail('eDay',document.querySelector('#days input:not(:disabled)'));
   if(!SLOT)return fail('eSlot',document.querySelector('#slots input'));
   if(!n)return fail('eName',$('fN'));
+  if(!mailOk(m))return fail('eE',$('fE'));
   if(w&&(!/^\+?[0-9][0-9 ()./-]{6,22}$/.test(w)||w.replace(/\D/g,'').length<7))return fail('eW',$('fW'));
-  const tz=$('fTz'),tzTxt=tz.options[tz.selectedIndex].text,fecha=new Intl.DateTimeFormat(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dOf(DAY)),franja=SLOT==='am'?t('slotM'):t('slotT');
-  const data={tipo:'solicitud de llamada',fecha:DAY,franja:SLOT,zona:tz.value,nombre:n,whatsapp:w,negocio:$('fB').value.trim(),interes:$('fI').value,mensaje:$('fM').value.trim(),idioma:L};
-  const rows=[[t('sumD'),fecha],[t('sumS'),franja],[t('sumZ'),tzTxt],[t('sumN'),n]].concat(w?[[t('sumW'),w]]:[],data.negocio?[[t('sumB'),data.negocio]]:[],data.interes?[[t('sumI'),data.interes]]:[],data.mensaje?[[t('sumM'),data.mensaje]]:[]);
-  const txt=t('waBook')+'\n\n'+rows.map(([a,b])=>`${a}: ${b}`).join('\n');
-  const href=wa(txt,t('bkSubj'));
-  const show=k=>{ok.innerHTML=`<h3>${esc(t('okT'))}</h3><p>${esc(t(k))}</p><dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`+(k==='okM'?`<p><a href="${esc(href)}">${esc(t('okRe'))}</a></p><p>${esc(t('okNo'))} <a href="mailto:${MAIL}">${MAIL}</a>.</p>`:'');ok.hidden=false;ok.focus();};
-  if(API){try{await fetch(API,{method:'POST',body:JSON.stringify(data)});show('okA');return;}catch(x){}}
-  window.open(href,'_blank','noopener');show(PHONE?'okW':'okM');
+  const tz=$('fTz'),tzV=tz.value,tzTxt=tz.options[tz.selectedIndex].text,fecha=new Intl.DateTimeFormat(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dOf(DAY)),franja=SLOT==='am'?t('slotM'):t('slotT');
+  const data={tipo:'solicitud de llamada',fecha:DAY,franja:SLOT==='am'?'mañana':'tarde',zona:tzV,nombre:n,correo:m,whatsapp:w,negocio:$('fB').value.trim(),interes:$('fI').value,mensaje:$('fM').value.trim(),idioma:L,web:$('fX').value};
+  const rows=[[t('sumD'),fecha],[t('sumS'),franja],[t('sumZ'),tzTxt],[t('sumN'),n],[t('sumE'),m]].concat(w?[[t('sumW'),w]]:[],data.negocio?[[t('sumB'),data.negocio]]:[],data.interes?[[t('sumI'),data.interes]]:[],data.mensaje?[[t('sumM'),data.mensaje]]:[]);
+  if(await sendReq({form:$('bookF'),ok,data,rows,intro:t('waBook'),subj:t('bkSubj'),okText:t('okA')})){DAY='';SLOT='';tz.value=tzV;renderDays();}
 });
-['fN','fW'].forEach(id=>$(id).addEventListener('input',()=>{$('bErr').hidden=true;}));
+/* cotización: plan, servicios marcados y mensaje */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;$('qP').value=b.dataset.plan;$('qErr').hidden=true;$('quoteF').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});$('qP').focus({preventScroll:true});});
+$('quoteF').addEventListener('input',()=>{$('qErr').hidden=true;});
+$('quoteF').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('qErr'),ok=$('qOk');err.hidden=true;ok.hidden=true;
+  const it=allItems(),sv=[...document.querySelectorAll('#opts input:checked')].map(i=>it[+i.value][0]).join(', '),pl=$('qP').value,ms=$('qM').value.trim(),n=$('qN').value.trim(),m=$('qE').value.trim();
+  const fail=(k,el)=>{err.textContent=t(k);err.hidden=false;el.focus();};
+  if(!sv&&!pl&&!ms)return fail('eSel',$('qP'));
+  if(!n)return fail('eName',$('qN'));
+  if(!mailOk(m))return fail('eE',$('qE'));
+  const data={tipo:'solicitud de cotización',nombre:n,correo:m,plan:pl,servicios:sv,mensaje:ms,idioma:L,web:$('qX').value};
+  const rows=[[t('sumN'),n],[t('sumE'),m]].concat(pl?[[t('sumPl'),pl]]:[],sv?[[t('sumSv'),sv]]:[],ms?[[t('sumM'),ms]]:[]);
+  sendReq({form:$('quoteF'),ok,data,rows,intro:t('waCalc'),subj:t('qSubj'),okText:t('okQ')});
+});
+['fN','fE','fW'].forEach(id=>$(id).addEventListener('input',()=>{$('bErr').hidden=true;}));
 
-const VIEWS=['inicio','proyectos','servicios','precios','contacto'];
+const VIEWS=['inicio','proyectos','servicios','precios','contacto','privacidad'];
 function go(v,push=true){
   if(!VIEWS.includes(v))v='inicio';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
