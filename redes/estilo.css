@@ -122,3 +122,4 @@ footer{font-size:14px;line-height:1.45;background:#0C2A21;margin:0 -20px;padding
  .resultados figure img{width:62%}
  .avatar .txt{top:46%}.avatar .bt{margin-top:1.4vh}.ctl{gap:1.2vh 1.6rem;margin-top:1.6vh}
 }
+@media(min-width:960px) and (max-width:1240px) and (min-height:560px){.pie{justify-content:flex-start;padding-left:3vw;gap:.4rem}.pie #ind button{padding:0 .5rem}}
