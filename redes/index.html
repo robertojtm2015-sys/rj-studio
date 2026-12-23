@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>RJ Studio Redes</title>
+<meta name="claude:search" content="Presentación de portafolio de RJ Studio: redes sociales con avatar propio. En computadora se pasa en horizontal, en el teléfono se baja. Muestra cuatro comunidades de Instagram, un avatar dibujado en vivo que se puede vestir y hacer hablar, las capas de un reel, tres reels, el proceso y los resultados con fecha. Fondos a todo color y tipografía muy gruesa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Redes sociales con avatar propio: cuatro comunidades de Instagram, de la idea a la respuesta.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icono.svg">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><a href="#inicio" aria-label="RJ Studio, inicio"><img src="img/logo.svg" width="250" height="80" alt="RJ Studio, redes sociales con cara propia"><img class="cl" src="img/logo-claro.svg" width="250" height="80" alt=""></a>
+<button id="pausa" type="button" aria-pressed="false">Pausar movimiento</button></header>
+
+<main id="pista" tabindex="-1">
+<section id="inicio" class="p inicio" aria-label="Inicio">
+  <div class="bandas" id="bandas"></div>
+  <canvas id="cv1" width="1000" height="1240" role="img" aria-label="Avatar de Roberto en papel recortado, con gafas y barba. Mira hacia el cursor y cambia de ropa según la cuenta."></canvas>
+  <div class="txt"><h1>Tu marca,<br>con cara<br>propia</h1>
+  <p>Llevo redes sociales de principio a fin: ideas, diseño, vídeo con avatar, publicación y mensajes. Aquí está el caso real: cuatro comunidades de Instagram.</p>
+  <p class="bt"><a class="b1" href="#avatar">Viste al avatar</a><a class="b2" href="#cuentas">Ver las cuatro cuentas</a></p></div>
+</section>
+
+<section id="cuentas" class="p cuentas" aria-label="Las cuatro cuentas"><h2>Cuatro cuentas. Ninguna se confunde con otra.</h2><div class="cols" id="cols"></div></section>
+
+<section id="avatar" class="p avatar" aria-label="Avatar a medida">
+  <div class="esc"><canvas id="cv2" width="1000" height="1240" role="img" aria-label="Avatar que cambia con los controles"></canvas></div>
+  <div class="txt"><h2>Un avatar hecho como tú&nbsp;quieras</h2>
+  <p>Este soy yo, dibujado en vivo por código. El tuyo puede ser tú, tu equipo o un personaje de tu negocio. Pruébalo: todo cambia al momento.</p>
+  <div class="ctl" id="ctl"></div>
+  <p class="bt"><button class="b1" id="hablar" type="button">Hazlo hablar</button><small>Voz clonada con IA, de uno de mis reels.</small></p></div>
+</section>
+
+<section id="capas" class="p capas" aria-label="Cómo se construye una escena">
+  <div class="txt"><h2>Así se arma una&nbsp;escena</h2>
+  <ol><li><b>Foto real</b> con licencia y crédito, nombres borrados</li><li><b>Luz y color</b> de la marca</li><li><b>Objeto animado</b> que cuenta la idea</li><li><b>Avatar</b> que mira a cámara</li><li><b>Titular</b> que se lee en un segundo</li></ol>
+  <label for="sep">Separa y une las capas</label><input id="sep" type="range" min="0" max="100" value="100"></div>
+  <div class="tea"><div class="pila" id="pila"><img src="img/l-original.webp" width="720" height="1280" alt="Foto de unos buzones, sin tratar"><img src="img/l-foto.webp" width="720" height="1280" alt="La misma foto con luz azul"><img src="img/l-papel.webp" width="720" height="1280" alt="Hoja de papel que sale del buzón"><canvas id="cv3" width="720" height="1280" role="img" aria-label="Avatar con cara de asombro"></canvas><img src="img/l-texto.webp" width="720" height="1280" alt="Titular: Este papel ¡no lo botes!"></div></div>
+  <p class="cre">Foto: Erwin Renz GmbH, CC BY-SA 4.0, montaje propio</p>
+</section>
+
+<section id="reels" class="p reels" aria-label="Reels">
+  <div class="txt"><h2>Reels con guion, voz, música y&nbsp;efectos</h2><p>Todo hecho en el estudio, sin plantillas. Estos tres están preparados para enero de 2027.</p></div>
+  <div class="fon" id="fon"></div>
+</section>
+
+<section id="proceso" class="p proceso" aria-label="El proceso"><h2>Lo repetido lo hace el sistema. Lo importante, una&nbsp;persona.</h2><ol class="vias" id="vias"></ol></section>
+
+<section id="resultados" class="p resultados" aria-label="Resultados">
+  <div class="txt"><p class="num">294</p><h2>piezas publicadas en 38&nbsp;días</h2><p class="mid">Del 14 de noviembre al 21 de diciembre de 2026, en las cuatro cuentas.</p>
+  <ul class="ley"><li><i class="h"></i><b>229</b> historias</li><li><i class="c"></i><b>61</b> carruseles</li><li><i class="r"></i><b>4</b> reels</li></ul></div>
+  <div class="uni" id="uni" role="img" aria-label="294 fichas: 229 historias, 61 carruseles y 4 reels"></div>
+  <figure><img src="posts/vl-guia.webp" width="560" height="700" alt="Guía del mercado navideño de Leipzig"><figcaption><b>La que mejor funcionó</b>Guía del mercado navideño, 29 de noviembre. La vieron 500 cuentas en una página de unos 1.000 seguidores; 6 personas la enviaron y 4 empezaron a seguirla.<small>Datos de Instagram, exportados el 22/12/2026.</small></figcaption></figure>
+</section>
+
+<section id="contacto" class="p contacto" aria-label="Contacto">
+  <div class="txt"><h2>Hablemos de tu&nbsp;marca</h2><p>Se puede contratar todo junto o por partes. El precio depende de cuántas cuentas y piezas necesites.</p>
+  <p class="bt"><a class="b1" href="../">Pedir una propuesta</a></p></div>
+  <ul class="serv"><li><b>Avatar de marca</b>Diseño, ropa, gestos, expresiones y voz</li><li><b>Reels animados</b>Guion, narración, música y efectos</li><li><b>Carruseles e historias</b>Con tus colores y fuentes comprobadas</li><li><b>Calendario y publicación</b>Cada pieza a su hora, con tu visto bueno</li><li><b>Mensajes</b>Respuestas a lo frecuente y aviso cuando hace falta una persona</li><li><b>Métricas</b>Qué funcionó y qué cambiamos</li></ul>
+  <canvas id="cv4" width="1000" height="1240" role="img" aria-label="Avatar saludando"></canvas>
+  <footer>RJ Studio es una marca de CAEX Groups. Las cuatro cuentas están a cargo de RJ Studio. Las narraciones usan una voz clonada con IA y los textos se preparan con ayuda de IA. Las fotos de las piezas llevan su crédito en la imagen.</footer>
+</section>
+</main>
+
+<nav class="pie" aria-label="Partes de la presentación"><button id="ant" type="button" aria-label="Anterior">←</button><div id="ind"></div><button id="sig" type="button" aria-label="Siguiente">→</button></nav>
+<audio id="voz" src="vid/voz.mp3" preload="none"></audio>
+<script src="avatar.js"></script>
+<script src="caso.js"></script>
+</body>
+</html>
