@@ -30,12 +30,12 @@ const YO = { color: '#C2334D', tipo: 'sudadera', exp: 'alegre', gesto: 'saluda' 
 const ENV = '0005657326866666759975799877788878999987521058677888887777777314646763377675410000588888777786444757552000000100';
 const voz = $('#voz'), boca = () => (voz.paused ? 0 : +(ENV[Math.floor(voz.currentTime * 30)] || 0) / 11);
 let luz = 1, lentos = 0, nivel = ANCHO.matches ? 0 : 1; // si el equipo va lento, baja la calidad por pasos
-function pinta(cv, t, op, h = 0, base = 400) { const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.save(); c.translate(500, base); Avatar.dibuja(c, t, h, { luz, brillo: 99, ...op }); c.restore(); }
+function pinta(cv, t, op, h = 0, base = 400) { const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.save(); c.translate(500, base); const s = c.createRadialGradient(0, 0, 10, 0, 0, 250); s.addColorStop(0, 'rgba(0,0,0,.42)'); s.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.translate(0, 790); c.scale(1, .13); c.fillStyle = s; c.fillRect(-260, -260, 520, 520); c.restore(); Avatar.dibuja(c, t, h, { luz, brillo: 99, entero: true, ...op }); c.restore(); }
 const ESCENAS = {
   cv1: (cv, t) => pinta(cv, t, { exp: 'alegre', gesto: 'saluda', pag: CUENTAS[cuenta].k, mira: [sx, sy] }),
   cv2: (cv, t) => pinta(cv, t, { exp: voz.paused ? YO.exp : 'hablando', gesto: YO.gesto, pag: Avatar.ropa(YO.color, YO.tipo), mira: [sx * 0.7, sy * 0.7] }, boca()),
   cv4: (cv, t) => pinta(cv, t, { exp: 'guino', gesto: 'bien', pag: 'rob', mira: null }) };
-{ const c = $('#cv3').getContext('2d'); c.scale(720 / 1080, 720 / 1080); c.translate(278, 1310); c.scale(1.16, 1.16); Avatar.dibuja(c, 1.7, 0, { exp: 'asombro', gesto: '', pag: 'la', mira: [0, 0], luz: 1, brillo: 99 }); }
+{ const c = $('#cv3').getContext('2d'); c.scale(720 / 1080, 720 / 1080); c.translate(278, 1310); c.scale(1.16, 1.16); Avatar.dibuja(c, 1.7, 0, { exp: 'asombro', gesto: '', pag: 'la', mira: [0, 0], luz: 1, brillo: 99, entero: true }); }
 if (nivel) Avatar.calidad(0.7);
 const vis = new Set(); let ult = 0, toca = 1, coste = 0;
 const verCv = new IntersectionObserver((l) => l.forEach((e) => { e.isIntersecting ? vis.add(e.target.id) : vis.delete(e.target.id); toca = 1; }), { threshold: 0.02 });
