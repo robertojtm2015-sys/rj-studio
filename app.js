@@ -378,7 +378,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function card(p,i,h){
   const [n,w,L3]=p[L],st=t('st')[p.st],x=PX[P.indexOf(p)]||{};
-  const IV='?v=8',pcSrc=p.src||(p.img?`img/${p.img}.webp${IV}`:''),mobSrc=p.srcM||(p.img?`img/${p.img}-m.webp${IV}`:pcSrc);
+  const IV='?v=9',pcSrc=p.src||(p.img?`img/${p.img}.webp${IV}`:''),mobSrc=p.srcM||(p.img?`img/${p.img}-m.webp${IV}`:pcSrc);
   const vis=pcSrc?`<div class="brw"><img src="${pcSrc}" width="960" height="600" alt="${x.mock&&!x.mockT?t('mockAlt'):x.mockT?x.mockT[L]+': ':p.cap?t('shotOf'):t('webOf')}${n}${t('onPC')}" loading="lazy" decoding="async"></div><div class="mob"><img src="${mobSrc}" width="390" height="780" alt="${x.mock&&!x.mockT?t('mockAlt'):x.mockT?x.mockT[L]+': ':p.cap?t('shotOf'):t('webOf')}${n}${t('onM')}" loading="lazy" decoding="async"></div>`:`<div class="poster" style="--pc:${p.pc}">${svg(p.ic)}<b>${n}</b></div>`;
   return `<article class="card" style="animation-delay:${.05*i}s"><div class="stage${p.wide?' wide':''}">${vis}<span class="st ${p.st==='dev'?'dev':p.st==='per'?'per':''}"><i></i>${st}</span>${x.mock?`<span class="mockl">${x.mockT?x.mockT[L]:t('mockL')}</span>`:''}</div><div class="cb"><span class="kind ${x.k||''}">${t('kind')[x.k]||''}</span><h${h}>${n}</h${h}><p class="wh2">${w}</p><dl class="pinfo">${x.need?`<dt>${t('needL')}</dt><dd>${x.need[L]}</dd>`:''}<dt>${t('didL')}</dt><dd><ul>${L3.map(y=>`<li>${y}</li>`).join('')}</ul></dd>${x.res?`<dt>${t('resL')}</dt><dd>${x.res[L]}</dd>`:''}</dl><div class="tags">${p.tags.map(y=>`<span>${tt(y)}</span>`).join('')}</div>${p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener">${x.seeT?x.seeT[L]:t('see')} ${svg('arr')}</a>`:''}</div></article>`;
 }
