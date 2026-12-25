@@ -2,20 +2,39 @@
 const $ = (s) => document.querySelector(s), R = '../redes/';
 // Cada perfil se abre con su enlace: comunidades/#latinos-en-leipzig, etc. Las publicaciones son reales de cada cuenta.
 const PERFILES = [
-  { k: 'll', id: 'latinos-en-leipzig', n: ['Latinos', 'en Leipzig'], ig: 'latinos_en_leipzig_', d: 'La ciudad en español: agenda, lugares y vida diaria.', exp: 'alegre', pose: 'saluda',
+  { k: 'll', id: 'latinos-en-leipzig', de: ["Die Stadt auf Spanisch: Termine, Orte und Alltag.", "Mit dem Zug raus aus Leipzig", "Die Geschichte deiner Stadt", "Termine und Regeln, die man kennen sollte"], en: ["The city in Spanish: what’s on, places and daily life.", "Train trips from Leipzig", "The story of your city", "Dates and rules worth knowing"], n: ['Latinos', 'en Leipzig'], ig: 'latinos_en_leipzig_', d: 'La ciudad en español: agenda, lugares y vida diaria.', exp: 'alegre', pose: 'saluda',
     t: [['ll-1', 'Escapadas en tren desde Leipzig', '5 mercaditos en tren desde Leipzig'], ['ll-2', 'La historia de tu ciudad', 'Un alcalde dirigió la obra del ayuntamiento viejo de Leipzig'], ['ll-3', 'Fechas y normas que conviene saber', 'Tu primer fin de año en Leipzig: cuándo y dónde no se tiran petardos']],
     c: [['volk', 30, .55], ['igl', 225, .5], ['rat', 410, .7], ['hoch', 1030, 1]] },
-  { k: 'vl', id: 'venezolanos-en-leipzig', n: ['Venezolanos', 'en Leipzig'], ig: 'venezolanos_en_leipzig_', d: 'Planes, historia y servicios para el paisano de aquí.', exp: 'alegre', pose: 'celebra',
+  { k: 'vl', id: 'venezolanos-en-leipzig', de: ["Ausflüge, Geschichte und Angebote für Landsleute von hier.", "Tipps, die nicht jeder kennt", "Ideen, wenn Besuch aus Venezuela kommt", "Geschichten aus der Stadt, in der du lebst"], en: ["Plans, history and services for Venezuelans living here.", "Plans not everyone knows about", "Ideas for when family visits from Venezuela", "Stories from the city you live in"], n: ['Venezolanos', 'en Leipzig'], ig: 'venezolanos_en_leipzig_', d: 'Planes, historia y servicios para el paisano de aquí.', exp: 'alegre', pose: 'celebra',
     t: [['vl-1', 'Planes que no todos conocen', '5 planes de Navidad en Leipzig que muchos se pierden'], ['vl-3', 'Ideas para cuando te visitan de Venezuela', '¿Te viene visita de Venezuela? El zoo de Leipzig abre también en Navidad'], ['vl-2', 'Historias de la ciudad donde vives', 'Bach vivió 27 años en Leipzig y aquí sigue enterrado']],
     c: [['avila', 0, 1], ['palma', 90, .9], ['igl', 250, .5], ['rat', 410, .7], ['hoch', 1040, .85]] },
-  { k: 'la', id: 'latinos-en-alemania', n: ['Latinos', 'en Alemania'], ig: 'latinos_en_alemania__', d: 'Trámites y derechos, explicados sin enredos.', exp: 'alegre', pose: 'explica',
+  { k: 'la', id: 'latinos-en-alemania', de: ["Behördengänge und Rechte, einfach erklärt.", "Feiertage und woher sie kommen", "Die Geschichte des Landes, kurz erzählt", "Orte in ganz Deutschland, die sich lohnen"], en: ["Paperwork and rights, explained simply.", "Public holidays and where they come from", "The country’s history in short", "Places to visit all over Germany"], n: ['Latinos', 'en Alemania'], ig: 'latinos_en_alemania__', d: 'Trámites y derechos, explicados sin enredos.', exp: 'alegre', pose: 'explica',
     t: [['la-3', 'Los festivos y de dónde vienen', 'El 3 de octubre, el único festivo fijado por ley federal'], ['la-2', 'La historia del país, en corto', 'El imperio alemán nació en Francia: el 18 de enero de 1871'], ['la-1', 'Lugares para visitar por toda Alemania', 'Los 5 mercaditos más bonitos de Alemania']],
     c: [['dom', 40, .55], ['tor', 290, .75], ['torre', 620, .75], ['dom', 1000, .95]] },
-  { k: 'ca', id: 'chamos-en-alemania', n: ['Chamos', 'en Alemania'], ig: 'chamos_en_alemania', d: 'Venezolanos de todas las edades, con humor.', exp: 'guino', pose: 'jarra',
+  { k: 'ca', id: 'chamos-en-alemania', de: ["Venezolaner jeden Alters, mit Humor.", "Ausflüge mit dem Deutschlandticket", "Einkaufen: was umgetauscht wird und was nicht", "Geschichte, über die man in der Familie spricht"], en: ["Venezuelans of all ages, with a sense of humour.", "Trips with the Deutschlandticket", "Shopping: what shops exchange and what they don’t", "History to talk about with your family"], n: ['Chamos', 'en Alemania'], ig: 'chamos_en_alemania', d: 'Venezolanos de todas las edades, con humor.', exp: 'guino', pose: 'jarra',
     t: [['ca-1', 'Escapadas con el Deutschlandticket', '5 escapadas navideñas con el Deutschlandticket'], ['ca-3', 'Compras: qué te cambian y qué no', 'Regalo que no gusta: cuándo te lo cambian y cuándo no'], ['ca-2', 'Historia para comentar en familia', 'Durante más de 28 años, un muro partió Berlín en dos']],
     c: [['avila', 0, 1], ['palma', 80, .8], ['tor', 400, .75], ['torre', 1040, .8], ['palma', 1130, .8]] }];
+const TXT = {
+  es: { marca: 'Es una marca de', seguir: 'Seguir en Instagram', temas: 'Lo que encuentras en esta cuenta', nota: '', otras: 'Conoce las otras tres', caex: 'Las cuatro comunidades son una marca de CAEX\u00a0Groups.', rj: 'Web diseñada por RJ\u00a0Studio, que también lleva estas cuentas.', ver: 'Ver su trabajo', post: 'Publicación', yo: 'Personaje animado que presenta', para: 'Pausar la animación', sigue: 'Reanudar la animación', tabs: 'Elige una página', idioma: 'Idioma', mas: 'Las otras comunidades' },
+  de: { marca: 'Eine Marke von', seguir: 'Auf Instagram folgen', temas: 'Das findest du auf diesem Kanal', nota: 'Die Beiträge sind auf Spanisch.', otras: 'Entdecke die anderen drei', caex: 'Alle vier Communitys sind eine Marke von CAEX\u00a0Groups.', rj: 'Website gestaltet von RJ\u00a0Studio, das auch diese Kanäle betreut.', ver: 'Zum Portfolio', post: 'Beitrag', yo: 'Animierte Figur für', para: 'Animation anhalten', sigue: 'Animation fortsetzen', tabs: 'Seite wählen', idioma: 'Sprache', mas: 'Die anderen Communitys' },
+  en: { marca: 'A brand of', seguir: 'Follow on Instagram', temas: 'What you’ll find on this account', nota: 'The posts are in Spanish.', otras: 'Meet the other three', caex: 'All four communities are a brand of CAEX\u00a0Groups.', rj: 'Website designed by RJ\u00a0Studio, which also runs these accounts.', ver: 'See their work', post: 'Post', yo: 'Animated character for', para: 'Pause animation', sigue: 'Resume animation', tabs: 'Choose a page', idioma: 'Language', mas: 'The other communities' } };
+let idioma = 'es'; // siempre empieza en español; después recuerda lo que elija cada persona
+try { const g = localStorage.getItem('comunidades-idioma'); if (TXT[g]) idioma = g; } catch {}
+const lema = (p) => (idioma === 'es' ? p.d : p[idioma][0]), tema = (p, i) => (idioma === 'es' ? p.t[i][1] : p[idioma][i + 1]);
 const nombre = (p) => p.n.join(' ');
 let actual = null;
+
+function textos() {
+  const p = actual, x = TXT[idioma];
+  document.documentElement.lang = idioma;
+  document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = x[n.dataset.t]; });
+  document.querySelectorAll('#idiomas button').forEach((b) => b.setAttribute('aria-pressed', b.lang === idioma));
+  $('#tabs').setAttribute('aria-label', x.tabs); $('#idiomas').setAttribute('aria-label', x.idioma); $('.otras').setAttribute('aria-label', x.mas);
+  $('#lema').textContent = lema(p);
+  $('#avatar').setAttribute('aria-label', `${x.yo} ${nombre(p)}`);
+  $('#lista').innerHTML = p.t.map(([f, , alt], i) => `<a href="https://www.instagram.com/${p.ig}/"><img src="${R}posts/${f}.webp" width="560" height="700" alt="${x.post}: ${alt}"><b>${tema(p, i)}</b></a>`).join('');
+  $('#otras').innerHTML = PERFILES.filter((q) => q !== p).map((q) => `<a href="#${q.id}" data-p="${q.k}"><h3>${nombre(q)}</h3><p>${lema(q)}</p></a>`).join('');
+}
 
 function muestra(p) {
   if (p === actual) return;
@@ -23,15 +42,10 @@ function muestra(p) {
   document.body.dataset.p = p.k;
   document.title = nombre(p);
   $('#nombre').innerHTML = `${p.n[0]} <mark>${p.n[1]}</mark>`;
-  $('#lema').textContent = p.d;
   $('#seguir').href = `https://www.instagram.com/${p.ig}/`; $('#arroba').textContent = '@' + p.ig;
-  $('#avatar').setAttribute('aria-label', `Personaje animado que presenta ${nombre(p)}`);
   $('#ciudad').innerHTML = p.c.map(([b, x, s]) => `<use href="#${b}" transform="translate(${x} 502) scale(${s})"/>`).join('') + '<path class="c" d="M0 500H1200V520H0Z"/>';
-  $('#lista').innerHTML = p.t.map(([f, t, alt]) => `<a href="https://www.instagram.com/${p.ig}/"><img src="${R}posts/${f}.webp" width="560" height="700" alt="Publicación: ${alt}"><b>${t}</b></a>`).join('');
-  $('#lista').scrollLeft = 0;
-  $('#otras').innerHTML = PERFILES.filter((q) => q !== p).map((q) => `<a href="#${q.id}" data-p="${q.k}"><h3>${nombre(q)}</h3><p>${q.d}</p></a>`).join('');
+  textos(); $('#lista').scrollLeft = 0;
   document.querySelectorAll('#tabs a').forEach((a, i) => (PERFILES[i] === p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  $('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--f').trim();
   const h = $('#perfil'); h.classList.remove('entra'); void h.offsetWidth; h.classList.add('entra');
   if (antes) scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -49,8 +63,11 @@ function bucle(ms) {
   g.clearRect(0, 0, 800, 1300);
   Personaje.pinta(g, { estilo: 'capas', color: actual.k, pose: actual.pose, exp: actual.exp, t: reloj, mira: [mx, my], fondo: false, quieto: pausa, Z: 1 });
 }
-const bp = $('#pausa'), pinta = () => { bp.setAttribute('aria-pressed', pausa); bp.setAttribute('aria-label', pausa ? 'Reanudar la animación' : 'Pausar la animación'); bp.querySelector('path').setAttribute('d', pausa ? 'M8 5l12 7-12 7z' : 'M7 5h4v14H7zM14 5h4v14h-4z'); };
+const bp = $('#pausa'), pinta = () => { bp.setAttribute('aria-pressed', pausa); bp.setAttribute('aria-label', pausa ? TXT[idioma].sigue : TXT[idioma].para); bp.querySelector('path').setAttribute('d', pausa ? 'M8 5l12 7-12 7z' : 'M7 5h4v14H7zM14 5h4v14h-4z'); };
 bp.onclick = () => { pausa = !pausa; toca = 1; pinta(); }; pinta();
+
+// ---- idiomas ----
+document.querySelectorAll('#idiomas button').forEach((b) => { b.onclick = () => { idioma = b.lang; try { localStorage.setItem('comunidades-idioma', idioma); } catch {} textos(); pinta(); }; });
 
 // ---- abre el perfil del enlace ----
 document.querySelectorAll('#tabs a').forEach((a, i) => { a.dataset.p = PERFILES[i].k; });
