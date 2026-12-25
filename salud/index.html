@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatización para salud | Demo de RJ Studio</title>
+<meta name="claude:search" content="Demo interactiva de RJ Studio para consultorios y clínicas: un paciente reserva desde el celular y la cita aparece en la agenda de recepción, con recordatorios y respuestas simuladas por WhatsApp. En español, alemán e inglés, con datos ficticios.">
+<meta name="description" content="Demo interactiva para odontólogos, médicos y clínicas: citas en línea, agenda de recepción y recordatorios por WhatsApp, con datos ficticios.">
+<meta name="theme-color" content="#0b3552">
+<link rel="icon" type="image/svg+xml" href="../img/rj-icon.svg?v=17">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#demo" data-i="skip">Ir a la demo</a>
+<p class="note"><span data-i="note">Demo con datos ficticios. No se envía ningún mensaje real.</span></p>
+<header>
+  <div class="wrap bar">
+    <span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#cf3440"/><path d="M20 30.5S9.5 24.4 9.5 17.2A5.7 5.7 0 0 1 20 14a5.7 5.7 0 0 1 10.5 3.2C30.5 24.4 20 30.5 20 30.5Z" fill="#fff"/><path d="M20 16.5v8M16 20.5h8" stroke="#cf3440" stroke-width="2.6" stroke-linecap="round"/></svg><b data-i="brand">Tu clínica</b></span>
+    <div class="langs" role="group" aria-label="Idioma" data-al="langL"><button type="button" data-lang="es">ES</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
+    <a class="btn red" href="../#precios" data-i="cta">Pedir presupuesto</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <h1 data-i="h1">Tus pacientes agendan. Tu recepción respira.</h1>
+        <p class="lead" data-i="lead"></p>
+      </div>
+      <div class="areas" role="group" aria-label="Especialidad" data-al="areaL" id="areas"></div>
+    </div>
+  </section>
+
+  <section class="wrap sim" id="demo" tabindex="-1" aria-label="Demo" data-al="simL">
+    <div class="side">
+      <h2 data-i="patT">Lo que ve el paciente</h2>
+      <div class="phone"><div class="scr" id="phone"></div></div>
+    </div>
+    <div class="side">
+      <h2 data-i="recT">Lo que ve recepción</h2>
+      <div class="panel">
+        <div class="days" id="days" role="group" aria-label="Día" data-al="dayL"></div>
+        <dl class="kpi" id="kpi"></dl>
+        <ul class="list" id="list"></ul>
+        <div class="auto">
+          <button type="button" class="btn blue" id="remind" data-i="remind">Enviar los recordatorios del día</button>
+          <p data-i="remindS">En la versión real salen automáticamente un día antes de cada cita.</p>
+        </div>
+        <h3 data-i="logT">Lo que hizo el sistema</h3>
+        <ol class="log" id="log" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap web">
+    <div class="shots"><img src="../img/salud-escritorio-960.webp" srcset="../img/salud-escritorio-960.webp 960w, ../img/salud-escritorio-1600.webp 1600w" sizes="(max-width:940px) 92vw, 640px" width="1600" height="1000" alt="Web de ejemplo en computadora" data-alt="altD" loading="lazy"><img src="../img/salud-movil-390.webp" srcset="../img/salud-movil-390.webp 390w, ../img/salud-movil-780.webp 780w" sizes="180px" width="390" height="844" alt="La misma web en el celular" data-alt="altM" loading="lazy"></div>
+    <div>
+      <h2 data-i="webT">Así puede verse tu web</h2>
+      <p data-i="webS"></p>
+      <a class="btn blue" href="web/" data-i="webB">Abrir la web de ejemplo</a>
+    </div>
+  </section>
+
+  <section class="inc">
+    <div class="wrap">
+      <h2 data-i="incT">Qué puede llevar tu proyecto</h2>
+      <ul id="inc"></ul>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <div>
+      <h2 data-i="howT">Cómo se pone en marcha</h2>
+      <ol id="how"></ol>
+    </div>
+    <div>
+      <h2 data-i="faqT">Antes de empezar</h2>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2 data-i="endT">¿Lo preparamos para tu consultorio?</h2>
+      <p data-i="endS"></p>
+      <div class="acts"><a class="btn red" href="../#precios" data-i="cta">Pedir presupuesto</a><a class="btn line" href="../#contacto" data-i="call">Solicitar una llamada</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span data-i="foot">Demo creada por RJ Studio, una marca de CAEX Groups</span><a href="../" data-i="back">Volver al portafolio</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
