@@ -6,10 +6,10 @@ let pausa = QUIETO.matches;
 
 // ---- contenido ----
 const CUENTAS = [
-  { k: 'vl', n: 'Venezolanos en Leipzig', a: '@venezolanos_en_leipzig_', f: '#FFCC29', c: '#0E2A5C', d: 'Planes, historia y servicios para el paisano de aquí.' },
-  { k: 'll', n: 'Latinos en Leipzig', a: '@latinos_en_leipzig_', f: '#EF6F4F', c: '#1C0A04', d: 'La ciudad en español: agenda, lugares y vida diaria.' },
-  { k: 'la', n: 'Latinos en Alemania', a: '@latinos_en_alemania__', f: '#14213D', c: '#FFFFFF', d: 'Trámites y derechos, explicados sin enredos.' },
-  { k: 'ca', n: 'Chamos en Alemania', a: '@chamos_en_alemania', f: '#3FD0C3', c: '#0B3B3F', d: 'Venezolanos de todas las edades, con humor.' }];
+  { k: 'vl', n: 'Venezolanos en Leipzig', a: '@venezolanos_en_leipzig_', f: '#FFCC29', c: '#0E2A5C', d: 'Planes, historia y servicios para el paisano de aquí.', p: 'saluda' },
+  { k: 'll', n: 'Latinos en Leipzig', a: '@latinos_en_leipzig_', f: '#EF6F4F', c: '#1C0A04', d: 'La ciudad en español: agenda, lugares y vida diaria.', p: 'explica' },
+  { k: 'la', n: 'Latinos en Alemania', a: '@latinos_en_alemania__', f: '#14213D', c: '#FFFFFF', d: 'Trámites y derechos, explicados sin enredos.', p: 'jarra' },
+  { k: 'ca', n: 'Chamos en Alemania', a: '@chamos_en_alemania', f: '#3FD0C3', c: '#0B3B3F', d: 'Venezolanos de todas las edades, con humor.', p: 'celebra' }];
 const REELS = [
   { v: 'nieve', t: '¿Quién quita la nieve?', d: 'Latinos en Leipzig, 12 de enero' },
   { v: 'papel', t: 'Este papel ¡no lo botes!', d: 'Latinos en Alemania, 15 de enero', son: 1 },
@@ -26,23 +26,25 @@ $$('.p .txt').forEach((t) => [...t.children].forEach((e, i) => e.style.setProper
 // ---- avatar en vivo ----
 let mx = 0, my = 0, sx = 0, sy = 0, cuenta = 0;
 addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; });
-const YO = { color: '#C2334D', tipo: 'sudadera', exp: 'alegre', gesto: 'saluda' };
+const YO = { color: '#C2334D', estilo: 'capas', ropa: 'polar', exp: 'alegre', gesto: 'saluda' };
 const ENV = '0005657326866666759975799877788878999987521058677888887777777314646763377675410000588888777786444757552000000100';
 const voz = $('#voz'), boca = () => (voz.paused ? 0 : +(ENV[Math.floor(voz.currentTime * 30)] || 0) / 11);
-let luz = 1, lentos = 0, nivel = ANCHO.matches ? 0 : 1; // si el equipo va lento, baja la calidad por pasos
-function pinta(cv, t, op, h = 0, base = 400) { const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.save(); c.translate(500, base); const s = c.createRadialGradient(0, 0, 10, 0, 0, 250); s.addColorStop(0, 'rgba(0,0,0,.42)'); s.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.translate(0, 790); c.scale(1, .13); c.fillStyle = s; c.fillRect(-260, -260, 520, 520); c.restore(); Avatar.dibuja(c, t, h, { luz, brillo: 99, entero: true, ...op }); c.restore(); }
+let lentos = 0, nivel = ANCHO.matches ? 0 : 1; // si el equipo va lento, baja la nitidez por pasos
+const NITIDEZ = [1.1, 0.8, 0.6, 0.45];
+// el personaje solo, de pie sobre el color de la página, con su sombra en el suelo
+function dePie(cv, op) { const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1000, 1240); c.save(); c.translate(500, 1192); c.scale(1, 0.09); const s = c.createRadialGradient(0, 0, 10, 0, 0, 270); s.addColorStop(0, 'rgba(0,0,0,.45)'); s.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = s; c.fillRect(-280, -280, 560, 560); c.restore(); c.setTransform(1.15, 0, 0, 1.15, 40, -196); Personaje.pinta(c, { estilo: 'capas', fondo: false, Z: NITIDEZ[nivel], ...op }); }
 const ESCENAS = {
-  cv1: (cv, t) => pinta(cv, t, { exp: 'alegre', gesto: 'saluda', pag: CUENTAS[cuenta].k, mira: [sx, sy] }),
-  cv2: (cv, t) => pinta(cv, t, { exp: voz.paused ? YO.exp : 'hablando', gesto: YO.gesto, pag: Avatar.ropa(YO.color, YO.tipo), mira: [sx * 0.7, sy * 0.7] }, boca()),
-  cv4: (cv, t) => pinta(cv, t, { exp: 'guino', gesto: 'bien', pag: 'rob', mira: null }) };
-{ const c = $('#cv3').getContext('2d'); c.scale(720 / 1080, 720 / 1080); c.translate(278, 1310); c.scale(1.16, 1.16); Avatar.dibuja(c, 1.7, 0, { exp: 'asombro', gesto: '', pag: 'la', mira: [0, 0], luz: 1, brillo: 99, entero: true }); }
-if (nivel) Avatar.calidad(0.7);
+  cv1: (cv, t) => dePie(cv, { t, pose: CUENTAS[cuenta].p, mira: [sx, sy] }),
+  cv2: (cv, t) => { const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); Personaje.pinta(c, { t, estilo: YO.estilo, color: YO.color, ropa: YO.ropa, pose: YO.gesto, exp: voz.paused ? YO.exp : 'alegre', boca: boca(), mira: [sx * 0.7, sy * 0.7], Z: Math.min(1, NITIDEZ[nivel]) }); },
+  cv4: (cv, t) => dePie(cv, { t, pose: 'saluda', exp: 'guino' }) };
+{ const c = $('#cv3').getContext('2d'); c.setTransform(1.12, 0, 0, 1.04, -140, 330); Personaje.pinta(c, { estilo: 'foto', fondo: false, pose: 'explica', exp: 'sorpresa', quieto: true, Z: 1 }); }
+Personaje.alCargar(() => { toca = 1; });
 const vis = new Set(); let ult = 0, toca = 1, coste = 0;
 const verCv = new IntersectionObserver((l) => l.forEach((e) => { e.isIntersecting ? vis.add(e.target.id) : vis.delete(e.target.id); toca = 1; }), { threshold: 0.02 });
 Object.keys(ESCENAS).forEach((id) => verCv.observe($('#' + id)));
 const T0 = 2; let reloj = T0;
-function bucle(ms) { requestAnimationFrame(bucle); const d = ms - ult; if (d < Math.max(31, coste * (coste > 60 ? 8 : 3))) return; ult = ms; const mueve = !pausa || !voz.paused; if (!mueve && !toca) return; toca = 0; if (mueve) reloj += Math.min(d, 80) / 1000; sx += (mx - sx) * 0.14; sy += (my - sy) * 0.14;
-  const a = performance.now(); for (const id of vis) ESCENAS[id]($('#' + id), reloj); const g = coste = performance.now() - a; if (g > 24 && nivel < 3 && ++lentos > (g > 80 ? 1 : 10)) { lentos = 0; nivel++; if (nivel === 1) Avatar.calidad(0.7); else if (nivel === 2) Avatar.calidad(0.7, true); else luz = 0; } }
+function bucle(ms) { requestAnimationFrame(bucle); const d = ms - ult; if (d < Math.max(80, coste * 3)) return; // 12 dibujos por segundo ult = ms; const mueve = !pausa || !voz.paused; if (!mueve && !toca) return; toca = 0; if (mueve) reloj += Math.min(d, 80) / 1000; sx += (mx - sx) * 0.14; sy += (my - sy) * 0.14;
+  const a = performance.now(); for (const id of vis) ESCENAS[id]($('#' + id), reloj); const g = coste = performance.now() - a; if (g > 40 && nivel < 3 && ++lentos > 24) { lentos = 0; nivel++; } }
 addEventListener('load', () => requestAnimationFrame(bucle));
 
 // ---- portada ----
@@ -54,11 +56,11 @@ setInterval(() => { if (!pausa && vis.has('cv1') && Date.now() - mano > 5000) po
 
 // ---- configurador ----
 const COL = ['#C2334D', '#E2611C', '#D9A514', '#2F8F5B', '#137C86', '#2B57B8', '#6B3FA0', '#2B2F36'], NOM = ['Rojo', 'Naranja', 'Amarillo', 'Verde', 'Turquesa', 'Azul', 'Morado', 'Negro'];
-const OPC = { tipo: ['Ropa', { sudadera: 'Sudadera', chaqueta: 'Chaqueta', blazer: 'Blazer', polar: 'Polar' }], exp: ['Expresión', { alegre: 'Alegre', sorpresa: 'Sorpresa', piensa: 'Duda', guino: 'Guiño', miedo: 'Susto' }], gesto: ['Gesto', { saluda: 'Saluda', senala: 'Señala', celebra: 'Celebra', piensa: 'Piensa', encoge: 'No sé', bien: 'Bien' }] };
+const OPC = { estilo: ['Estilo', { cartel: 'Cartel', capas: 'Papel', foto: 'Con foto' }], ropa: ['Ropa', { polar: 'Polar crema', marca: 'Tu color' }], exp: ['Expresión', { alegre: 'Natural', sorpresa: 'Sorpresa', piensa: 'Duda', guino: 'Guiño', miedo: 'Susto' }], gesto: ['Gesto', { saluda: 'Saluda', explica: 'Explica', senala: 'Señala', celebra: 'Celebra', jarra: 'En jarra' }] };
 $('#ctl').innerHTML = `<fieldset class="co"><legend>Color de tu marca</legend><div class="f">${COL.map((c, i) => `<button type="button" data-k="color" data-v="${c}" style="--c:${c}" aria-label="${NOM[i]}"></button>`).join('')}<label for="libre"><input type="color" id="libre" value="#C2334D">El tuyo</label></div></fieldset>` + Object.entries(OPC).map(([k, [n, o]]) => `<fieldset><legend>${n}</legend><div class="f">${Object.entries(o).map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></fieldset>`).join('');
 const osc = (h, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 const fondo = (h) => { let k = 0.62; const lum = (c) => [1, 3, 5].reduce((s, i, n) => s + [0.2126, 0.7152, 0.0722][n] * (parseInt(c.slice(i, i + 2), 16) / 255) ** 2.2, 0); while (lum(osc(h, k)) > 0.1 && k > 0.1) k -= 0.03; return osc(h, k); };
-const aplica = () => { $$('#ctl button').forEach((b) => b.setAttribute('aria-pressed', YO[b.dataset.k] === b.dataset.v)); $('#avatar').style.setProperty('--g', fondo(YO.color)); toca = 1; };
+const aplica = () => { $$('#ctl button').forEach((b) => b.setAttribute('aria-pressed', YO[b.dataset.k] === b.dataset.v)); $('#avatar').style.setProperty('--g', fondo(YO.color)); $('#avatar').classList.toggle('foto', YO.estilo === 'foto'); toca = 1; };
 $('#ctl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { YO[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'color') $('#libre').value = b.dataset.v; aplica(); } });
 $('#libre').addEventListener('input', (e) => { YO.color = e.target.value; aplica(); }); aplica();
 $('#hablar').onclick = () => { calla(); voz.currentTime = 0; voz.play().catch(() => {}); };

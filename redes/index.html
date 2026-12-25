@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>RJ Studio Redes</title>
-<meta name="claude:search" content="Presentación de portafolio de RJ Studio: redes sociales con avatar propio. En computadora se pasa en horizontal, en el teléfono se baja. Muestra cuatro comunidades de Instagram, un avatar dibujado en vivo que se puede vestir y hacer hablar, las capas de un reel, tres reels, el proceso y los resultados con fecha. Fondos a todo color y tipografía muy gruesa.">
+<meta name="claude:search" content="Presentación de portafolio de RJ Studio: redes sociales con avatar propio. En computadora se pasa en horizontal, en el teléfono se baja. Muestra cuatro comunidades de Instagram, un avatar dibujado en vivo, en tres estilos, que se puede vestir y hacer hablar, las capas de un reel, tres reels, el proceso y los resultados con fecha. Fondos a todo color y tipografía muy gruesa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Redes sociales con avatar propio: cuatro comunidades de Instagram, de la idea a la respuesta.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icono.svg">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <header class="top"><a href="#inicio" aria-label="RJ Studio, inicio"><img src="img/logo.svg" width="250" height="80" alt="RJ Studio, redes sociales con cara propia"><img class="cl" src="img/logo-claro.svg" width="250" height="80" alt=""></a>
@@ -18,7 +18,7 @@
 <main id="pista" tabindex="-1">
 <section id="inicio" class="p inicio" aria-label="Inicio">
   <div class="bandas" id="bandas"></div>
-  <canvas id="cv1" width="1000" height="1240" role="img" aria-label="Avatar de Roberto en papel recortado, con gafas y barba. Mira hacia el cursor y cambia de ropa según la cuenta."></canvas>
+  <canvas id="cv1" width="1000" height="1240" role="img" aria-label="Avatar de Roberto en papel recortado, con gafas y barba. Mira hacia el cursor y cambia de gesto según la cuenta."></canvas>
   <div class="txt"><h1>Tu marca,<br>con cara<br>propia</h1>
   <p>Llevo redes sociales de principio a fin: ideas, diseño, vídeo con avatar, publicación y mensajes. Aquí está el caso real: cuatro comunidades de Instagram.</p>
   <p class="bt"><a class="b1" href="#avatar">Viste al avatar</a><a class="b2" href="#cuentas">Ver las cuatro cuentas</a></p></div>
@@ -27,9 +27,9 @@
 <section id="cuentas" class="p cuentas" aria-label="Las cuatro cuentas"><h2>Cuatro cuentas. Ninguna se confunde con otra.</h2><div class="cols" id="cols"></div></section>
 
 <section id="avatar" class="p avatar" aria-label="Avatar a medida">
-  <div class="esc"><canvas id="cv2" width="1000" height="1240" role="img" aria-label="Avatar que cambia con los controles"></canvas></div>
+  <div class="esc"><canvas id="cv2" width="800" height="1300" role="img" aria-label="Avatar que cambia con los controles"></canvas><small class="crf">Foto de la puerta: GFreihalter, CC BY-SA 4.0, con los colores cambiados</small></div>
   <div class="txt"><h2>Un avatar hecho como tú&nbsp;quieras</h2>
-  <p>Este soy yo, dibujado en vivo por código. El tuyo puede ser tú, tu equipo o un personaje de tu negocio. Pruébalo: todo cambia al momento.</p>
+  <p>Este soy yo, dibujado en vivo por código. El tuyo puede ser tú, tu equipo o un personaje de tu negocio, en uno de estos tres estilos. Pruébalo: todo cambia al momento.</p>
   <div class="ctl" id="ctl"></div>
   <p class="bt"><button class="b1" id="hablar" type="button">Hazlo hablar</button><small>Voz clonada con IA, de uno de mis reels.</small></p></div>
 </section>
@@ -67,7 +67,7 @@
 
 <nav class="pie" aria-label="Partes de la presentación"><button id="ant" type="button" aria-label="Anterior">←</button><div id="ind"></div><button id="sig" type="button" aria-label="Siguiente">→</button></nav>
 <audio id="voz" src="vid/voz.mp3" preload="none"></audio>
-<script src="avatar.js"></script>
-<script src="caso.js"></script>
+<script src="personaje.js"></script>
+<script src="caso.js?v=2"></script>
 </body>
 </html>
