@@ -196,7 +196,11 @@ addEventListener("message", e => {
   if (m.t === "books") { books = m.books; drawQuick(); if ($("book").open) drawBook(); }
   if (m.t === "off") { off.clear(); m.off.forEach(x => off.add(x)); drawMenu(); badges(); if ($("cart").open) drawCart(); }
   if (m.t === "msg") receive({ key: m.key, p: m.p, acts: m.acts, ref: m.ref });
-  if (m.t === "open") { if (m.id === "menu") { document.querySelectorAll("dialog[open]").forEach(d => d.close()); jump("carta"); } else open(m.id); }
+  if (m.t === "open") { if (m.id === "menu") { document.querySelectorAll("dialog[open]").forEach(d => d.close()); jump("carta"); } else if (m.id === "sample") {
+    /* pedido de ejemplo ya preparado, para probarlo con un toque */
+    if (!lines().length) { ["arroz", "lomo"].filter(x => !off.has(x)).forEach(x => { cart[x] = 1; }); od.name ||= "Ana"; drawMenu(); badges(); }
+    open("cart");
+  } else open(m.id); }
 });
 drawText(); drawMenu(); drawQuick();
 document.fonts.load("500 60px Bodoni").catch(() => {}).then(() => document.documentElement.classList.remove("preparing"));

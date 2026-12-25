@@ -3,15 +3,15 @@
 const $ = id => document.getElementById(id), { esc, fill } = MYL;
 const TX = {
   es: {
-    skip: "Ir a la demo", langL: "Idioma", cta: "Pedir presupuesto", call: "Solicitar una llamada", h1: "La mesa se reserva sola. Tú, a la cocina.",
-    lead: "Carta, reservas, pedidos y WhatsApp conectados, para restaurantes y cafés. Haz de cliente en el celular y mira cómo le llega al restaurante.", tryL: "Pruébalo", t1: "Reservar una mesa", t2: "Hacer un pedido", t3: "Agotar un plato",
+    skip: "Ir a la demo", langL: "Idioma", cta: "Pedir presupuesto", call: "Solicitar una llamada", h1: "Del *antojo*|a la mesa",
+    lead: "Tus clientes reservan y piden desde el celular. A ti te llega por WhatsApp y lo aceptas con un toque. Pruébalo tú.", tryL: "Pruébalo", t1: "Probar una reserva", t2: "Probar un pedido",
     simL: "Demo interactiva", swL: "Lado de la demo", sideC: "Cliente", sideR: "Restaurante", cliT: "El celular del cliente", cliF: "Web del restaurante en el celular del cliente", resT: "El restaurante por dentro", tabL: "Panel del restaurante", note: "Restaurante, clientes, precios y ventas ficticios. No se envía ningún mensaje real.",
     k: ["reservas hoy", "personas hoy", "pedidos abiertos", "ventas de hoy"], tabs: { wa: "Avisos", bk: "Mesas", ck: "Cocina", mn: "Carta", au: "Automático" },
     waH: "Así llegan al WhatsApp del restaurante. Con «Aceptar», el cliente recibe la respuesta al momento.", newR: "Reserva nueva", newO: "Pedido nuevo", ok: "Aceptar", alt: "Proponer otra hora", no: "Rechazar", mins: "Aceptar, {m} min", full: "No queda mesa a esa hora",
     st: { new: "Por aceptar", alt: "Esperando respuesta", ok: "Confirmada", come: "Viene seguro", no: "Cancelada", cook: "En cocina", ready: "Listo", done: "Entregado", noO: "Rechazado" }, tableW: "Mesa {t}", altW: "Propuesta: {d}, {h}",
     lunch: "Almuerzo", dinner: "Cena", seats: "{n} pers.", rem: "Enviar los recordatorios de este día", remH: "En la versión real salen solos, unas horas antes.", noB: "Sin reservas en este turno.",
     kc: ["Por aceptar", "En cocina", "Listo"], toReady: "Está listo", toDone: "Entregado", noK: "Nada por ahora.",
-    mnH: "Si se acaba un plato, apágalo aquí: desaparece de los pedidos en la web al momento.", offW: "Agotado", onW: "Disponible",
+    mnH: "¿Se acabó un plato en la cocina? Apágalo aquí y nadie más podrá pedirlo en la web.", offW: "Agotado", onW: "Disponible",
     au: [["Confirmar reservas al instante", "Si hay mesa libre, el cliente recibe la confirmación sin que nadie toque nada."], ["Aceptar pedidos al instante", "Entran directos a cocina, con 25 minutos de espera."], ["Preguntar qué tal estuvo", "Al entregar un pedido, el cliente recibe una pregunta corta."]],
     logT: "Lo que hizo el sistema", l: { start: "Agenda y cocina del día preparadas", resIn: "Reserva de {name} recibida", ordIn: "Pedido de {name} recibido", resOk: "{name} tiene la mesa {table}: confirmación enviada", autoRes: "Confirmación automática para {name}, mesa {table}", resAlt: "Otra hora propuesta a {name}: {h}", resNo: "Respuesta enviada a {name}", ordOk: "Pedido de {name} en cocina, {min} min", autoOrd: "Pedido de {name} aceptado automáticamente", ordNo: "Respuesta enviada a {name}", ready: "Aviso de pedido listo para {name}", done: "Pedido de {name} entregado", rem: "Recordatorios enviados: {c}", come: "{name} confirmó que viene", gone: "{name} canceló: mesa {table} libre otra vez", off: "«{x}» agotado: retirado de los pedidos", on: "«{x}» vuelve a la carta", rate: "{name} opinó: {x}", autoOn: "Regla activada: {x}", autoOff: "Regla desactivada: {x}" },
     goR: "Ha llegado al restaurante. Ver", goC: "El cliente ya tiene respuesta. Ver",
@@ -22,15 +22,15 @@ const TX = {
     endT: "¿Lo preparamos para tu restaurante?", endS: "Cuéntame qué tipo de local tienes y cómo manejas hoy las reservas y los pedidos. Te respondo con una propuesta a tu medida.", foot: "Demo creada por RJ Studio, una marca de CAEX Groups. Fotos de muestra de Unsplash.", back: "Volver al portafolio"
   },
   de: {
-    skip: "Zur Demo", langL: "Sprache", cta: "Angebot anfragen", call: "Gespräch anfragen", h1: "Die Tische füllen sich. Du kochst in Ruhe.",
-    lead: "Speisekarte, Reservierungen, Bestellungen und WhatsApp in einem System, für Restaurants und Cafés. Spiel den Gast am Handy und sieh, wie es im Restaurant ankommt.", tryL: "Ausprobieren", t1: "Tisch reservieren", t2: "Etwas bestellen", t3: "Gericht ausverkaufen",
+    skip: "Zur Demo", langL: "Sprache", cta: "Angebot anfragen", call: "Gespräch anfragen", h1: "Vom *Appetit*|an den Tisch",
+    lead: "Deine Gäste reservieren und bestellen am Handy. Du bekommst es per WhatsApp und nimmst es mit einem Tippen an. Probier es aus.", tryL: "Ausprobieren", t1: "Reservierung testen", t2: "Bestellung testen",
     simL: "Interaktive Demo", swL: "Seite der Demo", sideC: "Gast", sideR: "Restaurant", cliT: "Das Handy des Gastes", cliF: "Restaurant-Website auf dem Handy des Gastes", resT: "Das Restaurant von innen", tabL: "Restaurant-Bereich", note: "Restaurant, Gäste, Preise und Umsätze sind fiktiv. Es werden keine echten Nachrichten gesendet.",
     k: ["Tische heute", "Gäste heute", "offene Bestellungen", "Umsatz heute"], tabs: { wa: "Eingang", bk: "Tische", ck: "Küche", mn: "Karte", au: "Automatik" },
     waH: "So kommt es im WhatsApp des Restaurants an. Mit „Annehmen“ bekommt der Gast sofort eine Antwort.", newR: "Neue Reservierung", newO: "Neue Bestellung", ok: "Annehmen", alt: "Andere Uhrzeit", no: "Ablehnen", mins: "Annehmen, {m} Min.", full: "Um diese Zeit ist kein Tisch frei",
     st: { new: "Offen", alt: "Wartet auf Antwort", ok: "Bestätigt", come: "Kommt sicher", no: "Storniert", cook: "In der Küche", ready: "Fertig", done: "Übergeben", noO: "Abgelehnt" }, tableW: "Tisch {t}", altW: "Vorschlag: {d}, {h} Uhr",
     lunch: "Mittag", dinner: "Abend", seats: "{n} Pers.", rem: "Erinnerungen für diesen Tag senden", remH: "In der echten Version gehen sie einige Stunden vorher automatisch raus.", noB: "Keine Reservierungen in dieser Schicht.",
     kc: ["Offen", "In der Küche", "Fertig"], toReady: "Ist fertig", toDone: "Übergeben", noK: "Gerade nichts.",
-    mnH: "Ist ein Gericht aus, schalte es hier ab: Auf der Website kann es sofort nicht mehr bestellt werden.", offW: "Ausverkauft", onW: "Verfügbar",
+    mnH: "Ist ein Gericht in der Küche aus? Schalte es hier ab, dann kann es online niemand mehr bestellen.", offW: "Ausverkauft", onW: "Verfügbar",
     au: [["Reservierungen sofort bestätigen", "Ist ein Tisch frei, bekommt der Gast die Bestätigung, ohne dass jemand etwas tun muss."], ["Bestellungen sofort annehmen", "Sie gehen direkt in die Küche, mit 25 Minuten Wartezeit."], ["Nach der Zufriedenheit fragen", "Nach der Übergabe bekommt der Gast eine kurze Frage."]],
     logT: "Was das System erledigt hat", l: { start: "Reservierungen und Küche für heute vorbereitet", resIn: "Reservierung von {name} eingegangen", ordIn: "Bestellung von {name} eingegangen", resOk: "{name} hat Tisch {table}: Bestätigung gesendet", autoRes: "Automatisch bestätigt: {name}, Tisch {table}", resAlt: "{name} andere Uhrzeit vorgeschlagen: {h}", resNo: "Antwort an {name} gesendet", ordOk: "Bestellung von {name} in der Küche, {min} Min.", autoOrd: "Bestellung von {name} automatisch angenommen", ordNo: "Antwort an {name} gesendet", ready: "{name} informiert: Bestellung fertig", done: "Bestellung von {name} übergeben", rem: "Erinnerungen gesendet: {c}", come: "{name} kommt sicher", gone: "{name} hat storniert: Tisch {table} wieder frei", off: "„{x}“ ausverkauft: nicht mehr bestellbar", on: "„{x}“ ist wieder auf der Karte", rate: "Rückmeldung von {name}: {x}", autoOn: "Regel aktiviert: {x}", autoOff: "Regel deaktiviert: {x}" },
     goR: "Im Restaurant angekommen. Ansehen", goC: "Der Gast hat eine Antwort. Ansehen",
@@ -41,15 +41,15 @@ const TX = {
     endT: "Bauen wir es für dein Restaurant?", endS: "Erzähl mir, was für ein Lokal du hast und wie Reservierungen und Bestellungen heute laufen. Du bekommst einen passenden Vorschlag.", foot: "Demo von RJ Studio, einer Marke von CAEX Groups. Beispielfotos von Unsplash.", back: "Zurück zum Portfolio"
   },
   en: {
-    skip: "Go to the demo", langL: "Language", cta: "Request a quote", call: "Request a call", h1: "Tables book themselves. You run the kitchen.",
-    lead: "Menu, bookings, orders and WhatsApp working together, for restaurants and cafés. Play the guest on the phone and watch it reach the restaurant.", tryL: "Try it", t1: "Book a table", t2: "Place an order", t3: "Sell out a dish",
+    skip: "Go to the demo", langL: "Language", cta: "Request a quote", call: "Request a call", h1: "From *craving*|to table",
+    lead: "Your guests book and order from their phone. It reaches you on WhatsApp and you accept with one tap. Try it yourself.", tryL: "Try it", t1: "Try a booking", t2: "Try an order",
     simL: "Interactive demo", swL: "Side of the demo", sideC: "Guest", sideR: "Restaurant", cliT: "The guest's phone", cliF: "Restaurant website on the guest's phone", resT: "Inside the restaurant", tabL: "Restaurant panel", note: "Fictitious restaurant, guests, prices and sales. No real messages are sent.",
     k: ["bookings today", "guests today", "open orders", "sales today"], tabs: { wa: "Inbox", bk: "Tables", ck: "Kitchen", mn: "Menu", au: "Automatic" },
     waH: "This is how it reaches the restaurant's WhatsApp. Tap “Accept” and the guest gets an answer right away.", newR: "New booking", newO: "New order", ok: "Accept", alt: "Suggest another time", no: "Decline", mins: "Accept, {m} min", full: "No table left at that time",
     st: { new: "To accept", alt: "Waiting for reply", ok: "Confirmed", come: "Definitely coming", no: "Cancelled", cook: "In the kitchen", ready: "Ready", done: "Delivered", noO: "Declined" }, tableW: "Table {t}", altW: "Suggested: {d}, {h}",
     lunch: "Lunch", dinner: "Dinner", seats: "seats {n}", rem: "Send this day's reminders", remH: "In the real version they go out by themselves, a few hours before.", noB: "No bookings for this service.",
     kc: ["To accept", "In the kitchen", "Ready"], toReady: "It's ready", toDone: "Delivered", noK: "Nothing right now.",
-    mnH: "When a dish runs out, switch it off here: guests can't order it on the website any more.", offW: "Sold out", onW: "Available",
+    mnH: "Has the kitchen run out of a dish? Switch it off here and nobody can order it online.", offW: "Sold out", onW: "Available",
     au: [["Confirm bookings instantly", "If a table is free, the guest gets the confirmation without anyone lifting a finger."], ["Accept orders instantly", "They go straight to the kitchen, with a 25-minute wait."], ["Ask how it was", "Once an order is delivered, the guest gets one short question."]],
     logT: "What the system did", l: { start: "Today's bookings and kitchen prepared", resIn: "Booking from {name} received", ordIn: "Order from {name} received", resOk: "{name} has table {table}: confirmation sent", autoRes: "Automatic confirmation for {name}, table {table}", resAlt: "Another time suggested to {name}: {h}", resNo: "Reply sent to {name}", ordOk: "{name}'s order in the kitchen, {min} min", autoOrd: "{name}'s order accepted automatically", ordNo: "Reply sent to {name}", ready: "{name} told the order is ready", done: "{name}'s order delivered", rem: "Reminders sent: {c}", come: "{name} confirmed they're coming", gone: "{name} cancelled: table {table} is free again", off: "“{x}” sold out: no longer available to order", on: "“{x}” is back on the menu", rate: "Feedback from {name}: {x}", autoOn: "Rule switched on: {x}", autoOff: "Rule switched off: {x}" },
     goR: "It reached the restaurant. View", goC: "The guest has an answer. View",
@@ -83,6 +83,7 @@ function drawLog() {
 function drawText() {
   document.documentElement.lang = L;
   document.querySelectorAll("[data-i]").forEach(e => { e.textContent = t(e.dataset.i); });
+  $("h1").innerHTML = t("h1").replace(/\*(.+?)\*/, "<i>$1</i>").replace("|", "<br>");
   document.querySelectorAll("[data-al]").forEach(e => e.setAttribute("aria-label", t(e.dataset.al)));
   document.querySelectorAll("[data-alt]").forEach(e => { e.alt = t(e.dataset.alt); });
   fr.title = t("cliF");
@@ -117,7 +118,7 @@ const VIEW = {
 function draw() {
   const today = books.filter(b => b.day === 0 && b.table && b.st !== "no"), wait = inbox.filter(r => r.st === "new").length, a = document.activeElement?.dataset || {};
   const sales = orders.filter(o => ["cook", "ready", "done"].includes(o.st)).reduce((s, o) => s + o.total, 0);
-  $("kpi").innerHTML = [today.length, today.reduce((s, b) => s + b.n, 0), orders.filter(o => ["new", "cook", "ready"].includes(o.st)).length, new Intl.NumberFormat(L, { style: "currency", currency: L === "es" ? "USD" : "EUR", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(sales)].map((v, i) => `<div><dt>${t("k")[i]}</dt><dd>${v}</dd></div>`).join("");
+  $("kpi").innerHTML = [today.length, today.reduce((s, b) => s + b.n, 0), orders.filter(o => ["new", "cook", "ready"].includes(o.st)).length, price(sales)].map((v, i) => `<div><dt>${t("k")[i]}</dt><dd>${v}</dd></div>`).join("");
   $("tabs").innerHTML = Object.entries(t("tabs")).map(([k, v]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="body" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}" data-tab="${k}">${v}${k === "wa" && wait ? `<span class="n">${wait}</span>` : ""}</button>`).join("");
   $("body").innerHTML = VIEW[tab](); $("body").setAttribute("aria-labelledby", "tab-" + tab);
   /* devuelve el foco al mismo control después de redibujar */
@@ -173,7 +174,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.lang) { L = d.lang; try { localStorage.setItem("rjLang", L); } catch { /* sin almacenamiento */ } drawText(); drawLog(); draw(); tell({ t: "lang", lang: L }); }
   else if (d.go) {
-    if (d.go === "off") { tab = "mn"; draw(); setSide("r"); } else { setSide("c"); tell(d.go === "book" ? { t: "open", id: "book" } : { t: "open", id: "menu" }); }
+    setSide("c"); tell({ t: "open", id: d.go === "book" ? "book" : "sample" });
     $("demo").scrollIntoView();
   }
   else if (d.side) { setSide(d.side); if (d.side === "r" && inbox.some(r => r.st === "new")) { tab = "wa"; draw(); } if (d.side === "c" && b.id === "toast") tell({ t: "open", id: "chat" }); }
