@@ -38,7 +38,7 @@ main:focus{outline:0}
 .cta .fo img:nth-child(1){left:0;top:34px;transform:rotate(-5deg)}.cta .fo img:nth-child(2){left:28%;top:4px;z-index:2}.cta .fo img:nth-child(3){right:0;top:44px;transform:rotate(5deg)}.cta .fo img:nth-child(4){display:none}
 
 .avatar{--g:#7A1F2B;background:var(--g);transition:background .8s var(--e);padding-top:20px}
-.avatar .esc canvas{width:min(100%,460px);height:auto;margin:0 auto}
+.avatar .esc{padding-top:62px}.avatar .esc canvas{width:min(74%,320px);height:auto;margin:0 auto;border-radius:22px;box-shadow:0 22px 50px rgba(0,0,0,.35)}.crf{display:block;visibility:hidden;text-align:center;font-size:13px;margin-top:10px}.foto .crf{visibility:visible}
 .avatar .txt{position:relative;z-index:2;background:var(--g);transition:background .8s var(--e);margin:0 -20px;padding:20px 20px 0}.avatar .txt>p{margin-top:14px}
 .ctl{display:grid;gap:16px;margin-top:22px}.ctl fieldset{border:0;margin:0;padding:0}.ctl legend{padding:0 0 7px;font-weight:600}
 .ctl .f{display:flex;flex-wrap:wrap;gap:8px}
@@ -104,8 +104,8 @@ footer{font-size:14px;line-height:1.45;background:#0C2A21;margin:0 -20px;padding
  .cta{flex:1;padding:1.6rem 1.5rem 0;transition:flex-grow .9s var(--e)!important}.cta:hover{flex-grow:1.45}.cta h3{font-size:1.5rem}
  .cta .fo{height:auto;position:absolute;inset:11.5rem 1.2rem 0}.cta .fo img{width:64%;max-width:none}.cta .fo img:nth-child(1){top:4%}.cta .fo img:nth-child(2){left:auto;right:0;top:20%}.cta .fo img:nth-child(3){right:auto;left:2%;top:47%}
  .cta:hover .fo img:nth-child(1){transform:rotate(-8deg) translateY(-2%)}.cta:hover .fo img:nth-child(3){transform:rotate(8deg)}
- .avatar{padding:0}.avatar .esc{position:absolute;left:3vw;bottom:max(7.4vh,62px)}.avatar .esc canvas{height:84vh;width:calc(84vh*.8065);margin:0}
- .avatar .txt{background:none;margin:0;padding:0;position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:44vw}.ctl{grid-template-columns:1fr 1fr;gap:1.7vh 1.6rem;margin-top:2.4vh}.ctl .co,.ctl fieldset:last-child{grid-column:1/-1}.avatar .bt{margin-top:2.4vh}
+ .avatar{padding:0}.avatar .esc{position:absolute;left:18vw;top:11vh;padding:0}.avatar .esc canvas{height:73vh;width:calc(73vh*.6154);margin:0}
+ .avatar .txt{background:none;margin:0;padding:0;position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:44vw}.ctl{grid-template-columns:1fr 1fr;gap:1.7vh 1.6rem;margin-top:2.4vh}.ctl .co,.ctl fieldset:nth-child(n+4){grid-column:1/-1}.avatar .bt{margin-top:2.4vh}
  .capas{display:grid;grid-template-columns:34vw 1fr;align-items:center;gap:3vw}.capas ol{gap:1.2vh;margin:3.4vh 0}.capas li{font-size:1.15rem}.tea{height:100%;margin:0;perspective:190vh}
  .pila{width:auto;height:56vh}.pila>*{transform:translate3d(calc(var(--k)*(var(--i) - 2)*10.5vh),0,calc(var(--k)*(var(--i) - 2)*14vh))}
  .cre{position:absolute;right:4vw;bottom:5.4rem}
@@ -117,9 +117,10 @@ footer{font-size:14px;line-height:1.45;background:#0C2A21;margin:0 -20px;padding
  footer{position:absolute;left:4vw;bottom:5.2rem;width:48vw;margin:0;padding:0;background:none;font-size:max(13px,.86rem)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(min-width:960px) and (min-height:560px) and (max-height:730px){
+@media(min-width:960px) and (min-height:560px) and (max-height:800px){
  .contacto .txt{top:14vh;width:60vw}.contacto h2{white-space:nowrap}.contacto .txt p{margin-top:1.4vh}.contacto .bt{margin-top:1.8vh}.contacto .serv{top:43vh;gap:1.1vh 2rem;width:54vw}.contacto footer{width:54vw;bottom:4.7rem;font-size:13px;line-height:1.3}
  .resultados figure img{width:62%}
  .avatar .txt{top:46%}.avatar .bt{margin-top:1.4vh}.ctl{gap:1.2vh 1.6rem;margin-top:1.6vh}
 }
+@media(min-width:960px) and (max-width:1240px) and (min-height:560px){.avatar .esc{left:4vw;top:17vh}.avatar .esc canvas{height:min(62vh,60vw);width:calc(min(62vh,60vw)*.6154)}.avatar .txt{width:47vw}.avatar h2{font-size:min(3.4vw,6vh)}.ctl{gap:1.2vh 1rem}.ctl button{min-height:40px;padding:0 10px;font-size:15px}.ctl .co button{width:38px;padding:0}}
 @media(min-width:960px) and (max-width:1240px) and (min-height:560px){.pie{justify-content:flex-start;padding-left:3vw;gap:.4rem}.pie #ind button{padding:0 .5rem}}
