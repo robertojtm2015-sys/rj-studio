@@ -63,7 +63,7 @@ const TX = {
 let L = MYL.lang(), tab = "wa", planDay = MYL.first, dinner = true, toastT;
 const t = k => TX[L][k], M = () => MYL.tx[L], price = v => MYL.price(v, L), Up = s => s[0].toUpperCase() + s.slice(1);
 const books = MYL.seeded(), off = new Set(), auto = [false, false, true], log = [];
-const orders = [{ id: "o1", items: [["salmon", 1], ["tinto", 2]], total: 30, how: 0, name: "Nora", st: "cook", min: 20 }, { id: "o2", items: [["costillas", 2]], total: 41, how: 1, where: "Av. del Puerto 12", name: "Marcos", st: "ready", min: 30 }];
+const orders = [{ id: "o1", items: [["salmon", 1], ["tinto", 2]], total: 58, how: 0, name: "Nora", st: "cook", min: 20 }, { id: "o2", items: [["costillas", 2]], total: 98, how: 1, where: "Av. del Puerto 12", name: "Marcos", st: "ready", min: 30 }];
 const inbox = [];
 { const d = MYL.first + 1, r = { id: "d1", day: d, h: "21:00", n: 4, zone: 1, name: "Diego", st: "new" }; books.push(r); inbox.push(r); }
 const find = id => books.concat(orders).find(x => x.id === id);
@@ -111,7 +111,7 @@ const VIEW = {
       (now.length ? `<button type="button" class="op ok wide" data-rem>${t("rem")}</button><p class="hint">${t("remH")}</p>` + now.map(b => `<div class="li"><b>${b.h}</b><span>${esc(b.name)}<small>${b.n} ${M().ppl[b.n > 1 ? 1 : 0]} · ${fill(t("tableW"), { t: b.table })}</small></span>${st(b)}</div>`).join("") : `<p class="hint">${t("noB")}</p>`);
   },
   ck: () => `<div class="kan">${["new", "cook", "ready"].map((s, i) => { const l = orders.filter(o => o.st === s); return `<section><h3>${t("kc")[i]} (${l.length})</h3>${l.map(o => `<article class="card${s === "new" ? " new" : ""}"><div class="h"><b>${esc(o.name)}</b></div><p>${text(o)}</p><div class="ops">${s === "new" ? op("ok", o.id, fill(t("mins"), { m: 25 }), "ok") : s === "cook" ? op("ready", o.id, t("toReady"), "ok") : op("done", o.id, t("toDone"), "ok")}</div></article>`).join("") || `<p class="no">${t("noK")}</p>`}</section>`; }).join("")}</div>`,
-  mn: () => `<p class="hint">${t("mnH")}</p>` + MYL.menu.map(([id, , p]) => `<button type="button" class="tog" role="switch" aria-checked="${!off.has(id)}" data-off="${id}"><img src="web/img/${id}.webp" width="640" height="480" alt="" loading="lazy"><span><b>${M().dish[id][0]}</b><small>${price(p)} · ${t(off.has(id) ? "offW" : "onW")}</small></span><i></i></button>`).join(""),
+  mn: () => `<p class="hint">${t("mnH")}</p>` + MYL.menu.map(([id, , p]) => `<button type="button" class="tog" role="switch" aria-checked="${!off.has(id)}" data-off="${id}"><img src="web/img/${id}.webp" width="900" height="1000" alt="" loading="lazy"><span><b>${M().dish[id][0]}</b><small>${price(p)} · ${t(off.has(id) ? "offW" : "onW")}</small></span><i></i></button>`).join(""),
   au: () => t("au").map(([a, b], i) => `<button type="button" class="tog a" role="switch" aria-checked="${auto[i]}" data-auto="${i}"><span><b>${a}</b><small>${b}</small></span><i></i></button>`).join("")
 };
 function draw() {

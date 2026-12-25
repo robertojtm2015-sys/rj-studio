@@ -3,17 +3,17 @@
 const MYL = {
   /* id, categoría, precio, etiquetas (v = vegetariano, g = sin gluten), alérgenos */
   menu: [
-    ["tostadas", "ent", 7.5, "", ["glu"]], ["ensalada", "ent", 9, "vg", ["lac"]], ["pesto", "ent", 12, "v", ["glu", "lac", "fru"]],
-    ["arroz", "mar", 19, "g", ["cru", "mol"]], ["salmon", "mar", 18, "g", ["pes"]], ["guiso", "mar", 16, "g", ["cru"]],
-    ["entrana", "len", 21, "g", []], ["costillas", "len", 19, "", ["mos"]], ["pollo", "len", 14, "", ["glu", "hue"]],
-    ["helado", "pos", 7, "v", ["glu", "lac", "hue"]], ["fresas", "pos", 6, "vg", ["lac"]], ["chocolate", "pos", 6.5, "v", ["glu", "lac", "hue"]],
-    ["coctel", "beb", 9, "vg", []], ["tinto", "beb", 6, "vg", ["sul"]], ["cafe", "beb", 3.5, "vg", ["lac"]]
+    ["tartar", "ent", 24, "g", ["pes"]], ["gambas", "ent", 28, "g", ["cru"]], ["ensalada", "ent", 18, "vg", ["lac", "fru"]],
+    ["arroz", "mar", 38, "g", ["cru", "mol"]], ["salmon", "mar", 34, "g", ["pes"]], ["pulpo", "mar", 42, "g", ["mol", "cru"]],
+    ["lomo", "len", 58, "g", []], ["entrecot", "len", 54, "g", []], ["costillas", "len", 46, "", ["mos"]],
+    ["tartaletas", "pos", 14, "v", ["glu", "lac", "hue"]], ["helado", "pos", 12, "v", ["glu", "lac", "hue"]], ["chocolate", "pos", 13, "v", ["glu", "lac", "hue"]],
+    ["coctel", "beb", 16, "vg", []], ["mojito", "beb", 14, "vg", []], ["tinto", "beb", 12, "vg", ["sul"]]
   ],
   cats: ["ent", "mar", "len", "pos", "beb"],
   zones: ["terraza", "salon", "barra"],
   tables: [["T1", 2, 0], ["T2", 2, 0], ["T3", 4, 0], ["T4", 6, 0], ["S1", 2, 1], ["S2", 2, 1], ["S3", 4, 1], ["S4", 4, 1], ["S5", 6, 1], ["S6", 8, 1], ["B1", 2, 2], ["B2", 2, 2], ["B3", 2, 2]],
   slots: ["12:30", "13:00", "13:30", "14:00", "14:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
-  fee: 3
+  fee: 6
 };
 /* reservas de muestra por día: hora, personas, mesa, nombre */
 MYL.seed = [
@@ -35,7 +35,7 @@ MYL.first = MYL.slots.some(h => MYL.open(0, h)) ? 0 : 1;
 MYL.esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 MYL.date = i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; };
 MYL.day = (i, l, w = "long") => i < 2 ? MYL.tx[l].rel[i] : new Intl.DateTimeFormat(l, w === "long" ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric" }).format(MYL.date(i));
-MYL.price = (v, l) => l === "es" ? "$" + v.toFixed(2) : l === "de" ? v.toFixed(2).replace(".", ",") + " €" : "€" + v.toFixed(2);
+MYL.price = (v, l) => l === "es" ? "$" + v : l === "de" ? v + " €" : "€" + v;
 MYL.fill = (s, p) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 /* convierte los datos de una reserva o un pedido en palabras del idioma actual */
 MYL.words = (p, l) => {
@@ -55,11 +55,11 @@ MYL.tx = {
     cat: { ent: "Para empezar", mar: "Del mar", len: "De la leña", pos: "Postres", beb: "Bebidas" },
     all: { glu: "gluten", lac: "leche", hue: "huevo", pes: "pescado", cru: "crustáceos", mol: "moluscos", fru: "frutos secos", mos: "mostaza", sul: "sulfitos" },
     dish: {
-      tostadas: ["Tostadas de tomate", "Pan de masa madre, tomate, aceitunas y perejil"], ensalada: ["Ensalada de la huerta", "Hojas verdes, queso fresco, aceitunas y cebolla morada"], pollo: ["Pollo a la leña", "En tiras, con alioli de la casa y pan"],
-      arroz: ["Arroz marinero", "Langostinos, mejillones, almejas y lima"], salmon: ["Salmón a la brasa", "Sobre verduras salteadas, con lima"], guiso: ["Guiso de camarones", "Caldo especiado, arroz blanco y cilantro"],
-      entrana: ["Entraña con papas", "Carne a la leña y papas rústicas con perejil"], costillas: ["Costillas glaseadas", "Seis horas de horno, tomate y papas"], pesto: ["Lacitos al pesto", "Albahaca, tomates cherry y rúcula"],
-      helado: ["Brownie con helado", "Vainilla y caramelo caliente"], fresas: ["Crema con fresas", "Yogur batido y fresas frescas"], chocolate: ["Torta de chocolate", "Húmeda, con chocolate amargo"],
-      coctel: ["Leña y naranja", "Cóctel ahumado con romero"], tinto: ["Copa de tinto", "Selección de la semana"], cafe: ["Café con leche", "Doble carga, leche cremosa"]
+      tartar: ["Tartar de salmón", "Con aguacate, huevas y albahaca"], gambas: ["Langostinos a la sartén", "Mantequilla, ajo y pimienta negra"], ensalada: ["Ensalada de nueces", "Queso fresco, aceitunas y cebolla morada"],
+      arroz: ["Arroz marinero", "Mejillones, langostinos y calamar, al estilo paella"], salmon: ["Salmón a la brasa", "Espárragos, granada y cebolla encurtida"], pulpo: ["Pulpo y langostinos", "A la leña, para compartir, con limón"],
+      lomo: ["Lomo a la leña", "Sellado a fuego vivo y cortado al momento"], entrecot: ["Entrecot con espárragos", "Tomillo fresco y zanahorias asadas"], costillas: ["Costillas glaseadas", "Seis horas de horno y salsa de la casa"],
+      tartaletas: ["Tartaletas de naranja", "Crema suave, moras y romero"], helado: ["Brownie con helado", "Vainilla y caramelo caliente"], chocolate: ["Torta de chocolate", "Húmeda, con chocolate amargo"],
+      coctel: ["Whisky ahumado", "Con hielo grande y piel de naranja"], mojito: ["Mojito", "Hierbabuena, lima y soda"], tinto: ["Copa de tinto", "Selección de la semana"]
     },
     msg: {
       resOut: "Hola, quisiera reservar una mesa:\n{pp}, {d} a las {h}\n{z}\nA nombre de {name}", resOk: "¡Mesa confirmada, {name}!\n{pp}, {d} a las {h}\n{z}, mesa {table}\n\nTe la recordamos antes de venir.", resNo: "Hola, {name}. Lo sentimos, a esa hora no podemos recibirte. ¿Pruebas con otro día?",
@@ -74,11 +74,11 @@ MYL.tx = {
     cat: { ent: "Vorspeisen", mar: "Aus dem Meer", len: "Vom Holzfeuer", pos: "Desserts", beb: "Getränke" },
     all: { glu: "Gluten", lac: "Milch", hue: "Ei", pes: "Fisch", cru: "Krebstiere", mol: "Weichtiere", fru: "Schalenfrüchte", mos: "Senf", sul: "Sulfite" },
     dish: {
-      tostadas: ["Geröstetes Tomatenbrot", "Sauerteigbrot, Tomaten, Oliven und Petersilie"], ensalada: ["Gartensalat", "Blattsalate, Frischkäse, Oliven und rote Zwiebeln"], pollo: ["Hähnchen vom Holzfeuer", "In Streifen, mit hausgemachter Aioli und Brot"],
-      arroz: ["Reis mit Meeresfrüchten", "Garnelen, Miesmuscheln, Venusmuscheln und Limette"], salmon: ["Gegrillter Lachs", "Auf gebratenem Gemüse, mit Limette"], guiso: ["Garneleneintopf", "Würzige Brühe, weißer Reis und Koriander"],
-      entrana: ["Skirt Steak mit Pommes", "Vom Holzfeuer, mit rustikalen Pommes und Petersilie"], costillas: ["Glasierte Rippchen", "Sechs Stunden im Ofen, mit Tomaten und Kartoffeln"], pesto: ["Farfalle mit Pesto", "Basilikum, Kirschtomaten und Rucola"],
-      helado: ["Brownie mit Eis", "Vanille und warmes Karamell"], fresas: ["Creme mit Erdbeeren", "Cremiger Joghurt und frische Erdbeeren"], chocolate: ["Schokoladenkuchen", "Saftig, mit dunkler Schokolade"],
-      coctel: ["Holzrauch und Orange", "Rauchiger Cocktail mit Rosmarin"], tinto: ["Glas Rotwein", "Auswahl der Woche"], cafe: ["Milchkaffee", "Doppelter Espresso, cremige Milch"]
+      tartar: ["Lachstatar", "Mit Avocado, Rogen und Basilikum"], gambas: ["Garnelen aus der Pfanne", "Butter, Knoblauch und schwarzer Pfeffer"], ensalada: ["Salat mit Walnüssen", "Frischkäse, Oliven und rote Zwiebeln"],
+      arroz: ["Reis mit Meeresfrüchten", "Miesmuscheln, Garnelen und Kalmar, nach Paella-Art"], salmon: ["Gegrillter Lachs", "Spargel, Granatapfel und eingelegte Zwiebeln"], pulpo: ["Oktopus und Garnelen", "Vom Holzfeuer, zum Teilen, mit Zitrone"],
+      lomo: ["Rinderfilet vom Holzfeuer", "Scharf angebraten und frisch aufgeschnitten"], entrecot: ["Entrecôte mit Spargel", "Frischer Thymian und geröstete Karotten"], costillas: ["Glasierte Rippchen", "Sechs Stunden im Ofen, mit Haussauce"],
+      tartaletas: ["Orangentörtchen", "Feine Creme, Brombeeren und Rosmarin"], helado: ["Brownie mit Eis", "Vanille und warmes Karamell"], chocolate: ["Schokoladenkuchen", "Saftig, mit dunkler Schokolade"],
+      coctel: ["Rauchiger Whisky", "Mit großem Eiswürfel und Orangenschale"], mojito: ["Mojito", "Minze, Limette und Soda"], tinto: ["Glas Rotwein", "Auswahl der Woche"]
     },
     msg: {
       resOut: "Hallo, ich möchte einen Tisch reservieren:\n{pp}, {d} um {h} Uhr\n{z}\nAuf den Namen {name}", resOk: "Tisch bestätigt, {name}!\n{pp}, {d} um {h} Uhr\n{z}, Tisch {table}\n\nWir erinnern dich vorher daran.", resNo: "Hallo {name}, um diese Zeit können wir dich leider nicht empfangen. Passt ein anderer Tag?",
@@ -93,11 +93,11 @@ MYL.tx = {
     cat: { ent: "To start", mar: "From the sea", len: "From the fire", pos: "Desserts", beb: "Drinks" },
     all: { glu: "gluten", lac: "milk", hue: "egg", pes: "fish", cru: "crustaceans", mol: "molluscs", fru: "nuts", mos: "mustard", sul: "sulphites" },
     dish: {
-      tostadas: ["Tomato toasts", "Sourdough, tomato, olives and parsley"], ensalada: ["Garden salad", "Green leaves, fresh cheese, olives and red onion"], pollo: ["Wood-fired chicken", "In strips, with house aioli and bread"],
-      arroz: ["Seafood rice", "Prawns, mussels, clams and lime"], salmon: ["Grilled salmon", "On sautéed vegetables, with lime"], guiso: ["Shrimp stew", "Spiced broth, white rice and coriander"],
-      entrana: ["Skirt steak and fries", "Wood-fired beef, rustic fries and parsley"], costillas: ["Glazed ribs", "Six hours in the oven, tomato and potatoes"], pesto: ["Farfalle with pesto", "Basil, cherry tomatoes and rocket"],
-      helado: ["Brownie with ice cream", "Vanilla and warm caramel"], fresas: ["Cream with strawberries", "Whipped yoghurt and fresh strawberries"], chocolate: ["Chocolate cake", "Moist, with dark chocolate"],
-      coctel: ["Smoke and orange", "Smoky cocktail with rosemary"], tinto: ["Glass of red", "Pick of the week"], cafe: ["Flat white", "Double shot, silky milk"]
+      tartar: ["Salmon tartare", "With avocado, roe and basil"], gambas: ["Pan-seared prawns", "Butter, garlic and black pepper"], ensalada: ["Walnut salad", "Fresh cheese, olives and red onion"],
+      arroz: ["Seafood rice", "Mussels, prawns and squid, paella style"], salmon: ["Grilled salmon", "Asparagus, pomegranate and pickled onion"], pulpo: ["Octopus and prawns", "Wood-fired, to share, with lemon"],
+      lomo: ["Wood-fired beef loin", "Seared over high heat and sliced to order"], entrecot: ["Ribeye with asparagus", "Fresh thyme and roasted carrots"], costillas: ["Glazed ribs", "Six hours in the oven, with house sauce"],
+      tartaletas: ["Orange tartlets", "Smooth cream, blackberries and rosemary"], helado: ["Brownie with ice cream", "Vanilla and warm caramel"], chocolate: ["Chocolate cake", "Moist, with dark chocolate"],
+      coctel: ["Smoky whisky", "With a large ice cube and orange peel"], mojito: ["Mojito", "Mint, lime and soda"], tinto: ["Glass of red", "Pick of the week"]
     },
     msg: {
       resOut: "Hi, I'd like to book a table:\n{pp}, {d} at {h}\n{z}\nUnder the name {name}", resOk: "Table confirmed, {name}!\n{pp}, {d} at {h}\n{z}, table {table}\n\nWe'll remind you before you come.", resNo: "Hi {name}, sorry, we can't host you at that time. Would another day work?",

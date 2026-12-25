@@ -6,9 +6,9 @@
 <title>Automatización para restaurantes | Demo de RJ Studio</title>
 <meta name="claude:search" content="Demo interactiva de RJ Studio para restaurantes y cafés: a un lado, la web del restaurante en un celular, con carta, reservas y pedidos; al otro, el panel del restaurante con avisos de WhatsApp simulados, plano de mesas, cocina y respuestas automáticas. En español, alemán e inglés, con datos ficticios.">
 <meta name="description" content="Demo interactiva para restaurantes y cafés: carta, reservas, pedidos, cocina y WhatsApp conectados, con datos ficticios.">
-<meta name="theme-color" content="#04292b">
+<meta name="theme-color" content="#120d0c">
 <link rel="icon" type="image/svg+xml" href="../img/rj-icon.svg?v=17">
-<link rel="preload" href="web/fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="web/fonts/bodoni-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -23,9 +23,9 @@
 <main>
   <section class="top">
     <div class="wrap">
-      <div><h1 data-i="h1">La mesa se reserva sola. Tú, a la cocina.</h1></div>
-      <div><p class="lead" data-i="lead"></p>
+      <div class="in"><h1 data-i="h1">La mesa se reserva sola. Tú, a la cocina.</h1><p class="lead" data-i="lead"></p>
       <div class="try" role="group" aria-label="Pruébalo" data-al="tryL"><button type="button" class="btn hot" data-go="book" data-i="t1">Reservar una mesa</button><button type="button" class="btn line" data-go="order" data-i="t2">Hacer un pedido</button><button type="button" class="btn line" data-go="off" data-i="t3">Agotar un plato</button></div></div>
+      <div class="pics"><img src="web/img/salmon.webp" width="900" height="1000" alt=""><img src="web/img/arroz.webp" width="900" height="1000" alt=""><img src="web/img/lomo.webp" width="900" height="1000" alt=""></div>
     </div>
   </section>
 
@@ -47,7 +47,7 @@
 
   <section class="inc"><div class="wrap"><h2 data-i="incT">Qué puede llevar tu restaurante</h2><ul id="inc"></ul></div></section>
 
-  <section class="see"><picture><source media="(max-width:700px)" srcset="web/img/terraza-m.webp" width="780" height="1088"><img src="web/img/mesa.webp" width="1200" height="800" alt="Plato servido en una mesa con copas" data-alt="altM" loading="lazy"></picture>
+  <section class="see"><img src="web/img/mesa.webp" width="1200" height="1400" alt="Plato servido en una mesa con copas" data-alt="altM" loading="lazy">
     <div><h2 data-i="webT">Entra como un cliente</h2><p data-i="webS"></p><a class="btn hot" href="web/index.html" data-i="webB">Abrir la web completa</a></div></section>
 
   <section class="how"><div class="wrap">
