@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marea y Leña | Demo de RJ Studio</title>
+<meta name="claude:search" content="Web de ejemplo de un restaurante ficticio: platos fotografiados en grande, carta con filtros, reserva de mesa, pedidos y mensajes de WhatsApp simulados. En español, alemán e inglés.">
+<meta name="description" content="Web de ejemplo de un restaurante ficticio, con carta, reservas y pedidos. Datos, precios y fotos de muestra.">
+<meta name="theme-color" content="#0c0908">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preload" href="fonts/bodoni-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add("preparing");setTimeout(() => document.documentElement.classList.remove("preparing"), 2500);</script>
+</head>
+<body>
+<a class="skip" href="#carta" data-i="skip">Ir a la carta</a>
+<aside class="note" aria-label="Demo"><div class="wrap"><span><span data-i="note">Demo de RJ Studio.</span> <a href="panel/index.html" data-i="noteA">Ver por dentro</a></span><div class="langs" role="group" aria-label="Idioma" data-al="langL"><button type="button" data-lang="es">ES</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div></div></aside>
+<header>
+  <div class="wrap bar">
+    <a class="wm" href="#inicio" aria-label="Marea y Leña">Marea <i>y</i> Leña</a>
+    <nav aria-label="Principal" data-al="navL"><a href="#carta" data-i="carta">Carta</a><a href="#lugar" data-i="lugar">El lugar</a><a href="#visita" data-i="visita">Visítanos</a></nav>
+    <button type="button" class="ico" data-open="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.500 5.300 15A8 8 0 1 1 9 18.600Z"/></svg><span data-i="msgs">Mensajes</span><i class="n" hidden></i></button>
+    <button type="button" class="ico" data-open="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.200 10.500H6.200ZM9 9V7a3 3 0 0 1 6 0v2"/></svg><span data-i="cart">Tu pedido</span><i class="n" hidden></i></button>
+    <button type="button" class="btn hot top" data-open="book"><span class="lg" data-i="book">Reservar mesa</span><span class="xs" data-i="bookS">Reservar</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <picture><source media="(max-width:700px)" srcset="img/portada-m.webp" width="1170" height="1401"><img src="img/portada.webp" width="2000" height="1250" alt="Uno de los platos de la casa" data-alt="altT" fetchpriority="high"></picture>
+    <div class="wrap">
+      <h1 id="h1">Del mar<br>y de la <i>leña</i></h1>
+      <p class="lead" data-i="lead">Pescado del día y carnes a fuego vivo, en una terraza junto al agua.</p>
+      <div class="acts"><button type="button" class="btn hot" data-open="book" id="heroBook" data-i="book">Reservar mesa</button><a class="btn ghost" href="#carta" data-i="ordNow">Hacer un pedido</a></div>
+      <p class="now"><i></i><span id="now"></span></p>
+    </div>
+  </section>
+
+  <section class="quick" aria-label="Reserva rápida" data-al="book"><div class="wrap" id="quick"></div></section>
+
+  <section class="menu" id="carta">
+    <div class="wrap">
+      <div class="mh"><h2 data-i="menuT">La carta</h2>
+        <div class="filt" role="group" aria-label="Filtros" data-al="filtL"><button type="button" class="chip" data-f="v" aria-pressed="false" data-i="veg">Vegetariano</button><button type="button" class="chip" data-f="g" aria-pressed="false" data-i="gf">Sin gluten</button></div></div>
+      <div class="cats" id="cats" role="group" aria-label="Secciones de la carta" data-al="catL"></div>
+      <div id="list"></div>
+      <p class="fine" data-i="fine">Platos, precios y alérgenos de muestra.</p>
+    </div>
+  </section>
+
+  <section class="fire">
+    <img src="img/fuego.webp" width="1800" height="1100" alt="Cocinero salteando con una llama alta" data-alt="altF" loading="lazy">
+    <div class="wrap"><h2 data-i="fireT">La cocina, a la vista</h2><p data-i="fireS">Todo pasa por el fuego delante de ti.</p></div>
+  </section>
+
+  <section class="place" id="lugar"><div class="wrap"><h2 data-i="placeT">Elige tu rincón</h2><ul id="zones"></ul></div></section>
+
+  <section class="visit" id="visita">
+    <img src="img/mesa.webp" width="1200" height="1400" alt="Plato servido en una mesa con copas" data-alt="altS" loading="lazy">
+    <div>
+      <h2 data-i="visitT">Te guardamos sitio</h2><p data-i="visitS">Reserva en un minuto y recibe la confirmación por WhatsApp.</p><button type="button" class="btn white" data-open="book" data-i="book">Reservar mesa</button>
+      <dl><div><dt data-i="hoursT">Horario</dt><dd data-i="hours">Todos los días</dd></div><div><dt data-i="addrT">Dirección</dt><dd data-i="addr">Paseo del Muelle 8, junto al agua</dd></div><div><dt data-i="telT">WhatsApp</dt><dd><button type="button" class="lnk" data-open="chat" data-i="tel">Abrir los mensajes</button></dd></div></dl>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span class="wm">Marea <i>y</i> Leña</span><span data-i="foot">Restaurante ficticio, demo de RJ Studio. No se guarda ni se envía nada. Fotos de Unsplash.</span><a href="panel/index.html" data-i="noteA">Ver por dentro</a></div></footer>
+
+<nav class="dock" aria-label="Accesos rápidos" data-al="dockL"><a href="#carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 12.500V21M17 21V3c-2.500 1.500-3.500 4.500-3.500 8.500H17"/></svg><span data-i="carta">Carta</span></a><button type="button" data-open="book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg><span data-i="bookS">Reservar</span></button><button type="button" data-open="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.200 10.500H6.200ZM9 9V7a3 3 0 0 1 6 0v2"/></svg><span data-i="cartS">Pedido</span><i class="n" hidden></i></button><button type="button" data-open="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.500 5.300 15A8 8 0 1 1 9 18.600Z"/></svg><span data-i="msgs">Mensajes</span><i class="n" hidden></i></button></nav>
+
+<dialog id="book" aria-labelledby="bookT"><form id="bookF" novalidate>
+  <div class="dh"><h2 id="bookT" tabindex="-1" autofocus data-i="bookT">Reserva tu mesa</h2><button type="button" class="x" data-close aria-label="Cerrar" data-al="close">×</button></div>
+  <div class="db" id="bookB"></div>
+  <div class="df"><p class="pick" id="pick" aria-live="polite"></p><button type="submit" class="btn hot" id="bookGo">Confirmar reserva</button></div>
+</form></dialog>
+<dialog id="cart" aria-labelledby="cartT"><form id="cartF" novalidate>
+  <div class="dh"><h2 id="cartT" tabindex="-1" autofocus data-i="cart">Tu pedido</h2><button type="button" class="x" data-close aria-label="Cerrar" data-al="close">×</button></div>
+  <div class="db" id="cartB"></div>
+  <div class="df" id="cartD"><button type="submit" class="btn hot" id="cartGo">Enviar pedido</button></div>
+</form></dialog>
+<dialog id="chat" aria-labelledby="chatT">
+  <div class="dh"><button type="button" class="x" data-close aria-label="Cerrar" data-al="close">‹</button><img src="logo.svg" width="42" height="42" alt=""><div><h2 id="chatT" tabindex="-1" autofocus>Marea y Leña</h2><small data-i="sim">WhatsApp simulado</small></div></div>
+  <div class="db talk" id="talk" aria-live="polite" tabindex="0"></div>
+</dialog>
+<button type="button" class="push" id="push" hidden><img src="logo.svg" width="42" height="42" alt=""><span><b>Marea y Leña</b><span id="pushT"></span></span></button>
+<script src="datos.js"></script>
+<script src="web.js"></script>
+</body>
+</html>
