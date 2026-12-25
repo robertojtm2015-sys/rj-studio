@@ -32,7 +32,7 @@ h1 mark{display:table;background:var(--hf);color:var(--ht);padding:.02em .12em .
 .ciudad{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
 path.a{fill:var(--a)}path.b,circle.b{fill:var(--b)}path.c,circle.c{fill:var(--c)}path.v,circle.v{fill:var(--sol)}path.n{fill:var(--b);opacity:.35}
 .sol{position:absolute;left:50%;bottom:36px;width:min(84vw,360px);aspect-ratio:1;border-radius:50%;background:var(--sol);transform:translateX(-50%)}
-#avatar{position:absolute;left:50%;top:0;height:158%;width:auto;aspect-ratio:1000/1240;max-width:none;transform:translateX(-50%)}
+#avatar{position:absolute;left:50%;top:-9%;height:166%;width:auto;aspect-ratio:800/1300;max-width:none;transform:translateX(-50%)}
 #pausa{position:absolute;z-index:5;right:14px;bottom:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--hf);color:var(--ht);cursor:pointer;display:grid;place-items:center}
 #pausa svg{width:22px;fill:currentColor}
 
@@ -61,7 +61,7 @@ footer a{display:inline-block;padding:3px 0;font-weight:600}
 h1{font-size:clamp(4.4rem,min(8.4vw,17vh),8.6rem)}
 .escena{position:absolute;inset:0;margin:0}
 .sol{left:72%;width:min(40vw,66vh);bottom:9%}
-#avatar{left:72%;top:11%;height:132%}
+#avatar{left:72%;top:3%;height:152%}
 #pausa{right:24px;bottom:22px}}
 
 .entra .txt>*{animation:sube .8s var(--e) backwards}.entra .txt>:nth-child(2){animation-delay:.08s}.entra .txt>:nth-child(3){animation-delay:.14s}
