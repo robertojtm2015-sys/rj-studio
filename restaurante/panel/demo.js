@@ -3,8 +3,8 @@
 const $ = id => document.getElementById(id), { esc, fill } = MYL;
 const TX = {
   es: {
-    skip: "Ir a la demo", langL: "Idioma", cta: "Pedir presupuesto", call: "Solicitar una llamada", h1: "Del *antojo*|a la mesa",
-    lead: "Tus clientes reservan y piden desde el celular. A ti te llega por WhatsApp y lo aceptas con un toque. Pruébalo tú.", tryL: "Pruébalo", t1: "Probar una reserva", t2: "Probar un pedido",
+    skip: "Ir a la demo", langL: "Idioma", home: "Volver al restaurante", call: "Solicitar una llamada", h1: "Así lo recibe el restaurante",
+    lead: "Reserva o pide en el celular y mira cómo llega al otro lado. Se acepta con un toque y el cliente recibe la respuesta por WhatsApp.", tryL: "Pruébalo", t1: "Reservar mesa", t2: "Hacer un pedido",
     simL: "Demo interactiva", swL: "Lado de la demo", sideC: "Cliente", sideR: "Restaurante", cliT: "El celular del cliente", cliF: "Web del restaurante en el celular del cliente", resT: "El restaurante por dentro", tabL: "Panel del restaurante", note: "Restaurante, clientes, precios y ventas ficticios. No se envía ningún mensaje real.",
     k: ["reservas hoy", "personas hoy", "pedidos abiertos", "ventas de hoy"], tabs: { wa: "Avisos", bk: "Mesas", ck: "Cocina", mn: "Carta", au: "Automático" },
     waH: "Así llegan al WhatsApp del restaurante. Con «Aceptar», el cliente recibe la respuesta al momento.", newR: "Reserva nueva", newO: "Pedido nuevo", ok: "Aceptar", alt: "Proponer otra hora", no: "Rechazar", mins: "Aceptar, {m} min", full: "No queda mesa a esa hora",
@@ -22,8 +22,8 @@ const TX = {
     endT: "¿Lo preparamos para tu restaurante?", endS: "Cuéntame qué tipo de local tienes y cómo manejas hoy las reservas y los pedidos. Te respondo con una propuesta a tu medida.", foot: "Demo creada por RJ Studio, una marca de CAEX Groups. Fotos de muestra de Unsplash.", back: "Volver al portafolio"
   },
   de: {
-    skip: "Zur Demo", langL: "Sprache", cta: "Angebot anfragen", call: "Gespräch anfragen", h1: "Vom *Appetit*|an den Tisch",
-    lead: "Deine Gäste reservieren und bestellen am Handy. Du bekommst es per WhatsApp und nimmst es mit einem Tippen an. Probier es aus.", tryL: "Ausprobieren", t1: "Reservierung testen", t2: "Bestellung testen",
+    skip: "Zur Demo", langL: "Sprache", home: "Zurück zum Restaurant", call: "Gespräch anfragen", h1: "So kommt es im Restaurant an",
+    lead: "Reserviere oder bestelle am Handy und sieh, wie es auf der anderen Seite ankommt. Ein Tippen zum Annehmen, und der Gast bekommt die Antwort per WhatsApp.", tryL: "Ausprobieren", t1: "Tisch reservieren", t2: "Bestellen",
     simL: "Interaktive Demo", swL: "Seite der Demo", sideC: "Gast", sideR: "Restaurant", cliT: "Das Handy des Gastes", cliF: "Restaurant-Website auf dem Handy des Gastes", resT: "Das Restaurant von innen", tabL: "Restaurant-Bereich", note: "Restaurant, Gäste, Preise und Umsätze sind fiktiv. Es werden keine echten Nachrichten gesendet.",
     k: ["Tische heute", "Gäste heute", "offene Bestellungen", "Umsatz heute"], tabs: { wa: "Eingang", bk: "Tische", ck: "Küche", mn: "Karte", au: "Automatik" },
     waH: "So kommt es im WhatsApp des Restaurants an. Mit „Annehmen“ bekommt der Gast sofort eine Antwort.", newR: "Neue Reservierung", newO: "Neue Bestellung", ok: "Annehmen", alt: "Andere Uhrzeit", no: "Ablehnen", mins: "Annehmen, {m} Min.", full: "Um diese Zeit ist kein Tisch frei",
@@ -41,8 +41,8 @@ const TX = {
     endT: "Bauen wir es für dein Restaurant?", endS: "Erzähl mir, was für ein Lokal du hast und wie Reservierungen und Bestellungen heute laufen. Du bekommst einen passenden Vorschlag.", foot: "Demo von RJ Studio, einer Marke von CAEX Groups. Beispielfotos von Unsplash.", back: "Zurück zum Portfolio"
   },
   en: {
-    skip: "Go to the demo", langL: "Language", cta: "Request a quote", call: "Request a call", h1: "From *craving*|to table",
-    lead: "Your guests book and order from their phone. It reaches you on WhatsApp and you accept with one tap. Try it yourself.", tryL: "Try it", t1: "Try a booking", t2: "Try an order",
+    skip: "Go to the demo", langL: "Language", home: "Back to the restaurant", call: "Request a call", h1: "How it reaches the restaurant",
+    lead: "Book or order on the phone and watch it arrive on the other side. One tap to accept, and the guest gets the reply on WhatsApp.", tryL: "Try it", t1: "Book a table", t2: "Place an order",
     simL: "Interactive demo", swL: "Side of the demo", sideC: "Guest", sideR: "Restaurant", cliT: "The guest's phone", cliF: "Restaurant website on the guest's phone", resT: "Inside the restaurant", tabL: "Restaurant panel", note: "Fictitious restaurant, guests, prices and sales. No real messages are sent.",
     k: ["bookings today", "guests today", "open orders", "sales today"], tabs: { wa: "Inbox", bk: "Tables", ck: "Kitchen", mn: "Menu", au: "Automatic" },
     waH: "This is how it reaches the restaurant's WhatsApp. Tap “Accept” and the guest gets an answer right away.", newR: "New booking", newO: "New order", ok: "Accept", alt: "Suggest another time", no: "Decline", mins: "Accept, {m} min", full: "No table left at that time",
@@ -83,7 +83,6 @@ function drawLog() {
 function drawText() {
   document.documentElement.lang = L;
   document.querySelectorAll("[data-i]").forEach(e => { e.textContent = t(e.dataset.i); });
-  $("h1").innerHTML = t("h1").replace(/\*(.+?)\*/, "<i>$1</i>").replace("|", "<br>");
   document.querySelectorAll("[data-al]").forEach(e => e.setAttribute("aria-label", t(e.dataset.al)));
   document.querySelectorAll("[data-alt]").forEach(e => { e.alt = t(e.dataset.alt); });
   fr.title = t("cliF");
@@ -112,7 +111,7 @@ const VIEW = {
       (now.length ? `<button type="button" class="op ok wide" data-rem>${t("rem")}</button><p class="hint">${t("remH")}</p>` + now.map(b => `<div class="li"><b>${b.h}</b><span>${esc(b.name)}<small>${b.n} ${M().ppl[b.n > 1 ? 1 : 0]} · ${fill(t("tableW"), { t: b.table })}</small></span>${st(b)}</div>`).join("") : `<p class="hint">${t("noB")}</p>`);
   },
   ck: () => `<div class="kan">${["new", "cook", "ready"].map((s, i) => { const l = orders.filter(o => o.st === s); return `<section><h3>${t("kc")[i]} (${l.length})</h3>${l.map(o => `<article class="card${s === "new" ? " new" : ""}"><div class="h"><b>${esc(o.name)}</b></div><p>${text(o)}</p><div class="ops">${s === "new" ? op("ok", o.id, fill(t("mins"), { m: 25 }), "ok") : s === "cook" ? op("ready", o.id, t("toReady"), "ok") : op("done", o.id, t("toDone"), "ok")}</div></article>`).join("") || `<p class="no">${t("noK")}</p>`}</section>`; }).join("")}</div>`,
-  mn: () => `<p class="hint">${t("mnH")}</p>` + MYL.menu.map(([id, , p]) => `<button type="button" class="tog" role="switch" aria-checked="${!off.has(id)}" data-off="${id}"><img src="web/img/${id}.webp" width="900" height="1000" alt="" loading="lazy"><span><b>${M().dish[id][0]}</b><small>${price(p)} · ${t(off.has(id) ? "offW" : "onW")}</small></span><i></i></button>`).join(""),
+  mn: () => `<p class="hint">${t("mnH")}</p>` + MYL.menu.map(([id, , p]) => `<button type="button" class="tog" role="switch" aria-checked="${!off.has(id)}" data-off="${id}"><img src="../img/${id}.webp" width="900" height="1000" alt="" loading="lazy"><span><b>${M().dish[id][0]}</b><small>${price(p)} · ${t(off.has(id) ? "offW" : "onW")}</small></span><i></i></button>`).join(""),
   au: () => t("au").map(([a, b], i) => `<button type="button" class="tog a" role="switch" aria-checked="${auto[i]}" data-auto="${i}"><span><b>${a}</b><small>${b}</small></span><i></i></button>`).join("")
 };
 function draw() {
