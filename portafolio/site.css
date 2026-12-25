@@ -324,3 +324,8 @@ p{margin:0}
   .fl::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
   .fl li,.steps li{scroll-snap-align:start}
 }
+
+/* proyecto insignia: la web de computadora entera, con el mapa a la vista */
+.case.flag .devs{aspect-ratio:16/13}
+.case.flag .devs .browser{width:92%}
+.case.flag .devs .phone{width:17%;border-width:clamp(3px,.5vw,5px);border-radius:clamp(10px,1.8vw,20px)}
