@@ -10,30 +10,119 @@
 <meta name="theme-color" content="#0c0908">
 <link rel="icon" type="image/svg+xml" href="{{LOGO}}">{{PRECARGA}}
 <style>
-/* el mismo diseño de la web del restaurante: ../estilo.css, incluido aquí por armar.py */
-{{ESTILO}}
-/* solo lo propio de esta carta */
+{{LETRAS}}
+:root{color-scheme:dark;--night:#0c0908;--ink:#f5ece1;--mut:#b9aaa0;--wine:#9b1b30;--wine2:#b3243c;--line:#f5ece12e;--ease:cubic-bezier(.16,1,.3,1);--lado:clamp(20px,5vw,84px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}
+h1,h2,h3,.wm,.bo{font-family:Bodoni,"Bodoni MT",Didot,Georgia,serif;font-weight:500;font-kerning:normal}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;z-index:30;background:var(--ink);color:var(--night);padding:12px}.skip:focus{left:8px;top:8px}
 /* el idioma lo pone el código en data-l; sin JavaScript lo cambia el propio CSS */
 [data-l=es] .e,[data-l=en] .s{display:none}
 html:not([data-l]):has(#es:checked) .e{display:none}
 html:not([data-l]):has(#en:checked) .s{display:none}
-.langs label:has(:focus-visible){outline:2px solid #fff;outline-offset:-4px}
-.langs label{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;font-size:14px;color:#b9acaa;cursor:pointer}
-.langs label:has(:checked){color:#fff;text-decoration:underline;text-underline-offset:6px}
-button.ghost:not(:hover){background:none}
-.btn .n{margin-left:9px;background:#fff;color:#7d1526}
-.cats a{display:flex;align-items:center;text-decoration:none}.cats a[aria-current=true]{color:var(--ink);font-weight:600;border-color:var(--rose)}
-#list section{scroll-margin-top:110px}#list section h3:first-child{margin-top:0;padding-top:clamp(56px,7vw,104px)}#list section:first-child h3:first-child{padding-top:clamp(36px,5vw,64px)}
-.fire{margin:0}.row small{font-size:15px;color:var(--mut);display:block;font-family:Figtree,sans-serif}.aviso{margin:2px 0 10px;color:var(--mut)}
-.df{display:flex;gap:10px}.df .btn{flex:1;padding-inline:12px}
+
+/* arriba: nombre, partes de la carta, idioma y lista */
+.cab{position:sticky;top:0;z-index:10;height:76px;margin-bottom:-76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-inline:var(--lado);background:var(--night)}
+.js .cab{background:none;transition:background .6s var(--ease)}.js .cab.sol{background:var(--night)}
+.wm{font-size:27px;line-height:1;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.wm i{text-transform:none;letter-spacing:0;font-size:1.06em}
+.cats{display:flex;gap:30px;transition:opacity .5s}.cats a{flex:none;display:flex;align-items:center;min-height:44px;font-size:16px;color:#d9cdc2;white-space:nowrap;background:linear-gradient(var(--ink),var(--ink)) 0 calc(50% + 13px)/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+.cats a:hover,.cats a[aria-current=true]{color:#fff;background-size:100% 1px}
+.der{display:flex;justify-content:flex-end;align-items:center;gap:26px}
+.langs{display:flex}.langs label{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;font-size:15px;color:#cbbfb5;cursor:pointer}
+.langs label:has(:checked){color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}.langs label:has(:focus-visible){outline:2px solid #fff;outline-offset:-4px}
+.mia{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;font-size:16px}
+.n{font:600 13px/22px Figtree,sans-serif;min-width:22px;padding:0 6px;text-align:center;border-radius:99px;background:var(--wine);color:#fff}
+
+/* portada */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;isolation:isolate}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 60% at 50% 50%,#0c0908a6,#0c090826),linear-gradient(#0c0908b3,#0c090800 24%,#0c090800 62%,var(--night))}
+.fra{padding:40px 20px}
+h1{font-size:clamp(66px,min(13.4vw,25svh),236px);letter-spacing:-.05em;line-height:.84}h1 i{letter-spacing:-.04em;padding-right:.03em}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:58px;margin-top:clamp(36px,5.4svh,60px);padding:0 44px;background:var(--wine);color:#fff;font-weight:600;transition:background .4s,letter-spacing .6s var(--ease)}.cta:hover{background:var(--wine2);letter-spacing:.02em}
+.est{position:absolute;inset:auto var(--lado) 26px;display:flex;justify-content:space-between;gap:10px 24px;font-size:15px;color:#e5dad0;text-align:left}.est p:last-child{display:flex;align-items:center;gap:10px}.est p:last-child::before{content:"";flex:none;width:7px;height:7px;border-radius:9px;background:#5fd08a}
+
+/* respiro antes de la carta */
+.intro{padding:clamp(96px,13vw,210px) var(--lado) clamp(90px,11vw,170px);text-align:center}
+.intro .bo{font-size:clamp(32px,4.1vw,64px);line-height:1.12;letter-spacing:-.022em;max-width:17em;margin:auto;text-wrap:balance}
+.filt{display:flex;justify-content:center;gap:34px;margin-top:38px}
+.filt button{min-height:46px;color:var(--mut);border-bottom:1px solid #f5ece159;transition:color .3s,border-color .3s}.filt button:hover{color:#fff}.filt [aria-pressed=true]{color:#fff;border-color:#fff;font-weight:600}
+
+/* cada parte abre con una escena del lugar */
+.parte{scroll-margin-top:0;padding-bottom:clamp(96px,11vw,190px)}
+.esc{position:relative;height:clamp(440px,82svh,860px);overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;isolation:isolate}
+.esc img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;z-index:-2}
+.esc::after{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(var(--night),#0c090800 26%,#0c090800 66%,var(--night)),radial-gradient(ellipse 66% 60% at 50% 52%,#0c0908bd,#0c090840)}
+h2{font-size:clamp(72px,14.4vw,248px);letter-spacing:-.05em;line-height:.9;white-space:nowrap}h2 i{letter-spacing:-.04em;padding-right:.04em}
+.esc p{font-size:clamp(17px,1.5vw,21px);margin-top:clamp(20px,2.6vw,42px);text-shadow:0 0 18px #0c0908}
+.pl{display:grid;grid-template-columns:5fr 3.4fr 3.4fr;gap:clamp(28px,4.4vw,80px);max-width:1560px;margin:clamp(-120px,-5vw,-40px) auto 0;padding-inline:var(--lado);position:relative;align-items:start}
+.pl li:nth-child(2){margin-top:clamp(120px,15vw,250px)}.pl li:nth-child(3){margin-top:clamp(70px,8vw,130px)}
+.alt .pl{grid-template-columns:3.4fr 3.4fr 5fr}.alt .pl li:first-child{order:3}.alt .pl li:nth-child(2){margin-top:clamp(70px,8vw,130px)}
+.ph{overflow:hidden;background:#15100e;aspect-ratio:3/4}.pl li:first-child .ph{aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}li:hover .ph img{transform:scale(1.045)}
+.t{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-top:22px}
+h3{font-size:clamp(28px,2.35vw,38px);line-height:1.04;letter-spacing:-.018em;text-wrap:balance}.t .pr{flex:none;font-size:clamp(25px,2vw,32px);line-height:1}
+.pl li:first-child h3{font-size:clamp(38px,3.7vw,60px)}.pl li:first-child .pr{font-size:clamp(32px,2.8vw,46px)}
+.de{color:#d9cdc2;margin-top:10px;max-width:27em}.al{font-size:14px;color:var(--mut);margin-top:6px}
+.add{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:10px;font-weight:600}
+.add::before{content:"";width:34px;height:34px;border:1px solid #f5ece18c;border-radius:99px;background:linear-gradient(var(--ink),var(--ink)) 50%/12px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/1px 12px no-repeat;transition:background-color .4s,border-color .4s,transform .7s var(--ease)}
+.add:hover::before{background-color:var(--wine);border-color:var(--wine);transform:rotate(90deg)}.add.has::before{background-color:var(--wine);border-color:var(--wine)}
+
+.fin{padding:clamp(60px,8vw,130px) var(--lado) 40px;border-top:1px solid var(--line);text-align:center}
+.fin .wm{font-size:clamp(38px,10.4vw,176px);letter-spacing:.02em;line-height:1.1}
+.fin div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:clamp(40px,6vw,90px);color:var(--mut);font-size:15px;text-align:left}
+.barra{position:fixed;z-index:9;inset:auto 0 0;min-height:62px;padding-bottom:env(safe-area-inset-bottom);display:none;align-items:center;justify-content:center;gap:12px;background:var(--wine);color:#fff;font-weight:600;font-size:18px}.barra .n{background:#fff;color:#7d1526}
+
+/* la lista para el mesero: una tarjeta de papel */
+dialog{border:0;padding:0;width:min(600px,calc(100vw - 32px));max-height:min(860px,calc(100dvh - 32px));background:var(--ink);color:#1d1210;color-scheme:light;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0c0908d9}dialog :focus-visible{outline-color:#1d1210}
+.dh{position:relative;text-align:center;padding:38px 60px 0}.dh h2{font-size:50px;letter-spacing:-.03em;line-height:1.1}.aviso{margin-top:8px;color:#5d4a43;text-wrap:balance}
+.x{position:absolute;right:10px;top:10px;width:48px;height:48px;font-size:30px;line-height:1}
+.db{flex:1;overflow-y:auto;padding:20px 34px 10px}
+.row{display:grid;grid-template-columns:1fr auto 64px;gap:4px 16px;align-items:center;padding:16px 0;border-top:1px solid #1d121029}
+.row>b{font:500 27px/1.08 Bodoni,serif}.row small{display:block;font:400 15px/1.4 Figtree,sans-serif;color:#5d4a43;margin-top:3px}.row>span{font:500 23px/1 Bodoni,serif;text-align:right}
+.qty{display:flex;align-items:center}.qty b{min-width:26px;text-align:center;font-weight:600;font-size:19px}.qty button{width:44px;height:44px;font-size:23px;line-height:1}.qty button:hover{color:var(--wine)}
+.sum{display:flex;justify-content:space-between;border-top:1px solid #1d1210;padding:18px 0;font:500 36px/1.1 Bodoni,serif}
+.df{display:flex;gap:28px;align-items:center;justify-content:flex-end;padding:14px 34px max(26px,env(safe-area-inset-bottom))}.df button{min-height:54px;font-weight:600}
+#vac{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}#cer{background:var(--wine);color:#fff;padding:0 34px}#cer:hover{background:var(--wine2)}
 .papel{display:none}
-@media(max-width:700px){body{padding-bottom:0}.hero .wrap{min-height:calc(100svh - 108px)}.bar .btn.top{display:inline-flex}}
+
+@media(max-width:1180px){
+.cab{grid-template-columns:1fr auto}.cats{position:fixed;top:76px;left:0;right:0;gap:26px;overflow-x:auto;scrollbar-width:none;padding:0 var(--lado) 8px;background:var(--night);border-bottom:1px solid var(--line)}
+.js .cab:not(.sol) .cats{opacity:0;visibility:hidden}
+}
+@media(max-width:760px){
+body{font-size:16px}.cab{height:64px;margin-bottom:-64px}.cats{top:64px}.wm{font-size:22px}.der .mia{display:none}.barra{display:flex}.fin{padding-bottom:100px}.der{margin-right:-10px}
+.hero{place-items:end center}.fra{padding:0 0 104px;width:100%}.hero img{object-position:50% 50%}
+.hero::after{background:linear-gradient(#0c0908cc,#0c090800 20%,#0c090800 38%,#0c0908d9 66%,var(--night) 92%)}
+h1{font-size:clamp(52px,17.6vw,112px);white-space:nowrap}h1:lang(en){font-size:clamp(46px,15.2vw,100px)}.cta{margin-top:30px;width:min(calc(100% - 40px),300px)}
+.est{flex-direction:column-reverse;align-items:center;inset-inline:16px;bottom:20px;gap:3px;text-align:center;font-size:14px}
+.esc{height:min(72svh,600px)}h2{font-size:clamp(64px,20.5vw,104px)}h2 .lar{font-size:.74em}
+.pl,.alt .pl{display:block;padding:0;margin-top:-30px}.pl li,.alt .pl li{margin-top:0!important;padding-inline:var(--lado)}.pl li+li{padding-top:64px}
+.pl li:first-child .ph{margin-inline:calc(var(--lado)*-1)}.pl li:nth-child(2){padding-left:22vw}.pl li:nth-child(3){padding-right:22vw}.pl li:nth-child(2) .ph{margin-right:calc(var(--lado)*-1)}.pl li:nth-child(3) .ph{margin-left:calc(var(--lado)*-1)}
+.filt{gap:28px}
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0}.dh{padding:34px 48px 0}.db{padding-inline:22px}.row{grid-template-columns:1fr auto}.row>b{grid-column:1}.row>span{grid-column:2;grid-row:1}.qty{grid-column:1/-1;margin-left:-14px}.df{padding-inline:22px;justify-content:space-between}#cer{flex:1;padding:0 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero img{animation:foto 2.8s var(--ease) both}.hero h1{animation:sube 1.5s .15s var(--ease) both}.hero .cta,.est{animation:sale 1.4s .55s var(--ease) both}
+@keyframes foto{from{transform:scale(1.14);opacity:.2}}@keyframes sube{from{transform:translateY(.32em);opacity:0}}@keyframes sale{from{opacity:0}}
+@supports(animation-timeline:view()){
+.esc img{animation:lento linear both;animation-timeline:view()}@keyframes lento{from{translate:0 -6%}to{translate:0 6%}}
+.ph{animation:abre linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes abre{from{clip-path:inset(22% 9% 0)}to{clip-path:inset(0)}}
+.ph img{animation:cerca linear both;animation-timeline:view();animation-range:entry 0% cover 60%}@keyframes cerca{from{scale:1.22}to{scale:1}}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
 @page{size:A4;margin:11mm 14mm}
 @media print{
 :root{color-scheme:light}
 html{scroll-padding:0;background:#fff}body{padding:0;background:#fff;color:#1d1210;font-size:8.8pt;line-height:1.36}
-.skip,.note,body>header,main,.fin{display:none!important}
+.skip,.cab,main,.fin,.barra{display:none!important}
 .papel p{margin:0}.papel{display:flex;flex-direction:column;height:274mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .papel .cabp{text-align:center;border-bottom:.6pt solid #9b1b30;padding-bottom:5mm;margin-bottom:6mm}
 .papel .wm{font-size:32pt;line-height:1.25}.papel .cabp p:last-child{font:italic 500 13pt/1.3 Bodoni,serif;color:#9b1b30;margin-top:2mm}
@@ -47,33 +136,29 @@ html{scroll-padding:0;background:#fff}body{padding:0;background:#fff;color:#1d12
 .papel .pie{margin:5mm 0 0;padding:3.5mm 0 0;border-top:.6pt solid #9b1b30;color:#3d2e29;font-size:8pt}.papel .pie p{max-width:none}.papel .pie p+p{margin-top:.5mm}
 }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#carta"><span class="s" lang="es">Ir a la carta</span><span class="e" lang="en">Skip to the menu</span></a>
-<aside class="note" aria-label="Demo"><div class="wrap"><span><span class="s" lang="es">Demo de RJ Studio.</span><span class="e" lang="en">Demo by RJ Studio.</span></span><div class="langs" role="radiogroup" aria-label="Idioma / Language"><label lang="es"><input class="vh" type="radio" name="idioma" id="es" checked>ES<span class="vh"> Español</span></label><label lang="en"><input class="vh" type="radio" name="idioma" id="en">EN<span class="vh"> English</span></label></div></div></aside>
-<header><div class="wrap bar"><a class="wm" href="#inicio" aria-label="Marea y Leña">Marea <i>y</i> Leña</a><button type="button" class="btn hot top" data-ver hidden><span class="s" lang="es">Mi lista</span><span class="e" lang="en">My list</span><span class="n" hidden></span></button></div></header>
+<header class="cab" id="cab"><a class="wm" href="#inicio">Marea <i>y</i> Leña</a>
+<nav class="cats" id="cats" aria-label="Carta / Menu">{{NAV}}</nav>
+<div class="der"><div class="langs" role="radiogroup" aria-label="Idioma / Language"><label lang="es"><input class="vh" type="radio" name="idioma" id="es" checked>ES<span class="vh"> Español</span></label><label lang="en"><input class="vh" type="radio" name="idioma" id="en">EN<span class="vh"> English</span></label></div>
+<button type="button" class="mia" data-ver hidden><span class="s" lang="es">Mi lista</span><span class="e" lang="en">My list</span><span class="n" hidden></span></button></div></header>
 <main>
 <section class="hero" id="inicio" aria-labelledby="h1">
-<picture><source media="(max-width:700px)" srcset="{{PORTADA_M}}" width="780" height="934"><img src="{{PORTADA}}" width="1280" height="800" alt="" fetchpriority="high"></picture>
-<div class="wrap">
-<h1 id="h1"><span class="s" lang="es">Del mar<br>y de la <i>leña</i></span><span class="e" lang="en">From the sea<br>and the <i>fire</i></span></h1>
-<p class="lead"><span class="s" lang="es">Pescado del día y carnes a fuego vivo, en una terraza junto al agua.</span><span class="e" lang="en">Catch of the day and meat over open fire, on a terrace by the water.</span></p>
-<div class="acts"><a class="btn hot" href="#carta"><span class="s" lang="es">Ver la carta</span><span class="e" lang="en">See the menu</span></a><button type="button" class="btn ghost" data-ver hidden><span class="s" lang="es">Mi lista</span><span class="e" lang="en">My list</span></button></div>
-<p class="now" role="status"><i></i><span id="est"><span class="s" lang="es">Precios del {{FECHA_ES}}</span><span class="e" lang="en">Prices as of {{FECHA_EN}}</span></span></p>
-</div>
+<picture><source media="(max-width:760px)" srcset="{{PORTADA_M}}" width="780" height="1200"><img src="{{PORTADA}}" width="1400" height="875" alt="" fetchpriority="high"></picture>
+<div class="fra"><h1 id="h1"><span class="s" lang="es">Del mar<br>y de la <i>leña</i></span><span class="e" lang="en">From the sea<br>and the <i>fire</i></span></h1><a class="cta" href="#carta"><span class="s" lang="es">Ver la carta</span><span class="e" lang="en">See the menu</span></a></div>
+<div class="est"><p><span class="s" lang="es">Demo de RJ Studio</span><span class="e" lang="en">Demo by RJ Studio</span></p><p role="status"><span id="est"><span class="s" lang="es">Precios del {{FECHA_ES}}</span><span class="e" lang="en">Prices as of {{FECHA_EN}}</span></span></p></div>
 </section>
-<section class="menu" id="carta" aria-labelledby="ct"><div class="wrap">
-<div class="mh"><h2 id="ct"><span class="s" lang="es">La carta</span><span class="e" lang="en">The menu</span></h2><div class="filt" id="filt" hidden><button type="button" class="chip" data-f="v" aria-pressed="false"><span class="s" lang="es">Vegetariano</span><span class="e" lang="en">Vegetarian</span></button><button type="button" class="chip" data-f="g" aria-pressed="false"><span class="s" lang="es">Sin gluten</span><span class="e" lang="en">Gluten free</span></button></div></div>
-<nav class="cats" id="cats" aria-label="Carta">{{NAV}}</nav>
+<section class="intro" id="carta" aria-label="Carta / Menu"><p class="bo"><span class="s" lang="es">Pescado del día y carnes a fuego vivo, en una terraza <i>junto al agua</i>.</span><span class="e" lang="en">Catch of the day and meat over open fire, on a terrace <i>by the water</i>.</span></p>
+<div class="filt" id="filt" hidden><button type="button" data-f="v" aria-pressed="false"><span class="s" lang="es">Vegetariano</span><span class="e" lang="en">Vegetarian</span></button><button type="button" data-f="g" aria-pressed="false"><span class="s" lang="es">Sin gluten</span><span class="e" lang="en">Gluten free</span></button></div></section>
 <div id="list">
 {{PARTES}}
 </div>
-<p class="fine"><span class="s" lang="es">Precios en dólares, del {{FECHA_ES}}. Platos, precios y alérgenos de muestra.</span><span class="e" lang="en">Prices in US dollars, as of {{FECHA_EN}}. Dishes, prices and allergens are samples.</span></p>
-</div></section>
-<section class="fire" aria-labelledby="ft"><img src="{{FUEGO}}" width="1100" height="672" alt="" loading="lazy"><div class="wrap"><h2 id="ft"><span class="s" lang="es">La cocina, a la vista</span><span class="e" lang="en">The kitchen in full view</span></h2><p><span class="s" lang="es">Todo pasa por el fuego delante de ti.</span><span class="e" lang="en">Everything meets the fire right in front of you.</span></p></div></section>
 </main>
-<footer class="fin"><div class="wrap"><span class="wm">Marea <i>y</i> Leña</span><span><span class="s" lang="es">Restaurante ficticio, demo de RJ Studio. No se guarda ni se envía nada fuera de este aparato. Fotos de Unsplash.</span><span class="e" lang="en">Fictional restaurant, a demo by RJ Studio. Nothing leaves this device. Photos from Unsplash.</span></span></div></footer>
-<dialog id="lista" aria-labelledby="lt"><div class="dh"><h2 id="lt" lang="es">Para la mesa</h2><button type="button" class="x" id="x" aria-label="Cerrar">×</button></div><div class="db" id="db"><p class="aviso" id="lp"></p><div id="ll"></div><p class="sum" id="su"><span lang="es">Total</span><span id="lx"></span></p></div><div class="df"><button type="button" id="vac" class="btn ghost">Vaciar</button><button type="button" id="cer" class="btn hot">Seguir mirando</button></div></dialog>
+<footer class="fin"><p class="wm">Marea <i>y</i> Leña</p><div><p><span class="s" lang="es">Precios en dólares, del {{FECHA_ES}}.</span><span class="e" lang="en">Prices in US dollars, as of {{FECHA_EN}}.</span></p><p><span class="s" lang="es">Restaurante ficticio, demo de RJ Studio. Platos, precios y alérgenos de muestra. Fotos de Unsplash.</span><span class="e" lang="en">Fictional restaurant, a demo by RJ Studio. Dishes, prices and allergens are samples. Photos from Unsplash.</span></p></div></footer>
+<button type="button" class="barra" data-ver data-lleno hidden><span class="s" lang="es">Ver mi lista</span><span class="e" lang="en">See my list</span><span class="n"></span></button>
+<dialog id="lista" aria-labelledby="lt"><div class="dh"><h2 id="lt" lang="es">Para la mesa</h2><p class="aviso" id="lp"></p><button type="button" class="x" id="x" aria-label="Cerrar">×</button></div><div class="db" id="db"><div id="ll"></div><p class="sum" id="su"><span lang="es">Total</span><span id="lx"></span></p></div><div class="df"><button type="button" id="vac">Vaciar</button><button type="button" id="cer">Seguir mirando</button></div></dialog>
 <div class="papel">
 <div class="cabp"><p class="wm">Marea <i>y</i> Leña</p><p>Del mar y de la leña · <span lang="en">From the sea and the fire</span></p></div>
 <div class="co"><div>{{PAPEL_A}}</div><div>{{PAPEL_B}}</div></div>
@@ -93,10 +178,10 @@ html{scroll-padding:0;background:#fff}body{padding:0;background:#fff;color:#1d12
   let l = leer("marea-idioma", (navigator.language || "es").slice(0, 2) === "es" ? "es" : "en"), lista = leer("marea-lista", {}), guardada = false, copia = false;
   if (!T[l]) l = "es";
   const P = {}, ULS = [...document.querySelectorAll("#list ul")].map(ul => [ul, [...ul.children]]), V = document.querySelectorAll("[data-ver]");
-  for (const li of document.querySelectorAll(".dish")) {
-    const n = c => li.querySelector(".t " + c).textContent, id = li.dataset.id, b = document.createElement("button");
-    P[id] = { es: n(".s"), en: n(".e"), p: +li.dataset.p, b, src: li.querySelector("img").src };
-    b.type = "button"; b.className = "add"; b.addEventListener("click", () => sumar(id, 1)); li.querySelector(".a").append(b);
+  for (const li of document.querySelectorAll("#list li")) {
+    const n = c => li.querySelector("h3 " + c).textContent, id = li.dataset.id, b = document.createElement("button");
+    P[id] = { es: n(".s"), en: n(".e"), p: +li.dataset.p, b };
+    b.type = "button"; b.className = "add"; b.addEventListener("click", () => sumar(id, 1)); li.append(b);
   }
   for (const k in lista) if (!P[k] || !(lista[k] > 0)) delete lista[k];
 
@@ -111,22 +196,22 @@ html{scroll-padding:0;background:#fff}body{padding:0;background:#fff;color:#1d12
     const t = T[l], ids = Object.keys(P).filter(k => lista[k]), n = ids.reduce((a, k) => a + lista[k], 0);
     document.documentElement.lang = document.documentElement.dataset.l = l; $(l).checked = true;
     for (const k in P) { const { b } = P[k]; b.textContent = t.mas + (lista[k] ? " · " + lista[k] : ""); b.setAttribute("aria-label", b.textContent + ", " + P[k][l]); b.classList.toggle("has", !!lista[k]); }
-    const c = document.querySelector(".top .n"); c.hidden = !n; c.textContent = n;
+    for (const v of V) { const c = v.querySelector(".n"); c.hidden = !n; c.textContent = n; v.hidden = "lleno" in v.dataset && !n; }
     $("lp").textContent = n ? t.pie : t.nada; $("lp").lang = l; $("vac").textContent = t.vac; $("vac").hidden = $("su").hidden = !n; $("cer").textContent = t.cer; $("x").setAttribute("aria-label", t.x);
     for (const i of ["vac", "cer"]) $(i).lang = l;
     $("lx").textContent = "$" + ids.reduce((a, k) => a + lista[k] * P[k].p, 0);
     $("ll").replaceChildren(...ids.map(k => {
-      const fila = el("div", ""), im = document.createElement("img"), b = el("b", P[k].es, "es"), q = el("div", "");
-      im.src = P[k].src; im.alt = ""; im.width = 62; im.height = 70; fila.className = "row"; q.className = "qty";
+      const fila = el("div", ""), b = el("b", P[k].es, "es"), q = el("div", "");
+      fila.className = "row"; q.className = "qty";
       if (l !== "es") b.append(el("small", P[k][l], l));
       q.append(boton("−", t.menos + " " + P[k][l], () => sumar(k, -1)), el("b", lista[k]), boton("+", t.uno + " " + P[k][l], () => sumar(k, 1)));
-      fila.append(im, b, el("span", "$" + P[k].p * lista[k]), q); return fila;
+      fila.append(b, q, el("span", "$" + P[k].p * lista[k])); return fila;
     }));
     estado();
   };
   const sumar = (k, d) => { lista[k] = Math.min(20, (lista[k] || 0) + d); if (lista[k] < 1) delete lista[k]; poner("marea-lista", lista); pintar(); };
   for (const i of ["es", "en"]) $(i).addEventListener("change", () => { l = i; poner("marea-idioma", l); pintar(); });
-  for (const b of V) { b.hidden = false; b.addEventListener("click", () => { $("lista").showModal(); $("db").scrollTop = 0; }); }
+  for (const b of V) { b.addEventListener("click", () => { $("lista").showModal(); $("db").scrollTop = 0; }); }
   /* filtros: igual que en la web del restaurante */
   const F = new Set(); $("filt").hidden = false;
   $("filt").addEventListener("click", ev => {
@@ -135,8 +220,9 @@ html{scroll-padding:0;background:#fff}body{padding:0;background:#fff;color:#1d12
     for (const [ul, lis] of ULS) { const v = lis.filter(li => [...F].every(x => li.dataset.m.includes(x))); ul.replaceChildren(...v); ul.parentNode.hidden = !v.length; document.querySelector(`#cats [href="#${ul.parentNode.id}"]`).hidden = !v.length; }
   });
   /* subraya la parte de la carta que se está viendo */
-  const mira = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) for (const a of $("cats").children) { const si = a.hash === "#" + x.target.id; a.setAttribute("aria-current", si); if (si) $("cats").scrollTo({ left: a.offsetLeft - 60 }); } }, { rootMargin: "-30% 0px -65%" });
+  const mira = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) for (const a of $("cats").children) { const si = a.hash === "#" + x.target.id; a.setAttribute("aria-current", si); if (si) $("cats").scrollTo({ left: a.offsetLeft - 80 }); } }, { rootMargin: "-30% 0px -65%" });
   for (const [ul] of ULS) mira.observe(ul.parentNode);
+  new IntersectionObserver(es => $("cab").classList.toggle("sol", !es[0].isIntersecting), { rootMargin: "-90px 0px 0px" }).observe($("inicio"));
   for (const i of ["cer", "x"]) $(i).addEventListener("click", () => $("lista").close());
   $("vac").addEventListener("click", () => { lista = {}; poner("marea-lista", lista); pintar(); });
   addEventListener("online", () => { copia = false; estado(); }); addEventListener("offline", estado);
