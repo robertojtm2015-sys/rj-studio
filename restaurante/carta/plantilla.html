@@ -8,165 +8,136 @@
 <meta name="description" content="Carta de muestra en español e inglés que funciona sin internet. Restaurante ficticio, demo de RJ Studio.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0908">
-<link rel="icon" type="image/svg+xml" href="{{LOGO}}">
+<link rel="icon" type="image/svg+xml" href="{{LOGO}}">{{PRECARGA}}
 <style>
-@font-face{font-family:Bodoni;src:url({{BODONI}}) format("woff2");font-weight:500}
-@font-face{font-family:Bodoni;src:url({{BODONI_I}}) format("woff2");font-weight:500;font-style:italic}
-@font-face{font-family:Figtree;src:url({{FIGTREE}}) format("woff2");font-weight:400}
-@font-face{font-family:Figtree;src:url({{FIGTREE_B}}) format("woff2");font-weight:600}
-:root{color-scheme:dark;--bg:#0c0908;--ink:#f5ece1;--mut:#b9aaa0;--wine:#9b1b30;--line:#f5ece12e;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
-h1,h2,h3,.wm{font-family:Bodoni,"Bodoni MT",Didot,Georgia,serif;font-weight:500;line-height:1.06;text-wrap:balance}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* el mismo diseño de la web del restaurante: ../estilo.css, incluido aquí por armar.py */
+{{ESTILO}}
+/* solo lo propio de esta carta */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.wrap{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
-/* el idioma cambia solo con CSS: funciona aunque el teléfono abra el archivo sin JavaScript */
-#es:checked~* .e,#en:checked~* .s{display:none}
-#es:focus-visible~* [for=es],#en:focus-visible~* [for=en]{outline:2px solid var(--ink);outline-offset:2px}
-.idi{display:flex;border:1px solid #f5ece180;border-radius:99px;background:#0c0908b3}
-.idi label{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;font-size:15px;cursor:pointer}
-#es:checked~* [for=es],#en:checked~* [for=en]{background:var(--ink);color:var(--bg)}
-.cab{position:relative;display:grid;grid-template-rows:auto 1fr 74px;min-height:min(78svh,640px);isolation:isolate}
-.cab>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.cab::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c0908d9,#0c090873 30%,#0c09088c 62%,var(--bg))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;width:100%}
-.wm{font-size:clamp(22px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.wm i{text-transform:none;letter-spacing:0}
-.fr{align-self:center;text-align:center;padding-block:32px}
-h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.02em;text-shadow:0 2px 30px #000a}
-.fr p{margin-top:16px;font-size:17px}
-.est{justify-self:center;align-self:end;max-width:calc(100% - 36px);display:flex;align-items:center;gap:10px;margin-bottom:26px;padding:9px 18px;border:1px solid var(--line);border-radius:99px;background:#0c0908d9;font-size:15px;line-height:1.35}
-.est::before{content:"";flex:none;width:9px;height:9px;border-radius:9px;background:var(--mut)}.est.ok::before{background:#62c58a}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 13px;text-decoration:none;font-weight:600;white-space:nowrap}nav a:first-child{margin-left:-13px}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-section{padding-top:clamp(44px,6vw,84px)}
-h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.02em;margin-bottom:22px}
-section ul{display:grid;gap:0 clamp(24px,4vw,56px)}
-section li{position:relative}
-section li img{background:#1d1614}
-h3{font-size:25px}.de{color:#d9cdc2;margin-top:4px}.al{color:var(--mut);font-size:14px;margin-top:6px}
-.pr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.pr b{font-size:20px;font-weight:600}
-.gr img{width:100%;height:auto;border-radius:4px}.gr>div{padding:16px 0 22px}.gr h3{font-size:31px}
-.ch{display:grid;grid-template-columns:112px 1fr;gap:16px;padding-block:18px;border-top:1px solid var(--line)}.ch img{width:112px;height:112px;object-fit:cover;border-radius:4px}
-.mas{display:inline-flex;align-items:center;gap:4px;min-height:44px;border:1px solid #f5ece18c;border-radius:99px;background:none;padding:0 18px;font-weight:600;transition:background .3s var(--ease),color .3s var(--ease)}
-.mas:hover,.mas.on{background:var(--ink);color:var(--bg)}
-footer{margin-top:64px;padding-block:28px 110px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer p{max-width:68ch}footer p+p{margin-top:8px}
-#ver{position:fixed;z-index:6;left:50%;translate:-50% 0;bottom:18px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;width:max-content;max-width:calc(100% - 36px);padding:8px 28px;border:0;border-radius:99px;background:var(--wine);color:#fff;font-weight:600;font-size:17px;box-shadow:0 10px 34px #000c}
-#ver:hover{background:#b3243c}
-dialog{width:min(560px,100%);max-width:100%;max-height:100dvh;margin:auto;padding:26px 22px;border:0;border-radius:6px;background:var(--ink);color:#1d1210;color-scheme:light}
-dialog::backdrop{background:#000d}
-dialog h2{font-size:36px;margin-bottom:6px}
-dialog li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding-block:14px;border-top:1px solid #1d121033}
-dialog li b{display:block;font-size:22px;line-height:1.2;font-weight:600}dialog li small{font-size:15px;color:#5d4a43}
-dialog ul{margin-top:18px}.ct{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:600}.ct span{min-width:28px;text-align:center}
-.ct button{width:44px;height:44px;border:1px solid #1d121080;border-radius:99px;background:none;font-size:22px;line-height:1}
-.tot{display:flex;justify-content:space-between;border-top:2px solid #1d1210;padding-top:14px;font-size:22px;font-weight:600}
-.bs{display:flex;gap:10px;margin-top:22px}.bs button{flex:1;min-height:52px;border-radius:99px;border:1px solid #1d1210;background:none;font-weight:600}.bs .p{background:var(--wine);border-color:var(--wine);color:#fff}
-dialog :focus-visible{outline-color:#1d1210}
+/* el idioma lo pone el código en data-l; sin JavaScript lo cambia el propio CSS */
+[data-l=es] .e,[data-l=en] .s{display:none}
+html:not([data-l]):has(#es:checked) .e{display:none}
+html:not([data-l]):has(#en:checked) .s{display:none}
+.langs label:has(:focus-visible){outline:2px solid #fff;outline-offset:-4px}
+.langs label{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;font-size:14px;color:#b9acaa;cursor:pointer}
+.langs label:has(:checked){color:#fff;text-decoration:underline;text-underline-offset:6px}
+button.ghost:not(:hover){background:none}
+.btn .n{margin-left:9px;background:#fff;color:#7d1526}
+.cats a{display:flex;align-items:center;text-decoration:none}.cats a[aria-current=true]{color:var(--ink);font-weight:600;border-color:var(--rose)}
+#list section{scroll-margin-top:110px}#list section h3:first-child{margin-top:0;padding-top:clamp(56px,7vw,104px)}#list section:first-child h3:first-child{padding-top:clamp(36px,5vw,64px)}
+.fire{margin:0}.row small{font-size:15px;color:var(--mut);display:block;font-family:Figtree,sans-serif}.aviso{margin:2px 0 10px;color:var(--mut)}
+.df{display:flex;gap:10px}.df .btn{flex:1;padding-inline:12px}
 .papel{display:none}
-@media(min-width:860px){
-section ul{grid-template-columns:1.12fr 1fr;grid-template-rows:auto 1fr}
-.gr{grid-row:span 2}.gr>div{padding-bottom:0}
-.ch{grid-template-columns:188px 1fr;gap:24px;align-items:center;align-content:start;padding-block:0 26px;border:0}.ch+.ch{border-top:1px solid var(--line);padding-top:26px}
-.ch img{width:188px;height:188px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:700px){body{padding-bottom:0}.hero .wrap{min-height:calc(100svh - 108px)}.bar .btn.top{display:inline-flex}}
 @page{size:A4;margin:11mm 14mm}
 @media print{
 :root{color-scheme:light}
-html{scroll-padding:0}body{background:#fff;color:#1d1210;font-size:8.8pt;line-height:1.36}
-main{display:none!important}
-.papel{display:flex;flex-direction:column;height:274mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.papel header{text-align:center;border-bottom:.6pt solid #9b1b30;padding-bottom:5mm;margin-bottom:6mm}
-.papel .wm{font-size:32pt;line-height:1.25}.papel header p:last-child{font:italic 500 13pt/1.3 Bodoni,serif;color:#9b1b30;margin-top:2mm}
+html{scroll-padding:0;background:#fff}body{padding:0;background:#fff;color:#1d1210;font-size:8.8pt;line-height:1.36}
+.skip,.note,body>header,main,.fin{display:none!important}
+.papel p{margin:0}.papel{display:flex;flex-direction:column;height:274mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.papel .cabp{text-align:center;border-bottom:.6pt solid #9b1b30;padding-bottom:5mm;margin-bottom:6mm}
+.papel .wm{font-size:32pt;line-height:1.25}.papel .cabp p:last-child{font:italic 500 13pt/1.3 Bodoni,serif;color:#9b1b30;margin-top:2mm}
 .papel .co{display:grid;grid-template-columns:1fr 1fr;gap:0 11mm;flex:1}
 .papel .co>div{display:flex;flex-direction:column;justify-content:space-between}
 .papel .be{margin-top:5mm;border-top:.4pt solid #1d121055;padding-top:4mm}.papel .be ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 9mm}
 .papel h2{font-size:19pt;margin:0 0 2.5mm;color:#9b1b30}.papel h2 i{font-size:13pt;color:#5d4a43;margin-left:1mm}
-.papel li{margin-bottom:3mm;break-inside:avoid}.papel .n{display:flex;justify-content:space-between;gap:4mm;font-size:11.5pt;line-height:1.25}
-.papel .n b{font-weight:600}.papel .i{font:italic 500 11pt/1.25 Bodoni,serif;color:#5d4a43;margin-bottom:.6mm}
+.papel li{margin-bottom:3mm;break-inside:avoid}.papel .nb{display:flex;justify-content:space-between;gap:4mm;font-size:11.5pt;line-height:1.25}
+.papel .nb b{font-weight:600}.papel .i{font:italic 500 11pt/1.25 Bodoni,serif;color:#5d4a43;margin-bottom:.6mm}
 .papel li span{color:#5d4a43}.papel small{font-size:7.6pt;color:#5d4a43}
-.papel footer{margin:5mm 0 0;padding:3.5mm 0 0;border-top:.6pt solid #9b1b30;color:#3d2e29;font-size:8pt}.papel footer p{max-width:none}.papel footer p+p{margin-top:.5mm}
+.papel .pie{margin:5mm 0 0;padding:3.5mm 0 0;border-top:.6pt solid #9b1b30;color:#3d2e29;font-size:8pt}.papel .pie p{max-width:none}.papel .pie p+p{margin-top:.5mm}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#carta"><span class="s" lang="es">Ir a la carta</span><span class="e" lang="en">Skip to the menu</span></a>
+<aside class="note" aria-label="Demo"><div class="wrap"><span><span class="s" lang="es">Demo de RJ Studio.</span><span class="e" lang="en">Demo by RJ Studio.</span></span><div class="langs" role="radiogroup" aria-label="Idioma / Language"><label lang="es"><input class="vh" type="radio" name="idioma" id="es" checked>ES<span class="vh"> Español</span></label><label lang="en"><input class="vh" type="radio" name="idioma" id="en">EN<span class="vh"> English</span></label></div></div></aside>
+<header><div class="wrap bar"><a class="wm" href="#inicio" aria-label="Marea y Leña">Marea <i>y</i> Leña</a><button type="button" class="btn hot top" data-ver hidden><span class="s" lang="es">Mi lista</span><span class="e" lang="en">My list</span><span class="n" hidden></span></button></div></header>
 <main>
-<input class="vh" type="radio" name="idioma" id="es" checked>
-<input class="vh" type="radio" name="idioma" id="en">
-<div class="cab">
-<img src="{{PORTADA}}" width="1100" height="690" alt="">
-<div class="wrap top"><p class="wm">Marea <i>y</i> Leña</p><div class="idi"><label for="es">Español</label><label for="en">English</label></div></div>
-<div class="fr wrap"><h1><span class="s" lang="es">Del mar y de la leña</span><span class="e" lang="en">From the sea and the fire</span></h1><p><span class="s" lang="es">Precios en dólares, del {{FECHA_ES}}</span><span class="e" lang="en">Prices in US dollars, as of {{FECHA_EN}}</span></p></div>
-<p class="est" id="est" role="status" hidden></p>
+<section class="hero" id="inicio" aria-labelledby="h1">
+<picture><source media="(max-width:700px)" srcset="{{PORTADA_M}}" width="780" height="934"><img src="{{PORTADA}}" width="1280" height="800" alt="" fetchpriority="high"></picture>
+<div class="wrap">
+<h1 id="h1"><span class="s" lang="es">Del mar<br>y de la <i>leña</i></span><span class="e" lang="en">From the sea<br>and the <i>fire</i></span></h1>
+<p class="lead"><span class="s" lang="es">Pescado del día y carnes a fuego vivo, en una terraza junto al agua.</span><span class="e" lang="en">Catch of the day and meat over open fire, on a terrace by the water.</span></p>
+<div class="acts"><a class="btn hot" href="#carta"><span class="s" lang="es">Ver la carta</span><span class="e" lang="en">See the menu</span></a><button type="button" class="btn ghost" data-ver hidden><span class="s" lang="es">Mi lista</span><span class="e" lang="en">My list</span></button></div>
+<p class="now" role="status"><i></i><span id="est"><span class="s" lang="es">Precios del {{FECHA_ES}}</span><span class="e" lang="en">Prices as of {{FECHA_EN}}</span></span></p>
 </div>
-<nav aria-label="Carta / Menu"><div class="wrap">{{NAV}}</div></nav>
-<div class="wrap" id="platos">
+</section>
+<section class="menu" id="carta" aria-labelledby="ct"><div class="wrap">
+<div class="mh"><h2 id="ct"><span class="s" lang="es">La carta</span><span class="e" lang="en">The menu</span></h2><div class="filt" id="filt" hidden><button type="button" class="chip" data-f="v" aria-pressed="false"><span class="s" lang="es">Vegetariano</span><span class="e" lang="en">Vegetarian</span></button><button type="button" class="chip" data-f="g" aria-pressed="false"><span class="s" lang="es">Sin gluten</span><span class="e" lang="en">Gluten free</span></button></div></div>
+<nav class="cats" id="cats" aria-label="Carta">{{NAV}}</nav>
+<div id="list">
 {{PARTES}}
-<footer>
-<p><span class="s" lang="es">Restaurante ficticio, demo de RJ Studio. Los platos, los precios y los alérgenos son inventados. Fotos de Unsplash.</span><span class="e" lang="en">Fictional restaurant, a demo by RJ Studio. Dishes, prices and allergens are made up. Photos from Unsplash.</span></p>
-</footer>
 </div>
-<button id="ver" type="button" hidden></button>
+<p class="fine"><span class="s" lang="es">Precios en dólares, del {{FECHA_ES}}. Platos, precios y alérgenos de muestra.</span><span class="e" lang="en">Prices in US dollars, as of {{FECHA_EN}}. Dishes, prices and allergens are samples.</span></p>
+</div></section>
+<section class="fire" aria-labelledby="ft"><img src="{{FUEGO}}" width="1100" height="672" alt="" loading="lazy"><div class="wrap"><h2 id="ft"><span class="s" lang="es">La cocina, a la vista</span><span class="e" lang="en">The kitchen in full view</span></h2><p><span class="s" lang="es">Todo pasa por el fuego delante de ti.</span><span class="e" lang="en">Everything meets the fire right in front of you.</span></p></div></section>
 </main>
-<dialog id="lista" aria-labelledby="lt"><h2 id="lt" lang="es">Para la mesa</h2><p id="lp"></p><ul id="ll"></ul><p class="tot"><span lang="es">Total</span><span id="lx"></span></p><div class="bs"><button type="button" id="vac">Vaciar</button><button type="button" id="cer" class="p">Seguir mirando</button></div></dialog>
+<footer class="fin"><div class="wrap"><span class="wm">Marea <i>y</i> Leña</span><span><span class="s" lang="es">Restaurante ficticio, demo de RJ Studio. No se guarda ni se envía nada fuera de este aparato. Fotos de Unsplash.</span><span class="e" lang="en">Fictional restaurant, a demo by RJ Studio. Nothing leaves this device. Photos from Unsplash.</span></span></div></footer>
+<dialog id="lista" aria-labelledby="lt"><div class="dh"><h2 id="lt" lang="es">Para la mesa</h2><button type="button" class="x" id="x" aria-label="Cerrar">×</button></div><div class="db" id="db"><p class="aviso" id="lp"></p><div id="ll"></div><p class="sum" id="su"><span lang="es">Total</span><span id="lx"></span></p></div><div class="df"><button type="button" id="vac" class="btn ghost">Vaciar</button><button type="button" id="cer" class="btn hot">Seguir mirando</button></div></dialog>
 <div class="papel">
-<header><p class="wm">Marea <i>y</i> Leña</p><p>Del mar y de la leña · <span lang="en">From the sea and the fire</span></p></header>
+<div class="cabp"><p class="wm">Marea <i>y</i> Leña</p><p>Del mar y de la leña · <span lang="en">From the sea and the fire</span></p></div>
 <div class="co"><div>{{PAPEL_A}}</div><div>{{PAPEL_B}}</div></div>
 <div class="be">{{PAPEL_C}}</div>
-<footer><p>Precios en dólares, del {{FECHA_ES}}. <span lang="en">Prices in US dollars, as of {{FECHA_EN}}.</span></p><p>Restaurante ficticio, demo de RJ Studio: platos, precios y alérgenos inventados. <span lang="en">Fictional restaurant, sample menu.</span></p></footer>
+<div class="pie"><p>Precios en dólares, del {{FECHA_ES}}. <span lang="en">Prices in US dollars, as of {{FECHA_EN}}.</span></p><p>Restaurante ficticio, demo de RJ Studio: platos, precios y alérgenos inventados. <span lang="en">Fictional restaurant, sample menu.</span></p></div>
 </div>
 <script>
 "use strict";
 {
   const $ = i => document.getElementById(i), leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
   const T = {
-    es: { mas: "Añadir", ver: n => `Ver mi lista (${n})`, pie: "Enseña esta pantalla al mesero. Funciona sin internet.", vac: "Vaciar", cer: "Seguir mirando", menos: "Quitar", uno: "Añadir",
-      copia: "Sin internet: estás viendo la carta guardada", listo: "Guardada: ya se abre sin internet", sigue: "Sin internet: la carta sigue funcionando", archivo: "Este archivo se abre sin internet" },
-    en: { mas: "Add", ver: n => `See my list (${n})`, pie: "Show this screen to your waiter. The list is in Spanish for them and works offline.", vac: "Clear", cer: "Keep browsing", menos: "Remove", uno: "Add",
-      copia: "No internet: you are seeing the saved menu", listo: "Saved: now opens without internet", sigue: "No internet: the menu still works", archivo: "This file opens without internet" }
+    es: { mas: "Añadir", nada: "Todavía no has elegido nada.", pie: "Enseña esta pantalla al mesero. Funciona sin internet.", vac: "Vaciar", cer: "Seguir mirando", x: "Cerrar", menos: "Quitar", uno: "Añadir",
+      copia: "Sin internet: carta guardada, con precios del {{FECHA_ES}}", listo: "Guardada: ya se abre sin internet", sigue: "Sin internet: la carta sigue funcionando", archivo: "Este archivo se abre sin internet" },
+    en: { mas: "Add", nada: "You haven't chosen anything yet.", pie: "Show this screen to your waiter. The list is in Spanish for them and works offline.", vac: "Clear", cer: "Keep browsing", x: "Close", menos: "Remove", uno: "Add",
+      copia: "No internet: saved menu, prices as of {{FECHA_EN}}", listo: "Saved: now opens without internet", sigue: "No internet: the menu still works", archivo: "This file opens without internet" }
   };
   let l = leer("marea-idioma", (navigator.language || "es").slice(0, 2) === "es" ? "es" : "en"), lista = leer("marea-lista", {}), guardada = false, copia = false;
   if (!T[l]) l = "es";
-  const P = {};
-  for (const li of document.querySelectorAll("li[data-id]")) {
-    const n = c => li.querySelector("h3 " + c).textContent, id = li.dataset.id, b = document.createElement("button");
-    P[id] = { es: n(".s"), en: n(".e"), p: +li.querySelector(".pr b").textContent.slice(1), b };
-    b.type = "button"; b.className = "mas"; b.addEventListener("click", () => sumar(id, 1)); li.querySelector(".pr").append(b);
+  const P = {}, ULS = [...document.querySelectorAll("#list ul")].map(ul => [ul, [...ul.children]]), V = document.querySelectorAll("[data-ver]");
+  for (const li of document.querySelectorAll(".dish")) {
+    const n = c => li.querySelector(".t " + c).textContent, id = li.dataset.id, b = document.createElement("button");
+    P[id] = { es: n(".s"), en: n(".e"), p: +li.dataset.p, b, src: li.querySelector("img").src };
+    b.type = "button"; b.className = "add"; b.addEventListener("click", () => sumar(id, 1)); li.querySelector(".a").append(b);
   }
   for (const k in lista) if (!P[k] || !(lista[k] > 0)) delete lista[k];
 
+  const fecha = $("est").innerHTML;
   const estado = () => {
-    const sin = !navigator.onLine, k = location.protocol === "file:" ? "archivo" : copia ? "copia" : sin ? "sigue" : guardada ? "listo" : "";
-    $("est").hidden = !k; $("est").classList.toggle("ok", !!k); if (k) $("est").textContent = T[l][k];
+    const k = location.protocol === "file:" ? "archivo" : copia ? "copia" : !navigator.onLine ? "sigue" : guardada ? "listo" : "";
+    if (k) $("est").textContent = T[l][k]; else $("est").innerHTML = fecha;
   };
-  const boton = (txt, nombre, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.setAttribute("aria-label", nombre); b.addEventListener("click", f); return b; };
+  const el = (tipo, txt, lang) => { const x = document.createElement(tipo); x.textContent = txt; if (lang) x.lang = lang; return x; };
+  const boton = (txt, nombre, f) => { const b = el("button", txt); b.type = "button"; b.setAttribute("aria-label", nombre); b.addEventListener("click", f); return b; };
   const pintar = () => {
     const t = T[l], ids = Object.keys(P).filter(k => lista[k]), n = ids.reduce((a, k) => a + lista[k], 0);
-    document.documentElement.lang = l; $(l).checked = true;
-    for (const k in P) { const { b } = P[k]; b.textContent = t.mas + (lista[k] ? " · " + lista[k] : ""); b.setAttribute("aria-label", b.textContent + ", " + P[k][l]); b.classList.toggle("on", !!lista[k]); }
-    $("ver").hidden = !n; $("ver").textContent = t.ver(n); $("lp").textContent = t.pie; $("lp").lang = l; $("vac").textContent = t.vac; $("cer").textContent = t.cer;
+    document.documentElement.lang = document.documentElement.dataset.l = l; $(l).checked = true;
+    for (const k in P) { const { b } = P[k]; b.textContent = t.mas + (lista[k] ? " · " + lista[k] : ""); b.setAttribute("aria-label", b.textContent + ", " + P[k][l]); b.classList.toggle("has", !!lista[k]); }
+    const c = document.querySelector(".top .n"); c.hidden = !n; c.textContent = n;
+    $("lp").textContent = n ? t.pie : t.nada; $("lp").lang = l; $("vac").textContent = t.vac; $("vac").hidden = $("su").hidden = !n; $("cer").textContent = t.cer; $("x").setAttribute("aria-label", t.x);
+    for (const i of ["vac", "cer"]) $(i).lang = l;
     $("lx").textContent = "$" + ids.reduce((a, k) => a + lista[k] * P[k].p, 0);
     $("ll").replaceChildren(...ids.map(k => {
-      const li = document.createElement("li"), d = document.createElement("div"), b = document.createElement("b"), c = document.createElement("div"), q = document.createElement("span");
-      b.textContent = P[k].es; b.lang = "es"; d.append(b);
-      if (l !== "es") { const s = document.createElement("small"); s.textContent = P[k][l]; s.lang = l; d.append(s); }
-      q.textContent = lista[k]; c.className = "ct"; c.append(boton("−", t.menos + " " + P[k][l], () => sumar(k, -1)), q, boton("+", t.uno + " " + P[k][l], () => sumar(k, 1)));
-      li.append(d, c); return li;
+      const fila = el("div", ""), im = document.createElement("img"), b = el("b", P[k].es, "es"), q = el("div", "");
+      im.src = P[k].src; im.alt = ""; im.width = 62; im.height = 70; fila.className = "row"; q.className = "qty";
+      if (l !== "es") b.append(el("small", P[k][l], l));
+      q.append(boton("−", t.menos + " " + P[k][l], () => sumar(k, -1)), el("b", lista[k]), boton("+", t.uno + " " + P[k][l], () => sumar(k, 1)));
+      fila.append(im, b, el("span", "$" + P[k].p * lista[k]), q); return fila;
     }));
-    if (!n && $("lista").open) $("lista").close();
     estado();
   };
   const sumar = (k, d) => { lista[k] = Math.min(20, (lista[k] || 0) + d); if (lista[k] < 1) delete lista[k]; poner("marea-lista", lista); pintar(); };
   for (const i of ["es", "en"]) $(i).addEventListener("change", () => { l = i; poner("marea-idioma", l); pintar(); });
-  $("ver").addEventListener("click", () => $("lista").showModal());
-  $("cer").addEventListener("click", () => $("lista").close());
+  for (const b of V) { b.hidden = false; b.addEventListener("click", () => { $("lista").showModal(); $("db").scrollTop = 0; }); }
+  /* filtros: igual que en la web del restaurante */
+  const F = new Set(); $("filt").hidden = false;
+  $("filt").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-f]"); if (!b) return;
+    const f = b.dataset.f; if (!F.delete(f)) F.add(f); b.setAttribute("aria-pressed", F.has(f));
+    for (const [ul, lis] of ULS) { const v = lis.filter(li => [...F].every(x => li.dataset.m.includes(x))); ul.replaceChildren(...v); ul.parentNode.hidden = !v.length; document.querySelector(`#cats [href="#${ul.parentNode.id}"]`).hidden = !v.length; }
+  });
+  /* subraya la parte de la carta que se está viendo */
+  const mira = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) for (const a of $("cats").children) { const si = a.hash === "#" + x.target.id; a.setAttribute("aria-current", si); if (si) $("cats").scrollTo({ left: a.offsetLeft - 60 }); } }, { rootMargin: "-30% 0px -65%" });
+  for (const [ul] of ULS) mira.observe(ul.parentNode);
+  for (const i of ["cer", "x"]) $(i).addEventListener("click", () => $("lista").close());
   $("vac").addEventListener("click", () => { lista = {}; poner("marea-lista", lista); pintar(); });
   addEventListener("online", () => { copia = false; estado(); }); addEventListener("offline", estado);
   pintar();
