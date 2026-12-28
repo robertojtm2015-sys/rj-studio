@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de demos | RJ Studio</title>
+<meta name="claude:search" content="Generador de demos de RJ Studio: se escribe el nombre de un restaurante o café, se elige el tipo de cocina y se añaden fotos, y sale una web de ejemplo con carta, reservas y pedidos. Vista previa en celular y computadora, archivo para descargar, enlace, imagen, carta con código QR y preparación de varios negocios a la vez.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b4d3e">
+<link rel="icon" type="image/svg+xml" href="../../img/rj-icon.svg">
+<link rel="stylesheet" href="crear.css">
+</head>
+<body>
+<header class="top"><div class="w"><h1>Generador de demos</h1>
+  <div class="tabs" role="tablist" aria-label="Secciones"><button type="button" role="tab" id="t-uno" aria-controls="uno" aria-selected="true">Un negocio</button><button type="button" role="tab" id="t-varios" aria-controls="varios" aria-selected="false" tabindex="-1">Varios a la vez</button><button type="button" role="tab" id="t-ideas" aria-controls="ideas" aria-selected="false" tabindex="-1">Llegar a más dueños</button></div></div></header>
+<main>
+<div id="uno" role="tabpanel" aria-labelledby="t-uno" class="w duo">
+  <form id="f" autocomplete="off">
+    <section>
+      <h2>El negocio</h2>
+      <label for="n">Nombre</label><input id="n" maxlength="40" placeholder="Por ejemplo, El Fogón de Ana"><p class="err" id="nE" hidden>Escribe primero el nombre del negocio.</p>
+      <label for="c">Ciudad</label><input id="c" maxlength="40" placeholder="Por ejemplo, Lechería">
+      <fieldset><legend>Qué tipo de cocina tiene</legend><div class="tipos" id="tipos"></div></fieldset>
+    </section>
+    <section>
+      <h2>Fotos</h2>
+      <p>Elige varias de golpe: la primera será la portada y las demás pasan a los platos, en orden. Usa fotos tuyas o que el dueño te haya dado. Sin fotos, la demo lleva las de muestra.</p>
+      <label class="b sec" for="fotos">Añadir fotos</label><input type="file" id="fotos" accept="image/*" multiple class="oculto">
+      <div class="huecos" id="huecos"></div>
+    </section>
+    <section>
+      <h2>Carta</h2>
+      <p>Ya viene llena con platos de ejemplo. Cambia dos o tres por los más conocidos del negocio y se sentirá suya.</p>
+      <div id="platos"></div>
+    </section>
+    <details><summary>Colores, idioma y datos de contacto</summary><div>
+      <div class="dos"><div><label for="l">Idioma con el que abre</label><select id="l"><option value="es">Español</option><option value="de">Alemán</option><option value="en">Inglés</option></select></div><div><label for="m">Moneda</label><select id="m"><option value="$">Dólares ($)</option><option value="€">Euros (€)</option></select></div>
+      <div><label for="k">Color principal</label><div class="color"><input type="color" id="k"><button type="button" class="b sec" id="kR">Volver al del estilo</button></div></div><div><label for="f0">Letra del nombre</label><select id="f0"></select></div>
+      <div><label for="b">Fondo de la página</label><select id="b"><option value="">El del estilo</option><option value="o">Oscuro</option><option value="c">Claro</option></select></div><div><label for="h">Horario</label><input id="h" maxlength="80" placeholder="Martes a domingo, 12:00 a 22:00"></div></div>
+      <label for="t">Frase debajo del nombre</label><input id="t" maxlength="110">
+      <label for="a">Dirección</label><input id="a" maxlength="80">
+      <label for="w">WhatsApp para el botón final, con código de país</label><input id="w" inputmode="tel" maxlength="20" placeholder="Vacío: lleva al formulario del portafolio" aria-describedby="wH"><p class="ay" id="wH">Quien abra la demo verá este número. No pongas el personal si no quieres compartirlo.</p>
+    </div></details>
+    <section>
+      <h2>Enseñarla al dueño</h2>
+      <p class="aviso" id="noPub">El enlace y el código QR empezarán a funcionar cuando la página esté publicada en la web de RJ Studio. El archivo y la imagen ya sirven.</p>
+      <label for="yo">Tu nombre, para firmar los mensajes</label><input id="yo" maxlength="40">
+      <div class="sal">
+        <div><button type="button" class="b" data-sal="archivo">Descargar la demo</button><p>Un archivo con tus fotos. Se abre sin internet en computadora y Android. En iPhone usa el enlace.</p></div>
+        <div><button type="button" class="b sec" data-sal="enlace">Copiar el enlace</button><p>Para cualquier celular. Lleva fotos de muestra, no las tuyas.</p></div>
+        <div><button type="button" class="b sec" data-sal="imagen">Descargar la imagen</button><p>Para enseñarla en un chat o en una visita.</p></div>
+        <div><button type="button" class="b sec" data-sal="carta">Descargar la carta con QR</button><p>Hoja A4 lista para imprimir. El dueño escanea y ve su demo.</p></div>
+      </div>
+      <label for="msj">Mensaje para acompañarla</label><textarea id="msj" rows="8"></textarea><button type="button" class="b sec" data-sal="mensaje">Copiar el mensaje</button>
+      <p class="ay">Por WhatsApp, correo o Instagram, solo a quien te dio permiso o te presentó un conocido.</p>
+      <button type="button" class="lnk" id="nueva">Empezar una demo nueva</button>
+    </section>
+  </form>
+  <aside aria-label="Vista previa" id="vista"><div class="vb"><div class="seg" role="group" aria-label="Tamaño de la vista previa"><button type="button" data-v="cel" aria-pressed="true">Celular</button><button type="button" data-v="pc" aria-pressed="false">Computadora</button></div><button type="button" class="b sec" id="grande" aria-pressed="false">Pantalla completa</button></div><div class="marco" id="marco"><iframe id="fr" title="Vista previa de la demo"></iframe></div></aside>
+  <button type="button" class="b flota" id="flota">Ver la demo</button>
+</div>
+
+<div id="varios" role="tabpanel" aria-labelledby="t-varios" class="w" hidden>
+  <h2>Varios negocios a la vez</h2>
+  <p>Escribe un negocio por línea, con su ciudad después de una coma. Cada uno recibe su propia demo con fotos de muestra. El tipo de cocina se adivina por el nombre y se puede cambiar.</p>
+  <label for="lista">Negocios</label><textarea id="lista" rows="7" placeholder="El Fogón de Ana, Lechería&#10;Forno Napoli, Leipzig&#10;Café Canela, Porlamar"></textarea>
+  <div class="dos tres"><div><label for="vl">Idioma</label><select id="vl"><option value="es">Español</option><option value="de">Alemán</option><option value="en">Inglés</option></select></div><div><label for="vm">Moneda</label><select id="vm"><option value="$">Dólares ($)</option><option value="€">Euros (€)</option></select></div><div><button type="button" class="b" id="hacer">Preparar las demos</button></div></div>
+  <div id="res" aria-live="polite"></div>
+</div>
+
+<div id="ideas" role="tabpanel" aria-labelledby="t-ideas" class="w" hidden><h2>Llegar a más dueños sin quedar como publicidad</h2><p>La idea común: nadie recibe una propuesta, cada dueño ve su propio negocio funcionando. Empieza por las tres primeras: no piden dinero por adelantado y nadie recibe un mensaje que no pidió.</p><ol id="il"></ol></div>
+</main>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../datos.js"></script>
+<script src="qr.js"></script>
+<script src="crear.js"></script>
+</body>
+</html>
